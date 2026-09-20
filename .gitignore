@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+﻿
+# ===== 本项目追加：排除大文件 =====
+# OSM 原始数据（体积大，可脚本重新生成）
+*.osm.pbf
+*.osm.xml
+*.osm.bz2
+
+# 完整路网文件（超过 GitHub 单文件限制或不宜入库）
+data/graph/*.csv
+data/full/*.csv
+data/raw/
+
+# 中间产物
+*.tmp
+*.log
+nul
