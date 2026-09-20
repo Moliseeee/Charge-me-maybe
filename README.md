@@ -134,9 +134,11 @@
 ├── docs/
 │   ├── 01_赛题解读.md            # 赛题要求逐条拆解
 │   ├── 02_数据与方法.md          # 数据来源、建图方法
-│   └── 03_进度日志.md            # 时间线记录
+│   ├── 03_进度日志.md            # 时间线记录
+│   └── 04_数据生态调研.md        # ★ 数据持有方、平台分析、机构路径
 ├── scripts/
 │   ├── download_osm.ps1         # Geofabrik 下载（含断点续传）
+│   ├── 02_probe_boundaries.py   # 扫描行政区边界 relation
 │   ├── 05_bbox_extract.py       # 按 bbox 裁剪联邦区 pbf
 │   ├── 08_build_graph.py        # pbf → 有向图（node/link 表）
 │   └── 09_build_taz.py          # 有向图 → 交通小区图
