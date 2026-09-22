@@ -1,0 +1,129 @@
+id,type,lon,lat,name,tags
+4613933801,node,126.6920188,45.7525752,红博购物广场,addr:postcode=150000;name=红博购物广场;name:en=Hongbo Shopping Plaza;name:ru=Торговый центр Хунбо;shop=mall
+4613933803,node,126.688838,45.7509308,艺汇家购物广场,name=艺汇家购物广场;shop=mall
+4744132921,node,126.6398149,45.7585563,秋林公司,name=秋林公司;name:ru=Компания Чурин;name:zh=秋林公司;shop=department_store
+5172543639,node,126.6368452,45.7555923,红博广场,name=红博广场;name:en=Hongbo Square;name:ru=Подземный рынок Площадь Хонгбо;name:zh=红博广场;shop=mall
+5402944236,node,126.6230832,45.7677377,金太阳商场,"name=金太阳商场;name:ru=Торговый центр ""Золотое солнце"";shop=mall"
+7094318666,node,126.5880561,45.7328457,,name:en=Capital Mall;shop=mall
+11994143869,node,126.6198223,45.7401142,哈特购物广场,name=哈特购物广场;name:ru=Аутлет Харт;shop=department_store
+12032627776,node,126.6107361,45.7769135,,name:ru=Торговый центр Parkson;shop=mall
+12139009076,node,126.6127789,45.7721051,安德列维奇的店,addr:postcode=150000;check_date=2024-08-26;name=安德列维奇的店;name:ru=Магазин Андреевича;name:zh=安德烈免税店;shop=department_store
+12441115501,node,126.5325366,45.880117,,name:en=Harbin Happy World Joy City;name:zh=哈爾濱世界歡樂城;shop=department_store
+12703902101,node,126.5768632,45.696814,金爵万象商业广场,name=金爵万象商业广场;name:en=Jinjue Wanxiang Commercial Plaza;name:ru=ТЦ Джин Юэ Ван Сян (много развлечений для детей);name:zh=金爵万象商业广场;shop=department_store
+12859848903,node,126.6384129,45.7683333,,name:ru=ТЦ с Канцтоварами (Солнечный);name:zh=景阳商城;shop=department_store
+12864156501,node,126.622649,45.6033145,,name:ru=Ресторан с движущимися блюдами;shop=department_store
+13155135401,node,126.6106344,45.7776506,,name:ru=ТЦ InCity;shop=department_store
+13276704701,node,126.6023923,45.7191518,名创优品MINISO LAND(黑龙江哈尔滨学府凯德店),name=名创优品MINISO LAND(黑龙江哈尔滨学府凯德店);name:en=Miniso Land;shop=department_store
+13910918102,node,126.5925235,45.7416064,,name:ru=Торговое здание Цзиньлун;opening_hours=Mo-Su 07:00-15:30;shop=department_store
+338086418,way,126.63526495666666,45.75230169666667,旅投·国展购物广场,addr:housenumber=40;addr:street=西大直街;building=yes;check_date=2024-08-28;name=旅投·国展购物广场;name:zh=旅投·国展购物广场
+338087029,way,126.63688126666668,45.754572188888886,567漫天地,building=yes;name=567漫天地;name:zh=567漫天地;name:zh-Hans=567漫天地;name:zh-Hant=567漫天地;shop=mall
+338091710,way,126.63752844444444,45.75735281111111,松雷商业大厦,building=yes;name=松雷商业大厦;name:ru=Коммерческое здание в Сонглее;name:zh=松雷商业大厦;name:zh-Hans=松雷商业大厦;name:zh-Hant=鬆雷商業大廈
+338092069,way,126.63632652857143,45.758165157142855,尚都购物广场,building=yes;name=尚都购物广场;name:zh=尚都购物广场;name:zh-Hans=尚都购物广场;name:zh-Hant=尚都購物廣場;shop=department_store
+338092226,way,126.63756341428572,45.75847061428571,远大购物中心 ( обувь ессо),building=yes;name=远大购物中心 ( обувь ессо);shop=mall
+338426095,way,126.61881825925927,45.76810717777777,新一百,addr:postcode=150000;building=retail;name=新一百;name:en=Xingyibai;name:ru=ТЦ New 100;name:zh=新一百 - Haerbin New - 100
+338431946,way,126.6182352,45.77019956666666,麦凯乐,addr:postcode=150000;building=retail;name=麦凯乐;name:en=MyKal (Dashang Mall);name:ru=MyKal (Dashang Mall);shop=mall
+338560454,way,126.6129201125,45.7700965625,中央商城,building=retail;name=中央商城;name:en=Zhongyang Shopping Centre;name:ru=Zhongyang Shopping Centre;shop=mall
+340215714,way,126.67252218125,45.74007140625,,building=yes;shop=mall
+340216596,way,126.67202943636363,45.73825420909091,万达广场,addr:postcode=150000;building=yes;name=万达广场;name:en=Wanda Plaza (Xiangfang);name:ru=Ванда Плаза;name:zh=万达广场
+341080803,way,126.64088624545455,45.758280618181814,秋林国际购物中心,addr:postcode=150000;building=retail;name=秋林国际购物中心;name:en=Qiulin International Shopping Mall;name:ru=Чурин;shop=mall
+342655595,way,126.63129124545453,45.77522412727273,,building=retail;building:levels=8
+342658207,way,126.63311034,45.7763402,厨具商城,building=retail;building:levels=6;name=厨具商城
+349681695,way,126.61414494499999,45.7698179,金安国际购物广场,addr:postcode=150000;building=retail;name=金安国际购物广场;name:en=Euro Plaza;name:ru=Евро Плаза;shop=mall
+415934195,way,126.55051855666667,45.73624057666667,远大购物广场,building=yes;name=远大购物广场;name:en=Yuanda Mall;shop=mall
+549134798,way,126.49619396,45.80139617,融创茂,addr:postcode=150000;building=yes;name=融创茂;name:en=Sunac Mall (Wanda Mall);shop=mall
+549834505,way,126.58100366666667,45.69832544444445,万达广场（哈西店）,addr:postcode=150000;building=yes;name=万达广场（哈西店）;name:en=Wanda Plaza Ha Xi;name:ru=Ванда плаза Западный Вокзал;name:zh=万达广场
+549834896,way,126.58617356774192,45.70191837096774,西城红场,addr:postcode=150000;building=yes;name=西城红场;name:en=Xicheng Red Square;name:ru=ТЦ Красная Площадь.;name:zh=西城红场
+549836617,way,126.6901054,45.75498038,,building=yes;name:ru=ТЦ ХонгБо;name:zh=红博中央公园;shop=mall
+549836618,way,126.69023776428571,45.75648895,,building=yes;shop=mall
+549836619,way,126.692919975,45.75475712142857,,building=yes;shop=mall
+549836620,way,126.69272685833333,45.75532425,,building=yes;shop=mall
+549836621,way,126.69377356874999,45.75624805625,,building=yes;shop=mall
+549836622,way,126.6946012894737,45.7551305368421,,building=yes;shop=mall
+561972146,way,126.702013175,45.74582502142857,华鸿国际购物中心,building=yes;name=华鸿国际购物中心;name:en=Huahong International Shopping Center;shop=mall
+562470349,way,126.68857942142857,45.75085733571429,艺汇家文化商业广场,building=yes;name=艺汇家文化商业广场;name:en=Art Home Plaza;name:zh=艺汇家文化商业广场;shop=mall
+674078914,way,126.5806207,45.74035898333333,,building=yes;shop=mall
+674090511,way,126.59046906666669,45.71543675555555,孔雀时代广场,building=yes;name=孔雀时代广场;shop=mall
+674090529,way,126.60304314545455,45.7193977,凯德广场,building=yes;name=凯德广场;name:en=Capital Land;name:zh=凯德广场;name:zh-Hans=凯德广场;name:zh-Hant=凱德廣場
+674090638,way,126.581692672,45.706573436,,building=yes;shop=mall
+674162411,way,126.56001358709678,45.73175461935484,王府井购物中心,building=yes;name=王府井购物中心;name:en=Wangfujing Mall;name:ru=ТЦ Ванфуцзин Молл;shop=mall
+674162412,way,126.5626409111111,45.73229327777778,铜锣湾广场,building=yes;name=铜锣湾广场;name:ru=Козуэй-Бэй-Плаза;shop=mall
+674204264,way,126.56673913333333,45.71766415,红星美凯龙,building=yes;name=红星美凯龙;name:en=Red Star Furniture;shop=mall
+674278974,way,126.53367676666666,45.69092466666667,海宁皮革城,building=yes;name=海宁皮革城;name:ru=ТЦ Город Кожи;shop=mall
+675381353,way,126.45733635454545,45.81936320909091,枫叶小镇奥特莱斯,addr:postcode=150000;building=yes;name=枫叶小镇奥特莱斯;name:en=Maple Leaf Town Outlet;name:ru=Аутлет Maple Leaf Кленовые Листья;shop=mall
+675437912,way,126.53139722857144,45.80812361428571,华润万象汇,addr:postcode=150000;building=yes;name=华润万象汇;name:en=Mixс;shop=mall
+675658518,way,126.55307066363638,45.87449743636363,哈尔滨杉杉奥特莱斯,addr:postcode=150500;building=yes;name=哈尔滨杉杉奥特莱斯;name:en=ShanShan Outlet;name:ru=Аутлет Шань Шань;shop=mall
+675658519,way,126.55273242000001,45.87725702,BMW,brand=BMW;brand:wikidata=Q26678;building=retail;name=BMW;shop=car
+675658626,way,126.55627066,45.878778,Škoda,brand=Škoda;brand:wikidata=Q29637;building=retail;name=Škoda;shop=car
+705452575,way,126.69087758666666,45.75495964,红博中央公园,name=红博中央公园;shop=mall
+705637933,way,126.58231106666666,45.756020549999995,富力广场,addr:postcode=150000;building=construction;layer=-1;name=富力广场;name:ru=Отель R&F Plaza;shop=mall
+706336083,way,126.75420625454545,45.71558706363636,哈东万达广场,addr:postcode=150000;building=yes;name=哈东万达广场;name:en=Wanda Plaza Hadong;shop=mall
+708006787,way,126.53400726153845,45.73472092307692,银泰城,addr:postcode=150000;building=yes;name=银泰城;name:en=Yintai Cheng Shopping Center;name:ru=ТЦ Интай Сити;shop=mall
+760916622,way,126.59989424545455,45.75558913030303,卓展购物中心,building=yes;name=卓展购物中心;shop=mall
+760916623,way,126.5984166,45.75763822222222,卓展购物中心-B座,building=yes;name=卓展购物中心-B座;name:ru=Торговый центр Чжочжань - Здание B;shop=mall
+782308656,way,126.55878114,45.86490002,,building=retail
+806929557,way,126.5805417,45.95113292,中国石化加油站（桥南站）,building=retail;layer=1;name=中国石化加油站（桥南站）
+807559493,way,126.65027924615384,45.78710250769231,玛克威商厦,building=yes;name=玛克威商厦;shop=mall
+819483391,way,126.65114132,45.78536716,金龙商厦,building=yes;name=金龙商厦;shop=department_store
+835944713,way,126.52204510909091,45.80559481818182,大润发,building=yes;name=大润发;shop=mall
+884973500,way,126.68975694285714,45.67772392857143,商场,building=retail;name=商场
+955983206,way,126.57413724615384,45.93593993461538,义乌小商品城,building=yes;name=义乌小商品城;shop=mall
+960981589,way,126.63706355,45.819154133333335,观江国际购物中心,building=yes;name=观江国际购物中心;shop=mall
+962918316,way,126.64287186666667,45.71751028333333,乐松广场,addr:postcode=150000;building=yes;name=乐松广场;name:en=Lesong Plaza;outdoor_seating=no;shop=mall
+970577903,way,126.60429832,45.74824678,,building=retail
+970577904,way,126.60476904,45.74841128,,building=retail
+986525415,way,126.60412828000001,45.704485520000006,,building=yes;shop=mall
+986525416,way,126.6066304,45.704741899999995,哈尔滨服装城,building=yes;name=哈尔滨服装城;name:en=Harbin Clothing City;name:ru=Город одежды Харбин;name:zh=哈尔滨服装城;name:zh-Hans=哈尔滨服装城
+986525417,way,126.60397120833333,45.702911025,哈西商厦,building=yes;name=哈西商厦;name:zh=哈西商厦;name:zh-Hans=哈西商厦;name:zh-Hant=哈西商廈;shop=mall
+986525418,way,126.60540188,45.70328054,国润家饰城,building=yes;name=国润家饰城;name:zh=国润家饰城;name:zh-Hans=国润家饰城;name:zh-Hant=國潤家飾城;shop=mall
+986525419,way,126.60683656,45.70349816,哈西服装城,building=yes;name=哈西服装城;name:en=Haxi Clothing City;name:ru=Город одежды Хакси;name:zh=哈西服装城;name:zh-Hans=哈西服装城
+1052734695,way,126.54605321818181,45.70525960909091,哈尔滨龙晟雷克萨斯4S店,building=retail;name=哈尔滨龙晟雷克萨斯4S店
+1080314916,way,126.6399297235294,45.75899218235294,秋林公司,addr:postcode=150000;building=yes;layer=1;name=秋林公司;name:ru=Чурин универмаг;shop=department_store
+1080483644,way,126.66094576521739,45.759333339130436,新吉购物中心,building=yes;name=新吉购物中心;shop=mall
+1081110959,way,126.6703748,45.7820949875,百盛购物中心(太平桥店),building=yes;name=百盛购物中心(太平桥店);shop=mall
+1082607697,way,126.6108260111111,45.73116921111111,和兴商厦,building=yes;name=和兴商厦;name:zh=和兴商厦;name:zh-Hans=和兴商厦;name:zh-Hant=和興商廈;shop=mall
+1084536979,way,126.59845665714286,45.823617157142856,红星美凯龙（松北商场）,building=yes;name=红星美凯龙（松北商场）;shop=mall
+1084536980,way,126.59538682,45.82223158,,building=yes;shop=mall
+1085092256,way,126.60087668000001,45.83640196,龙建松北综合经营生产中心,building=retail;name=龙建松北综合经营生产中心
+1086607700,way,126.51411446,45.80373908,,building=yes;shop=mall
+1099735727,way,126.6395234142857,45.820680485714284,,building=retail
+1099886144,way,126.53504347142858,45.6970371,绿地宝仕,brand=BMW;brand:wikidata=Q26678;building=retail;name=绿地宝仕;name:en=BMW;shop=car
+1099886145,way,126.53423394,45.6964308,尊荣捷豹路虎,brand=Jaguar;brand:wikidata=Q21170490;building=retail;name=尊荣捷豹路虎;name:en=Jaguar;shop=car
+1099886146,way,126.53359943999999,45.696062080000004,尊荣沃尔沃,brand=Volvo;brand:wikidata=Q215293;building=retail;name=尊荣沃尔沃;name:en=Volvo;shop=car
+1099886147,way,126.53319654285714,45.69556511428571,Maserati,brand=Maserati;brand:wikidata=Q35962;building=retail;name=Maserati;shop=car
+1099886148,way,126.53450968181818,45.69807589090909,绿地名凯,brand=Cadillac;brand:wikidata=Q27436;building=retail;name=绿地名凯;name:en=Cadillac;shop=car
+1099886149,way,126.54645078000001,45.70575552,美中福特4S店,building=retail;name=美中福特4S店
+1099886150,way,126.54695756000001,45.70606062,中实上汽大众4S店,building=retail;name=中实上汽大众4S店
+1125728286,way,126.57553843999999,45.93895024,义乌小商品城,building=yes;name=义乌小商品城;shop=mall
+1178002780,way,126.53849968571429,45.872169528571426,,building=retail
+1178002781,way,126.53997114545454,45.87199063636364,,building=retail
+1178002782,way,126.54137679090908,45.87177280909091,,building=retail
+1178002783,way,126.54279138181818,45.871548136363636,,building=retail
+1178002784,way,126.54470618181817,45.87124882727273,,building=retail
+1178002785,way,126.54591396363638,45.87106005454546,,building=retail
+1178002786,way,126.5470102,45.87086707142857,,building=retail
+1317895031,way,126.6271947,45.77154838571429,,building=retail;building:levels=2;height=8;historic=yes
+1317895035,way,126.62962239999999,45.77183727777778,KC皮草,building=retail;building:levels=12;name=KC皮草
+1317926215,way,126.63116845,45.77210513333333,,building=retail;building:levels=8
+1317926216,way,126.63209215555555,45.772484444444444,,building=retail;building:levels=3
+1318024103,way,126.63394056666665,45.77279261666666,,building=retail;building:levels=3;historic=yes;note=朴素做法，俄式
+1318024104,way,126.6335074,45.7727387125,应大皮草,building=retail;building:levels=10;name=应大皮草
+1318126983,way,126.63313034285714,45.77399797142857,奖杯证书,building=retail;name=奖杯证书
+1318126985,way,126.6341278,45.77377653333334,,building=retail;building:levels=6
+1318126996,way,126.62844069166665,45.77248529166667,装饰批发市场,building=retail;building:levels=6;name=装饰批发市场
+1318126999,way,126.62870256666668,45.77286696666667,鲍式五金,building=retail;building:levels=6;historic=yes;name=鲍式五金;note=欧式
+1318127000,way,126.62912534285715,45.77330490000001,,building=retail;building:levels=6;historic=yes;note=俄式，高规格，保存完好，规整对称
+1318127003,way,126.63168308333333,45.77578069166666,,building=retail;building:levels=6;historic=yes;note=朴素做法
+1318127022,way,126.63018168571429,45.77344994285715,仓库,building=retail;name=仓库
+1379456149,way,126.4890921,45.876567025,,building=retail
+1517501514,way,126.6803843368421,45.78388728421053,校友广场,building=retail;name=校友广场
+1530349226,way,126.60479373999999,45.976501459999994,,building=retail
+1530349227,way,126.60484516,45.976141319999996,,building=retail
+1530349229,way,126.60482224,45.975709720000005,,building=retail
+1530362242,way,126.61219618,45.974734080000005,,building=retail
+1530362243,way,126.61214164444443,45.97516571111111,,building=retail
+1530362244,way,126.61214474285714,45.97597005714285,,building=retail
+1530362245,way,126.61214104444444,45.9755576,,building=retail
+1530362262,way,126.6088141,45.97563658571429,,building=retail
+1530362263,way,126.60898792857142,45.975268885714286,,building=retail
+1530362264,way,126.60908241428571,45.974876571428574,,building=retail
+1530362265,way,126.60915434,45.974494379999996,,building=retail

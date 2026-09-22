@@ -1,0 +1,107 @@
+id,type,lon,lat,name,tags
+334358067,node,126.6254465,45.7600422,哈尔滨,alt_name=哈尔滨站;哈尔滨火车站;Harbin Railway Station;name=哈尔滨;name:cs=Charbin;name:en=Harbin;name:ko=하얼빈역;name:ru=Харбин
+678564923,node,126.7056057,45.7865776,哈尔滨东,addr:city=哈尔滨市;addr:district=火车头街道;addr:housenumber=1;addr:province=黑龙江省;addr:street=南棵街;alt_name=哈尔滨东站
+717572642,node,126.6776553,45.6935186,孙家,alt_name=孙家站;孙家火车站;Sunjia Railway Station;name=孙家;name:en=Sunjia;name:ru=Суньцзя;name:zh=孙家;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段
+2155516551,node,126.5723242,45.7051442,哈尔滨西,alt_name=哈尔滨西站;Harbin West Railway Station;name=哈尔滨西;name:en=Harbin West;name:ru=Харбин-Западный;name:zh=哈尔滨西;operator=中国铁路哈尔滨局集团有限公司 哈尔滨站
+2168572656,node,126.6408038,45.9967354,呼兰,name=呼兰;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station;railway=station;railway:ref=59789;wikidata=Q19850086
+2333085938,node,126.6566468,45.7792087,滨江,addr:city=哈尔滨市;addr:district=道外区;addr:housenumber=2;addr:province=黑龙江省;addr:street=滨江街;alt_name=滨江站;滨江火车站;Binjiang Railway Station
+2333085945,node,126.6695162,45.5834093,平房,alt_name=平房站;平房火车站;Pingfang Railway Station;internet_access=no;name=平房;name:en=Pingfang;name:zh=平房;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段
+2333085949,node,126.6443828,45.7286233,王兆屯,alt_name=王兆屯站;王兆屯火车站;Wangzhaotun Railway Station;name=王兆屯;name:en=Wangzhaotun;name:ja=王兆屯駅;name:ru=Ванчжаотунь;name:zh=王兆屯
+2333085951,node,126.6737467,45.7189791,香坊,alt_name=香坊站;香坊火车站;Xiangfang Railway Station;name=香坊;name:en=Xiangfang;name:ru=Сянфан;name:zh=香坊;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段
+2333085952,node,126.7619428,45.7096965,新香坊,alt_name=新香坊站;新香坊火车站;Xinxiangfang Railway Station;name=新香坊;name:en=Xinxiangfang;name:zh=新香坊;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station
+2344167680,node,126.6596935,45.8393255,新松浦,alt_name=新松浦站;新松浦火车站;Xinsongpu Railway Station;name=新松浦;name:en=Xinsongpu;name:zh=新松浦;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station
+2344167681,node,126.6378028,45.9077269,徐家,alt_name=徐家站;徐家火车站;Xujia Railway Station;name=徐家;name:en=Xujia;name:zh=徐家;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station
+2348271088,node,126.5393119,45.6692303,王岗,alt_name=王岗站;王岗火车站;Wanggang Railway Station;name=王岗;name:en=Wanggang;name:ru=Ванган;name:zh=王岗;old_name=沈家王岗
+2538010636,node,126.6092577,45.7307165,和兴路,name=和兴路;name:en=Hexing Road;name:ru=Улица Хэсин;name:zh=和兴路;name:zh-Hans=和兴路;name:zh-Hant=和興路
+2538010641,node,126.6159233,45.6678196,哈尔滨南站,name=哈尔滨南站;name:en=Harbin South Railway Station;name:ru=Южный вокзал;public_transport=station;railway=station;station=subway
+2538010643,node,126.6218006,45.7426306,哈工大,name=哈工大;name:en=Harbin Institute of Technology;name:ru=Технологический университет;public_transport=station;railway=station;station=subway
+2538010645,node,126.6130206,45.6806928,哈达,name=哈达;name:en=Hada;name:ru=Хада;public_transport=station;railway=station;station=subway
+2538010661,node,126.6501758,45.7670557,烟厂,name=烟厂;name:en=Tobacco Manufacturer;name:ru=Табачная фабрика;name:zh=烟厂;public_transport=station;railway=station
+2538010664,node,126.6059686,45.7129698,理工大学,name=理工大学;name:en=Harbin University of Science and Technology;name:ru=Университет науки и техники;name:zh=理工大学;name:zh-Hans=理工大学;name:zh-Hant=理工大學
+2538010666,node,126.6149408,45.736739,西大桥,internet_access=yes;name=西大桥;name:en=Xidaqiao;name:ru=Западный мост;name:zh=西大桥;name:zh-Hans=西大桥
+2538010671,node,126.6076854,45.7050819,黑龙江大学,name=黑龙江大学;name:en=Heilongjiang University;name:ru=Хэйлунцзянский университет;name:zh=黑龙江大学;name:zh-Hans=黑龙江大学;name:zh-Hant=黑龍江大學
+2662697995,node,126.9885306,45.5505656,阿城,alt_name=阿城站;阿城火车站;Acheng Railway Station;name=阿城;name:en=Acheng;name:zh=阿城;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station
+2662698235,node,126.8304017,45.6975918,成高子,name=成高子;name:en=Chenggaozi;name:zh=成高子;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;railway:ref=61946
+3701366547,node,126.5295861,45.8480841,哈尔滨北,alt_name=哈尔滨北站;Harbin North;Harbin North Railway Station;name=哈尔滨北;name:en=Harbin North;name:ru=Харбин-Северный;name:zh=哈尔滨北;operator=中国铁路哈尔滨局集团有限公司 哈尔滨站
+4632610567,node,126.6187878,45.6543645,同江路,name=同江路;name:en=Tongjiang Road;name:ru=Улица Тунцзян;name:zh=同江路;public_transport=station;railway=station
+4632610574,node,126.6274213,45.6436291,瓦盆窑,name=瓦盆窑;name:en=Wapenyao;name:ru=Вапэньяо;name:zh=瓦盆窑;public_transport=station;railway=station
+4632610581,node,126.6305495,45.6305489,镜泊路,name=镜泊路;name:en=Jingpo Road;name:ru=Улица Цзинпо;name:zh=镜泊路;public_transport=station;railway=station
+4632610584,node,126.641867,45.6134208,渤海路,name=渤海路;name:en=Bohai Road;name:ru=Улица Бохай;name:zh=渤海路;public_transport=station;railway=station
+4632610692,node,126.6266745,45.6038172,新疆大街,name=新疆大街;name:en=Xinjiang Street;name:ru=Синьцзянский проспект;public_transport=station;railway=station;station=subway
+5003354058,node,126.569333,45.8306259,庙台子,name=庙台子;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station;railway=station;railway:ref=57329;wikidata=Q11063113
+6314289680,node,126.8999599,45.7372197,新香坊北,alt_name=新香坊北站;name=新香坊北;operator=中国铁路哈尔滨局集团有限公司 哈尔滨站;public_transport=station;railway=station;railway:ref=61175
+6314359568,node,127.0175194,45.5874877,阿城北,name=阿城北;operator=中国铁路哈尔滨局集团有限公司 哈尔滨站;railway=station;railway:ref=61177;train=yes
+6622334817,node,126.6372431,45.6985375,肿瘤医院,name=肿瘤医院;name:en=Harbin Medical University Cancer Hospital;name:ru=Онкологическая больница;name:zh=肿瘤医院;name:zh-Hans=肿瘤医院;name:zh-Hant=腫瘤醫院
+6898644307,node,126.5820809,45.78259,太阳岛,name=太阳岛;name:en=Sun Island;name:ru=Солнечный остров;name:zh=太阳岛;name:zh-Hans=太阳岛;name:zh-Hant=太陽島
+6898644315,node,126.5434384,45.8212169,龙川路,name=龙川路;name:en=Longchuan Road;name:ru=Улица Лунчуань;public_transport=station;railway=station;station=subway
+7921695493,node,126.5465636,45.8049263,世茂大道,name=世茂大道;name:en=Shimao Avenue;name:ru=Проспект Шимао;public_transport=station;railway=station;station=subway
+7921695524,node,126.6570442,45.740783,省政府,name=省政府;name:en=The People's Government of Heilongjiang Province;name:ru=Администрация провинции;public_transport=station;railway=station;station=subway
+7927375383,node,126.6037783,45.6730264,哈尔滨南,name=哈尔滨南;name:ru=Харбин-Юг;operator=中国铁路哈尔滨局集团有限公司 哈尔滨南站;public_transport=station;railway=station;railway:ref=55793
+8060376207,node,126.6784011,45.6417575,黎明,name=黎明;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;railway:ref=62669;train=yes;wikidata=Q19850170
+8414538208,node,126.6711834,45.7347213,省医院,name=省医院;name:en=Provincial Hospital;name:ru=Провинциальная больница;public_transport=station;railway=station;station=subway
+8416679086,node,126.5317122,45.8504612,哈尔滨北站,name=哈尔滨北站;name:en=Harbin North Railway Station;name:ru=Северный вокзал;public_transport=station;railway=station;station=subway
+8416679114,node,126.5980977,45.7714628,人民广场,name=人民广场;name:en=People's Square;name:ru=Народная площадь;name:zh=人民广场;name:zh-Hans=人民广场;name:zh-Hant=人民廣場
+8416702418,node,126.6106826,45.7669453,中央大街,name=中央大街;name:en=Zhongyang Street;name:ru=Центральный проспект;name:zh=中央大街;name:zh-Hans=中央大街;name:zh-Hant=中央大街
+8416702419,node,126.6192513,45.7638942,尚志大街,air_conditioning=yes;internet_access=yes;name=尚志大街;name:en=Shangzhi Street;name:ru=Проспект Шанчжи;name:zh=尚志大街
+8416702423,node,126.6280383,45.76063,哈尔滨站,air_conditioning=yes;internet_access=yes;name=哈尔滨站;name:en=Harbin Railway Station;name:ru=Харбинский вокзал;name:zh=哈尔滨站
+8416702455,node,126.7366447,45.7249003,气象台,name=气象台;name:en=Meteorological Observatory;name:ru=Метеорологическая обсерватория;public_transport=station;railway=station;station=subway
+8627304262,node,126.7179532,45.7276694,东北农业大学,name=东北农业大学;name:en=Northeast Agricultural University;name:ru=Северо-Восточный сельскохозяйственный университет;public_transport=station;railway=station;station=subway
+8944366797,node,126.5687338,45.8478502,西庙台子,name=西庙台子;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;wikidata=Q24862696;wikipedia=zh:西庙台子站
+8946262629,node,126.6043626,45.7207379,学府路,alt_name=学府路地铁站;alt_name:en=Xue Fu Road Subway entrance;alt_name:zh=学府路地铁站;internet_access=yes;name=学府路;name:en=Xuefu Road
+8946555592,node,126.4571241,45.8831297,万乐,name=万乐;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;railway:ref=57332;wikidata=Q10864847;wikipedia=zh:万乐站
+8946555593,node,126.4333212,45.7098205,陈家,name=陈家;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;railway:ref=55810;wikidata=Q19850004;wikipedia=zh:陈家站
+8948967845,node,126.6813483,45.7925769,太平桥,name=太平桥;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station;railway=station;railway:ref=59771;wikidata=Q10941390
+8957717573,node,126.5998063,45.8472675,松浦,disused:railway=station;name=松浦;public_transport=station;railway=station;train=yes
+9024004191,node,126.5375245,45.8718244,江北大学城,air_conditioning=yes;internet_access=yes;name=江北大学城;name:en=Jiangbei University Town;name:ru=Университетский городок Цзянбэй;name:zh=江北大学城
+9024058911,node,126.6995116,45.7328648,南直路,name=南直路;name:en=Nanzhi Road;name:ru=Улица Наньчжи;public_transport=station;railway=station;station=subway
+9026173164,node,126.5619361,45.7766019,冰雪大世界,name=冰雪大世界;name:en=Ice and Snow World;name:ru=Мир льда и снега;name:zh=冰雪大世界;name:zh-Hans=冰雪大世界;name:zh-Hant=冰雪大世界
+9112308404,node,126.5345838,45.83315,大耿家,name=大耿家;name:en=Dagengjia;name:ru=Дагэнцзя;public_transport=station;railway=station;station=subway
+9113148974,node,126.6868661,45.7350458,珠江路,name=珠江路;name:en=Zhujiang Road;name:ru=Улица Чжуцзян;public_transport=station;railway=station;station=subway
+9131669859,node,126.5532261,45.6873863,夏家,name=夏家;name:ru=Сяцзя;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;wikipedia=zh:夏家站
+9131669864,node,126.7158875,45.741087,东门,name=东门;name:en=Dongmen Station;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station;railway:ref=62665;train=yes
+9131669865,node,126.6322468,45.8753018,北松浦,name=北松浦;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;public_transport=station;railway=station;railway:ref=59780;wikipedia=zh:北松浦站
+9131669868,node,126.974616,45.7173493,后沟屯,name=后沟屯;operator=中国铁路哈尔滨局集团有限公司 哈尔滨车务段;railway=station
+9131669869,node,126.8830025,45.6972664,前霍家屯,name=前霍家屯;operator=宾西地方铁路;railway=station
+9137873796,node,126.3384204,45.9287369,对青山,name=对青山;operator=中国铁路哈尔滨局集团有限公司 大庆车务段;railway=station;railway:ref=57344;wikidata=Q10956657;wikipedia=zh:对青山站
+9238112432,node,126.6811678,45.7856727,交通学院,name=交通学院;name:en=Jiaotongxueyuan;name:ru=Транспортный университет;public_transport=station;railway=station;station=subway
+9238112433,node,126.6918757,45.7860909,桦树街,name=桦树街;name:en=Huashu Street;name:ru=Улица Хуашу;public_transport=station;railway=station;station=subway
+9238112434,node,126.7029173,45.787419,哈尔滨东站,name=哈尔滨东站;name:en=Harbin East Railway Station;name:ru=Восточный вокзал;public_transport=station;railway=station;station=subway
+9238176869,node,126.6377342,45.7563803,博物馆,air_conditioning=yes;name=博物馆;name:en=Museum of Heilongjiang Province;name:ru=Хэйлунцзянский музей;public_transport=station;railway=station
+9284550315,node,126.552177,45.716894,工农大街,name=工农大街;name:en=Gongnong Street;name:ru=Улица Гуннун;public_transport=station;railway=station;station=subway
+9284589718,node,126.5613823,45.7099136,城乡路,name=城乡路;name:en=Chengxiang Road;name:ru=Улица Чэнсян;public_transport=station;railway=station;station=subway
+9284589737,node,126.5456508,45.7225751,医大一院群力院区,name=医大一院群力院区;name:en=Qunli Hospital;name:ru=Больница Цюньли;name:zh=医大一院群力院区;name:zh-Hans=医大一院群力院区;name:zh-Hant=醫大一院群力院區
+9284589738,node,126.5440043,45.7366756,体育公园,name=体育公园;name:en=Sports Park;name:ru=Спортивный парк;public_transport=station;railway=station;station=subway
+9284589739,node,126.5394206,45.7287069,群力第五大道,name=群力第五大道;name:en=Qunli 5th Avenue;name:ru=Пятой авеню Цюньли;public_transport=station;railway=station;station=subway
+9293218183,node,126.671505,45.7822797,太平桥,name=太平桥;name:en=Taipingqiao;name:ru=Тайпинцяо;public_transport=station;railway=station;station=subway
+9293218187,node,126.6802809,45.7027191,进乡街,name=进乡街;name:en=Jinxiang Street;name:ru=Улица Цзиньсян;public_transport=station;railway=station;station=subway
+9293218193,node,126.6097981,45.6955916,医大二院,name=医大二院;name:en=The Second Affiliated Hospital of Harbin Medical University;name:ru=Вторая больница Медицинского университета;name:zh=医大二院;name:zh-Hans=医大二院;name:zh-Hant=醫大二院
+9294762952,node,126.6619507,45.773439,工程大学,name=工程大学;name:en=Harbin Engineering University;name:ru=Инженерный университет;name:zh=工程大学;public_transport=station;railway=station
+9295531281,node,126.6477244,45.7482309,工人文化宫,name=工人文化宫;name:en=Workers' Cultural Palace;name:ru=Дворец культуры рабочих;public_transport=station;railway=station;station=subway
+9296054758,node,126.6299721,45.7496381,铁路局,"air_conditioning=yes;internet_access=yes;name=铁路局;name:en=Harbin Railway CO., Ltd;name:ru=Управление железной дороги;name:zh=铁路局"
+11455195447,node,126.6285043,45.7785931,北马路,name=北马路;name:en=Beima Road;name:ru=Улица Бэйма;name:zh=北马路;public_transport=station;railway=station
+11937201593,node,126.6444462,45.7621206,医大一院,name=医大一院;name:en=The First Affiliated Hospital of Harbin Medical University;name:ru=Первая больница Медицинского университета;public_transport=station;railway=station;station=subway
+12375784929,node,126.5912623,45.7639065,上海街,name=上海街;name:en=Shanghai Street;name:ru=Шанхайская улица;public_transport=station;railway=station;station=subway
+12375784934,node,126.606354,45.7752346,友谊宫,name=友谊宫;name:en=Friendship Palace Hotel;name:ru=Дворец Дружбы;public_transport=station;railway=station;station=subway
+12375784935,node,126.6181463,45.7773695,兆麟公园·市儿童医院,name=兆麟公园·市儿童医院;name:en=Zhaolin Park;name:ru=Парк Чжаолинь;public_transport=station;railway=station;station=subway
+12376484635,node,126.5620099,45.7390205,丁香公园,name=丁香公园;name:en=Lilac Park;name:ru=парк Сирени;public_transport=station;railway=station;station=subway
+12376484636,node,126.5784292,45.7412531,河山街,name=河山街;name:en=Heshan Street;name:ru=Улица Хэшань;public_transport=station;railway=station;station=subway
+12376484637,node,126.5879837,45.747028,河松街,name=河松街;name:en=Hesong Street;name:ru=Улица Хэсун;public_transport=station;railway=station;station=subway
+12376484639,node,126.5894136,45.7565571,公路大桥,name=公路大桥;name:en=Highway Bridge;name:ru=Автомобильный мост;public_transport=station;railway=station;station=subway
+12750056578,node,126.5932089,46.007694,呼兰北,name=呼兰北;public_transport=station;railway=station;train=yes
+12756561965,node,126.6827827,45.7104591,汽轮机厂,"name=汽轮机厂;name:en=Turbine Co., Ltd;name:ru=Турбинный завод;public_transport=station;railway=station;station=subway"
+12756561966,node,126.669866,45.6988597,劳动公园,name=劳动公园;name:en=Labor Park;name:ru=Парк Труда;public_transport=station;railway=station;station=subway
+12756561967,node,126.6582118,45.7003857,旭升街,name=旭升街;name:en=Xusheng Street;name:ru=Улица Сюйшэн;public_transport=station;railway=station;station=subway
+12756561968,node,126.5744634,45.7038298,哈尔滨西站,name=哈尔滨西站;name:en=Haxizhan;name:ru=Западный вокзал;name:zh=哈尔滨西站;name:zh-Hans=哈尔滨西站;name:zh-Hant=哈爾濱西站
+12756561969,node,126.6362998,45.7824935,中华巴洛克街区,name=中华巴洛克街区;name:en=Chinese-baroque Block;name:ru=Квартал китайского барокко;public_transport=station;railway=station;station=subway
+12757032503,node,126.5906464,45.6935274,哈西大街,name=哈西大街;name:en=Haxi Street;name:ru=Проспект Хаси;name:zh=哈西大街;name:zh-Hans=哈西大街;name:zh-Hant=哈西大街
+12757424170,node,126.645128,45.7860843,清真寺,name=清真寺;name:en=Harbin Mosque;name:ru=Харбинская мечеть;name:zh=清真寺;public_transport=station;railway=station
+12761882124,node,126.6906217,45.7487723,会展中心,name=会展中心;name:en=Conference and Exhibition Center;name:ru=Конгрессно-выставочный центр;name:zh=会展中心;public_transport=station;railway=station
+12761897965,node,126.6884807,45.7405025,湘江路,name=湘江路;name:en=Xiangjiang Road;name:ru=Улица Сянцзян;public_transport=station;railway=station;station=subway
+12762263095,node,126.6284298,45.6975854,征仪路,name=征仪路;name:en=Zhengyi Road;name:ru=Улица Чжэнъи;public_transport=station;railway=station;station=subway
+12762270327,node,126.5793537,45.6993889,凯盛源广场,name=凯盛源广场;name:en=Kaishengyuan Plaza;name:ru=Площадь Кайшэнъюань;old_name=哈尔滨大街;old_name:en=Harbindajie;public_transport=station
+12762275835,node,126.6845542,45.7732554,大有坊街,name=大有坊街;name:en=Dayoufang Street;name:ru=Улица Даюфан;public_transport=station;railway=station;station=subway
+12762298489,node,126.6847693,45.7290283,公滨路,name=公滨路;name:en=Gongbin Road;name:ru=Улица Гунбинь;public_transport=station;railway=station;station=subway
+12762309403,node,126.6866009,45.7653603,市第二医院,name=市第二医院;name:en=Second Hospital of Harbin City;name:ru=Вторая городская больница;name:zh=市第二医院;public_transport=station;railway=station
+12762323724,node,126.6843534,45.7212816,油坊街,name=油坊街;name:en=Youfang Street;name:ru=Улица Юфан;public_transport=station;railway=station;station=subway
+12762640278,node,126.6615598,45.7868018,靖宇公园,name=靖宇公园;name:en=Jingyu Park;name:ru=Парк Цзинъюй;name:zh=靖宇公园;public_transport=station;railway=station
+12762647484,node,126.6886239,45.7574352,海河东路,name=海河东路;name:en=Haihe East Road;name:ru=Восточная улица Хайхэ;public_transport=station;railway=station;station=subway

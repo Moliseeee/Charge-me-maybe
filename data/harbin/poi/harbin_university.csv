@@ -1,0 +1,99 @@
+id,type,lon,lat,name,tags
+6327452495,node,126.5534588,45.8680502,哈尔滨师范大学（江北校区）,amenity=university;education=university;name=哈尔滨师范大学（江北校区）
+6622279673,node,126.7659805,45.7235883,哈尔滨幼儿师范专科学校,amenity=college;name=哈尔滨幼儿师范专科学校
+9643957864,node,126.6081599,45.6663925,黑龙江旅游职业学院二校区,addr:city=哈尔滨市;addr:province=黑龙江省;amenity=college;education=college;name=黑龙江旅游职业学院二校区
+9934875919,node,126.625646,45.7187472,,amenity=college;education=college
+9934875920,node,126.6264228,45.7150201,东北林业大学经济管理学院,amenity=college;education=college;name=东北林业大学经济管理学院
+9934875921,node,126.6331037,45.721541,东北林业大学-林学院,amenity=college;education=college;name=东北林业大学-林学院
+9934875922,node,126.6347032,45.7210045,土木工程学院,amenity=college;education=college;name=土木工程学院
+9934875923,node,126.6331077,45.720127,东北林业大学-文法学院,amenity=college;education=college;name=东北林业大学-文法学院;name:ru=факультет гуманитарных наук и права
+10006929815,node,126.626538,45.7446978,电气工程及自动化学院,amenity=college;education=college;internet_access=yes;internet_access:fee=customers;name=电气工程及自动化学院;name:en=School of Electrical Engineering and Automation
+10007049211,node,126.6762339,45.7741016,21B,amenity=college;education=college;name=21B
+11210800709,node,126.4573103,45.8050794,哈尔滨工业大学空间环境地面模拟装置,amenity=university;name=哈尔滨工业大学空间环境地面模拟装置
+14127622601,node,126.624991,45.7370112,русский,addr:street=文景头道街;amenity=university;name=русский
+300641796,way,126.6129617,45.69995896,哈尔滨医科大学,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=哈尔滨医科大学;name:en=Harbin Medical University
+300645052,way,126.59933841,45.70537394,哈尔滨学院,addr:postcode=150000;amenity=university;education=university;name=哈尔滨学院;name:ru=Харбинский технологический институт;name:zh=哈尔滨学院
+316890410,way,126.62789369390244,45.71798513292683,东北林业大学,amenity=university;education=university;name=东北林业大学;name:en=Northeast Forestry University;name:ru=Северо-восточный лесной университет
+338589463,way,126.67769264285714,45.7542875,哈尔滨工业大学 (二校区),amenity=university;education=university;name=哈尔滨工业大学 (二校区);name:en=Harbin Institute of Technology (Campus 2);name:ru=Харбинский технологический институт (второй кампус);name:zh=哈尔滨工业大学 (二校区)
+340788060,way,126.67618350454546,45.77480703333333,哈尔滨工程大学,addr:city=Harbin;addr:district=Nangang;addr:housenumber=145;addr:postcode=150001;addr:province=Heilongjiang;addr:street=Nantong (一曼街)
+385366305,way,126.49448268,45.87465338,黑龙江生态工程职业学院,addr:city=Hulan;addr:housenumber=1038;addr:street=学院路;amenity=college;education=college;internet_access=yes
+385366306,way,126.49999275999998,45.87544552,哈尔滨信息工程学院,addr:city=Harbin;addr:housenumber=9;addr:postcode=150025;addr:street=学院路;amenity=college;education=college
+385366307,way,126.497307525,45.86895705,黑龙江建筑职业技术学院,addr:housenumber=999;addr:street=学院路;amenity=college;education=college;email=hcc@hict.org.cn;internet_access=yes
+385366308,way,126.52382472,45.873776559999996,黑龙江农垦职业学院,amenity=university;name=黑龙江农垦职业学院;name:zh=黑龙江农垦职业学院;name:zh-Hans=黑龙江农垦职业学院;name:zh-Hant=黑龍江農墾職業學院;operator=黑龙江农垦职业学院
+385366309,way,126.52039654615383,45.87003795384616,黒龙江工商学院,amenity=university;internet_access=wlan;name=黒龙江工商学院;old_name=东北农业大学成栋学院
+385366310,way,126.51506566666666,45.869991088888895,黑龙江信息技术职业学院,amenity=university;name=黑龙江信息技术职业学院;name:zh=黑龙江信息技术职业学院;name:zh-Hans=黑龙江信息技术职业学院;name:zh-Hant=黑龍江信息技術職業學院;operator=黑龙江信息技术职业学院
+385366311,way,126.5194947,45.86451748,黑龙江农业工程职业学院（江北校区）,amenity=university;name=黑龙江农业工程职业学院（江北校区）
+385366312,way,126.52451765999999,45.86549182,哈尔滨远东理工学院,amenity=university;name=哈尔滨远东理工学院;old_name=哈尔滨理工大学远东学院
+385368826,way,126.53399932380952,45.867890838095235,黑龙江公安警官职业学院,amenity=university;education=university;name=黑龙江公安警官职业学院;name:zh=黑龙江公安警官职业学院;name:zh-Hans=黑龙江公安警官职业学院;name:zh-Hant=黑龍江公安警官職業學院
+385368827,way,126.53482261666666,45.87445448333333,哈尔滨华德学院,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=哈尔滨华德学院;name:zh=哈尔滨华德学院
+385368828,way,126.544739375,45.873840175,哈尔滨广厦学院,addr:city=Harbin;addr:district=Hulan;addr:housenumber=1;addr:province=Heilongjiang;addr:street=黑大线;amenity=college
+385368829,way,126.55243733392857,45.86437010714286,哈尔滨师范大学,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=哈尔滨师范大学;name:en=Harbin Normal University
+385368830,way,126.54641997777779,45.85698127777778,黑龙江外国语学院,addr:city=Harbin;addr:district=Hulan;addr:housenumber=1;addr:postcode=150025;addr:province=Heilongjiang;addr:street=South Shida Road
+385368831,way,126.55443893076924,45.84410444615385,哈尔滨石油学院,addr:city=Harbin;addr:district=Songbei;addr:housenumber=297;addr:postcode=150028;addr:province=Heilongjiang;addr:street=Songpu Road
+429662552,way,126.68282403,45.782623295,黑龙江工程学院,addr:city=Harbin;addr:district=Daowai;addr:housenumber=999;addr:postcode=150050;addr:province=Heilongjiang;addr:street=红旗大街
+573481377,way,126.68321232000001,45.75801006,黑龙江科技大学-成人教育学院,amenity=university;education=university;name=黑龙江科技大学-成人教育学院;name:en=Heilongjiang University of Science and Technology - Adult Pedagogy School;name:zh=黑龙江科技大学-成人教育学院
+573792237,way,126.72101188172043,45.741646966666664,东北农业大学,amenity=university;barrier=wall;education=university;internet_access=yes;name=东北农业大学;name:en=Northeast Agricultural University NEAU
+642650791,way,126.48578322,45.875399650000006,黑龙江财经学院,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=黑龙江财经学院;name:en=Heilongjiang University of Finance and Economics
+642650792,way,126.48879408,45.8812532,哈尔滨劳动技师学院,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=哈尔滨劳动技师学院;name:zh=哈尔滨技师学院
+668845810,way,126.66656524285715,45.71770595714286,黑龙江省煤田设计院,amenity=college;name=黑龙江省煤田设计院
+674119414,way,126.69113545483872,45.669717051612906,空军航空大学,amenity=university;education=university;landuse=military;name=空军航空大学
+674141162,way,126.61675767142857,45.67346132857143,黑龙江省工会干部学院,amenity=college;education=college;name=黑龙江省工会干部学院
+674141227,way,126.65071234615385,45.66480766923077,哈尔滨职业技术大学,amenity=college;education=college;name=哈尔滨职业技术大学
+674141243,way,126.65366389090909,45.6543515,哈尔滨剑桥学院,amenity=college;education=college;name=哈尔滨剑桥学院
+674173616,way,126.65522641818183,45.573382654545455,黑龙江东方学院,amenity=college;name=黑龙江东方学院
+674173713,way,126.63226473200001,45.577095660000005,哈尔滨铁道职业技术学院,amenity=college;name=哈尔滨铁道职业技术学院
+674173724,way,126.64247463846154,45.576937515384614,黑龙江民族职业学院,amenity=college;name=黑龙江民族职业学院
+675381285,way,126.4677664,45.800204719999996,滨才交通服务学校,amenity=college;education=college;name=滨才交通服务学校
+675464043,way,126.55758261,45.81266132,哈尔滨商业大学江北校区,addr:city=哈尔滨市;addr:district=哈尔滨新区;addr:housenumber=1;addr:province=黑龙江省;addr:street=学海街;amenity=university
+675540778,way,126.56569376666666,45.82872869166667,哈尔滨音乐学院,addr:city=Harbin;addr:district=Songbei;addr:housenumber=3179;addr:province=Heilongjiang;addr:street=Xuezi Street;amenity=college
+675558178,way,126.64723049705881,45.81687455882353,黑龙江科技大学,addr:district=Song Bei;addr:housenumber=2468;addr:street=Puyuan Road;amenity=university;name=黑龙江科技大学;website=http://www.usth.edu.cn/
+675562100,way,126.68319919166667,45.85605438333334,黑龙江冰雪体育职业学院,amenity=university;name=黑龙江冰雪体育职业学院
+675609416,way,126.47641561666667,45.834210083333325,铁建工程技工学校,amenity=college;name=铁建工程技工学校
+675609558,way,126.4890659888889,45.869948666666666,黑龙江省地理信息产业园,amenity=college;internet_access=yes;internet_access:fee=customers;name=黑龙江省地理信息产业园;name:zh=黑龙江省地理信息产业园;name:zh-Hans=黑龙江省地理信息产业园
+675631535,way,126.54844584285715,45.891729157142855,黑龙江省民政职业技术学校,amenity=college;name=黑龙江省民政职业技术学校
+705295154,way,126.73264569583334,45.71704356666667,哈尔滨金融学院,amenity=college;education=college;name=哈尔滨金融学院
+705423021,way,126.6755218,45.72181162,黑龙江省国资技工学校,amenity=college;name=黑龙江省国资技工学校
+705428987,way,126.70060194285715,45.71618327142857,哈铁党校,amenity=college;education=college;name=哈铁党校
+705444743,way,126.69024696,45.73125778,国家电网黑龙江电力职工大学,amenity=university;education=university;name=国家电网黑龙江电力职工大学
+705444744,way,126.6914041,45.73268818571428,哈尔滨电力职业技术学院,amenity=college;education=college;name=哈尔滨电力职业技术学院
+705444747,way,126.67211617999999,45.72690506,黑龙江省中医药科学院,amenity=college;name=黑龙江省中医药科学院
+705616835,way,126.70839012000002,45.73059224,东北农业大学管理干部学院,amenity=college;name=东北农业大学管理干部学院
+705716200,way,126.64073886363636,45.72608871818182,黑龙江中医药大学,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=黑龙江中医药大学;name:en=Heilongjiang University of Chinese Medicine
+705753731,way,126.60250113636363,45.71356107272727,黑龙江职业学院,amenity=college;education=college;name=黑龙江职业学院;name:zh=黑龙江职业学院;name:zh-Hans=黑龙江职业学院;name:zh-Hant=黑龍江職業學院
+723992561,way,126.60954705555554,45.70030757777778,成人教育学院,amenity=college;education=college;internet_access=yes;internet_access:fee=customers;name=成人教育学院;name:zh=成人教育学院
+724192057,way,126.6027347,45.70043354,哈尔滨学院,addr:postcode=150000;amenity=university;education=university;name=哈尔滨学院;name:ru=Харбинский технологический институт;name:zh=哈尔滨学院
+782079568,way,126.766533875,45.72440975,哈尔滨幼儿师范专科学校,amenity=college;name=哈尔滨幼儿师范专科学校
+857148813,way,126.67175167647059,45.75709235882353,哈尔滨体育学院,addr:city=哈尔滨市;addr:district=南岗区;addr:housenumber=1;addr:postcode=150000;addr:province=黑龙江省;addr:street=大成街
+861001209,way,126.72335422857142,45.7244365,黑龙江艺术职业学院,addr:city=哈尔滨市;addr:district=香坊区;addr:housenumber=108;addr:postcode=150030;addr:province=黑龙江省;addr:street=公滨路
+868615812,way,126.64304914666667,45.841271066666664,黑龙江省纪检监察干部学院,amenity=college;education=college;name=黑龙江省纪检监察干部学院
+923339635,way,126.4814054,45.88428898,华艺舞蹈艺术中等职业学校,amenity=college;education=college;name=华艺舞蹈艺术中等职业学校
+959733536,way,126.5463227,45.82803818333334,黑龙江应用职业学院,amenity=college;education=college;name=黑龙江应用职业学院
+986525423,way,126.60895627,45.68611724,黑龙江护理高等专科学校,amenity=college;education=college;name=黑龙江护理高等专科学校;name:zh=黑龙江护理高等专科学校;name:zh-Hans=黑龙江护理高等专科学校;name:zh-Hant=黑龍江護理高等專科學校
+986525424,way,126.61045521818183,45.681021327272724,哈尔滨职业技术大学(学府院区),amenity=college;education=college;name=哈尔滨职业技术大学(学府院区)
+986527132,way,126.61868125999999,45.68486534,玉米研究所,amenity=college;education=college;name=玉米研究所;name:zh=玉米研究所;name:zh-Hans=玉米研究所;name:zh-Hant=玉米研究所
+1049407671,way,126.60773866,45.66693156,黑龙江旅游职业学院二校区,addr:city=哈尔滨市;addr:district=南岗区;addr:province=黑龙江省;amenity=college;education=college;name=黑龙江旅游职业学院二校区
+1060235769,way,126.62736911538461,45.70865663846154,三号教学楼,amenity=college;education=college;name=三号教学楼
+1060235770,way,126.628126784,45.708483524,二号教学楼,amenity=college;education=college;name=二号教学楼
+1060235771,way,126.62929864,45.707958059999996,一号教学楼,amenity=college;education=college;name=一号教学楼
+1082254086,way,126.61858590000001,45.724136533333336,哈尔滨师范大学（江南校区）,amenity=university;education=university;name=哈尔滨师范大学（江南校区）;name:ru=Харбинский педагогический университет (кампус Цзяннань)
+1082254087,way,126.61500132,45.71967358,哈尔滨市行政学院,amenity=college;education=college;name=哈尔滨市行政学院
+1082349946,way,126.60802269999999,45.722180120000004,黑龙江省行政学院,amenity=college;education=college;name=黑龙江省行政学院
+1082349971,way,126.6134148,45.728873,黑龙江开放大学,amenity=university;education=university;name=黑龙江开放大学
+1082708096,way,126.63515367142857,45.71477351428571,东北林业大学东校区,amenity=university;education=university;name=东北林业大学东校区
+1082708097,way,126.63448705833333,45.72376079166667,东北林业大学北校区,amenity=university;education=university;name=东北林业大学北校区;operator=东北林业大学;operator:type=government
+1083005741,way,126.6315581857143,45.726160642857145,黑龙江省妇女干部学院,amenity=college;education=college;name=黑龙江省妇女干部学院;name:zh=黑龙江省妇女干部学院;name:zh-Hans=黑龙江省妇女干部学院;name:zh-Hant=黑龍江省婦女幹部學院
+1083005750,way,126.64239528571429,45.72150342857143,哈尔滨师范大学艺术学校,amenity=university;education=university;name=哈尔滨师范大学艺术学校;name:zh=哈尔滨师范大学艺术学校;name:zh-Hans=哈尔滨师范大学艺术学校;name:zh-Hant=哈爾濱師範大學藝術學校
+1084183064,way,126.61278994999999,45.714351425,哈尔滨理工大学,amenity=university;education=university;internet_access=yes;internet_access:fee=customers;name=哈尔滨理工大学;name:en=Harbin University of Science and Technology
+1089666933,way,126.60155983636363,45.73772961363637,哈尔滨商业大学（南区）,amenity=university;name=哈尔滨商业大学（南区）
+1099886139,way,126.54867552,45.67078592,黑龙江农业工程职业学院（南岗校区）,amenity=college;education=college;name=黑龙江农业工程职业学院（南岗校区）
+1099886140,way,126.55028696,45.6740077,黑龙江农业工程职业学院（南岗校区）,amenity=college;education=college;name=黑龙江农业工程职业学院（南岗校区）
+1116094496,way,126.61580203125,45.64499160625,黑龙江司法警官职业学院,amenity=college;education=college;name=黑龙江司法警官职业学院
+1150498437,way,126.79432176666667,45.637750016666665,哈尔滨城市职业学院,amenity=college;name=哈尔滨城市职业学院
+1180475733,way,126.59395517142858,45.70248265714286,,amenity=college;education=college
+1181129346,way,126.53324771454545,45.66829982,空军哈尔滨飞行学院,amenity=college;education=college;landuse=military;name=空军哈尔滨飞行学院
+1182749209,way,126.63250212857143,45.99611085714286,黑龙江大学呼兰校区,amenity=university;education=university;name=黑龙江大学呼兰校区
+1312585566,way,126.457812575,45.8283405375,东北美术文化艺术学校,amenity=college;name=东北美术文化艺术学校
+1313317400,way,126.70199462000001,45.71556665999999,黑龙江省教育学院香坊校区,amenity=college;education=college;name=黑龙江省教育学院香坊校区
+1322936443,way,126.62477919999999,45.70870155,哈尔滨理工大学 南区,amenity=university;education=university;name=哈尔滨理工大学 南区
+1349517475,way,126.57240601666666,45.89861951666666,中银黑龙江研修中心,amenity=college;name=中银黑龙江研修中心;operator=中国银行;operator:type=corporation
+1414596360,way,126.64722605000001,45.7190401,哈尔滨理工大学(东区),amenity=university;education=university;name=哈尔滨理工大学(东区);name:en=Harbin University of Science and Technology;wikidata=Q5654457;wikipedia=zh:哈尔滨理工大学

@@ -1,0 +1,5 @@
+id,type,lon,lat,name,tags
+409674726,way,126.66177358965518,45.6019320137931,哈尔滨平房机场,aeroway=aerodrome;iata=PFA;name=哈尔滨平房机场;name:en=Harbin Pingfang Airport;name:zh=哈尔滨平房机场;operator=中国飞龙通用航空有限公司
+674204092,way,126.6964347862069,45.6640553137931,双榆树机场,aeroway=aerodrome;landuse=military;military=airfield;name=双榆树机场;name:ru=Аэропорт Шуангюшу;source=ourairports.com
+674226602,way,126.52017993333334,45.67101175833333,王岗空军基地,aeroway=aerodrome;landuse=military;military=airfield;name=王岗空军基地
+1133286020,way,126.54790998333333,45.90766431666666,黑龙江科大格羿无人机训练基地旋翼机培训机场,aeroway=aerodrome;name=黑龙江科大格羿无人机训练基地旋翼机培训机场

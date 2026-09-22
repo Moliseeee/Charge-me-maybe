@@ -1,0 +1,39 @@
+id,type,lon,lat,name,tags
+1719066053,node,126.6181218,45.7685079,Renhe Spring,name=Renhe Spring;shop=supermarket
+1719066055,node,126.6178616,45.7698887,,name:en=Mykal Supermarket;shop=supermarket
+1719076645,node,126.625368,45.7694435,Zhenlong,name=Zhenlong;shop=supermarket
+1719100457,node,126.6157615,45.7711721,Madi'er Shopping Mall,name=Madi'er Shopping Mall;shop=supermarket
+1804642166,node,126.6243033,45.746517,fartpigshop,description=sell pork;name=fartpigshop;shop=supermarket;source=website
+4464705990,node,126.6386644,45.7694427,,name:en=super market nanji;shop=supermarket
+4464719696,node,126.6397551,45.757887,er shau market,name=er shau market;name:zh=er shau market;shop=supermarket
+4464720290,node,126.7184678,45.7294748,好又多超市,name=好又多超市;shop=supermarket
+4464720594,node,126.6227537,45.7465305,electric markets,name=electric markets;name:zh=electric markets;shop=supermarket
+4464720597,node,126.6882676,45.7246812,shoe market. 379,name=shoe market. 379;name:ru=Хозяйственный;name:zh=shoe market. 379;shop=supermarket
+4469528389,node,126.6621781,45.7739499,,name:en=electric market near heu;name:ru=Рынок электроники инженерного университета;shop=supermarket
+4509802489,node,126.586035,45.7324822,,name:en=super market near hachida;shop=supermarket
+4608961382,node,126.6845056,45.7453379,中财超市,name=中财超市;shop=supermarket
+4613933800,node,126.6832282,45.7529888,地利生鲜,name=地利生鲜;shop=supermarket
+4631492189,node,126.691487,45.727418,,name:en=cloth(near walmark);shop=supermarket
+4677679989,node,126.6954439,45.760757,cake market 82 bus from mosque,name=cake market 82 bus from mosque;name:zh=cake market 82 bus from mosque;shop=supermarket
+5507604911,node,126.5331012,45.7404358,家得乐超市,addr:city=哈尔滨市;addr:district=道里区;addr:housenumber=4355号;addr:province=黑龙江省;addr:street=群力第一大道;name=家得乐超市
+5725807576,node,126.5109744,45.8240848,中央红超市,name=中央红超市;shop=supermarket
+6056594806,node,126.6425847,45.7185571,乐松广场,name=乐松广场;shop=supermarket
+6819766689,node,126.5966881,45.7584642,,shop=supermarket
+7087890406,node,126.6129761,45.7700664,哈尔信食品超市(中央商城店),check_date=2024-08-26;level=-1;name=哈尔信食品超市(中央商城店);name:ru=Большой супермаркет на минус 1 этаже;shop=supermarket
+7090427520,node,126.6279349,45.6969686,,name:en=ChinaSun Supermarket;shop=supermarket
+7094226747,node,126.6004632,45.7474605,,name:en=Carrefour;shop=supermarket
+8385884173,node,126.5805021,45.7350371,比优特世纪联华超市,name=比优特世纪联华超市;payment:cash=yes;payment:mastercard=yes;payment:telephone_cards=yes;payment:visa=yes;shop=supermarket
+9247407042,node,126.5006151,45.8257051,小超市,name=小超市;shop=supermarket
+9689532302,node,126.712377,45.7716062,三辆职工超市,name=三辆职工超市;shop=supermarket
+9934875918,node,126.6079052,45.7077069,中央红超市,name=中央红超市;name:zh=中央红超市;name:zh-Hans=中央红超市;name:zh-Hant=中央紅超市;shop=supermarket
+10006941225,node,126.6265151,45.7418745,学子超市,name=学子超市;name:zh=学子超市;note=中央红小月亮(工大店);shop=supermarket
+10031968592,node,126.569367,45.7277584,世纪联华连锁超市,name=世纪联华连锁超市;shop=supermarket
+11853019369,node,126.6901048,45.7549211,,addr:postcode=150000;name:en=Hong bo Central Park;shop=supermarket
+11909641369,node,126.6096611,45.7765119,比优特超市(中央大街店),addr:postcode=150000;name=比优特超市(中央大街店);name:en=Biyoute Supermarket;name:ru=Продуктовый супермаркет 3F;outdoor_seating=no;shop=supermarket
+13003848083,node,126.6785412,45.7721484,,shop=supermarket
+13439629901,node,126.6191937,45.7684646,新一百·新生活超市(大商新一百购物广场店),name=新一百·新生活超市(大商新一百购物广场店);name:ru=Большой супермаркет;shop=supermarket
+668837543,way,126.72040736,45.73683388,绿绕佳品超市,building=yes;name=绿绕佳品超市;shop=supermarket
+670955287,way,126.72464628571429,45.73708044285714,田园超市,building=yes;name=田园超市;opening_hours=closed;shop=supermarket
+674119210,way,126.6824144,45.70493904285714,大润发（已停业）,brand=大润发;brand:en=RT-Mart;brand:wikidata=Q7277802;brand:zh=大润发;building=yes;name=大润发（已停业）
+706307071,way,126.6816125,45.705076,入口,building=yes;name=入口;shop=supermarket
+1436377123,way,126.53209868571427,45.71857835714286,小卖部,building=yes;name=小卖部;operator=哈三中;payment:alipay=yes;shop=supermarket

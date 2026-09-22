@@ -1,0 +1,199 @@
+id,type,lon,lat,name,tags
+1634842662,node,126.6133652,45.7716708,老厨家(中央大街店),"addr:postcode=150000;amenity=restaurant;name=老厨家(中央大街店);name:ru=Лао Чу Дзя (старый повар, Изобрели Куборо) 3 этаж"
+1634842665,node,126.6110458,45.7744428,薜府一品酱骨,amenity=restaurant;cuisine=chinese;name=薜府一品酱骨;name:zh=薜府一品酱骨
+1719040661,node,126.6228371,45.7683096,东来顺,amenity=restaurant;brand=东来顺;brand:en=Dong Lai Shun;brand:wikidata=Q10870490;brand:zh=东来顺;cuisine=chinese;hotpot
+1719040662,node,126.6237384,45.7684667,全聚德,amenity=restaurant;branch=Roast Duck Restaurant;brand=全聚德;brand:en=Quanjude;brand:wikidata=Q3269017;brand:zh=全聚德
+1719066058,node,126.6224348,45.7721001,Shunlaixiaochu,amenity=restaurant;cuisine=chinese;name=Shunlaixiaochu
+1719076651,node,126.6207611,45.7745546,Forest Snack,amenity=restaurant;name=Forest Snack
+1719100514,node,126.6213405,45.7644065,Новая гостиница,addr:housenumber=22;addr:street=兆麟街;amenity=restaurant;name=Новая гостиница;name:en=Laoxiang
+1719100547,node,126.6111588,45.7717031,Maomao Spring Roll,amenity=restaurant;name=Maomao Spring Roll
+4162287690,node,126.6127863,45.7709843,华梅酉䝳,addr:postcode=150000;amenity=restaurant;name=华梅酉䝳;name:ru=Ресторан Huamei;name:zh=华梅西餐厅(哈尔滨中央大街店)
+4162287790,node,126.6102027,45.7781507,江畔啤酒工圬,amenity=restaurant;name=江畔啤酒工圬
+4163076098,node,126.8776834,45.5516379,新城铗锅炖大鵝,addr:street=绥满高速;amenity=restaurant;name=新城铗锅炖大鵝
+4233047097,node,126.6143213,45.7675632,,addr:postcode=150000;amenity=restaurant;cuisine=chinese;level=-1;name:en=Orient King of Dumplings;name:ru=Пельмени Orient King
+4533531892,node,126.6120385,45.7691361,毛毛熏肉,amenity=restaurant;name=毛毛熏肉;name:zh=毛毛熏肉
+4838835322,node,126.6380504,45.7299068,老厨家,addr:housenumber=118;addr:street=文景街 - Wenjing Street;amenity=restaurant;cuisine=chinese;name=老厨家;phone=+86 451 8647 5018
+4841455323,node,126.6090423,45.6960064,李先生,amenity=restaurant;brand=李先生;brand:en=Mr. Lee;brand:wikidata=Q6928843;brand:zh=李先生;cuisine=chinese;noodles
+4853591025,node,126.6228338,45.7369801,,amenity=restaurant;cuisine=korean;internet_access=wlan;name:en=After School Korea Food
+4903323423,node,126.641044,45.7572746,東方餃子王,amenity=restaurant;cuisine=dumplings;name=東方餃子王;name:zh=東方餃子王
+4972924924,node,126.5901686,45.7549304,,amenity=restaurant;internet_access=wlan;name:en=Tatoc
+5071072321,node,126.6155742,45.7704661,,addr:housenumber=18;addr:street=尚志大街;amenity=restaurant;cuisine=noodle;internet_access=wlan;name:en=Lanzhou Ramen
+5298682225,node,126.5057753,45.7970498,公寓食堂,amenity=restaurant;name=公寓食堂
+5301843673,node,126.5065358,45.7942928,辣客居,amenity=restaurant;name=辣客居
+5323083432,node,126.6866092,45.7455102,黄焖鸡米饭,amenity=restaurant;name=黄焖鸡米饭
+5432790521,node,126.6121525,45.774042,老昌春饼,addr:housenumber=180;addr:postcode=150000;addr:street=中央大街;amenity=restaurant;name=老昌春饼;name:ru=Весенний пирог Лаочан
+5432915521,node,126.5958407,45.7687608,老厨家,amenity=restaurant;name=老厨家;name:ru=ЛаоЧуДзя Старый Повар (Придумали Кубаро)
+5725800570,node,126.49877,45.8239742,沁园春烧烤,amenity=restaurant;cuisine=烧烤;name=沁园春烧烤
+5725800575,node,126.4988105,45.8265089,烧饼豆腐脑,amenity=restaurant;name=烧饼豆腐脑
+5725800576,node,126.4987356,45.8265092,麻辣烫,amenity=restaurant;name=麻辣烫
+5725800578,node,126.4965093,45.8239842,坐地户江鱼农家院,amenity=restaurant;cuisine=东北菜;name=坐地户江鱼农家院
+5725800579,node,126.4966855,45.8239835,老九铁锅炖,amenity=restaurant;name=老九铁锅炖
+6373257702,node,126.6444976,45.726339,医院食堂,air_conditioning=yes;amenity=restaurant;name=医院食堂;name:zh=医院食堂;name:zh-Hans=医院食堂;name:zh-Hant=醫院食堂
+7069373876,node,126.610787,45.7784641,,amenity=restaurant
+7085803960,node,126.6094685,45.7617593,,amenity=restaurant;cuisine=pizza
+7085841324,node,126.6161108,45.7581934,,amenity=restaurant
+7085843484,node,126.6109843,45.7614535,,amenity=restaurant
+7087261605,node,126.6120864,45.7683811,,amenity=restaurant;cuisine=japanese
+7087864668,node,126.6126943,45.769708,,amenity=restaurant;cuisine=chicken;level=5
+7087886601,node,126.6103601,45.7730573,,amenity=restaurant;cuisine=dongbei
+7087887400,node,126.6126272,45.7699805,,amenity=restaurant;cuisine=fish;level=5;name:en=Hang Yu
+7088513409,node,126.6155031,45.7698832,,amenity=restaurant;cuisine=russian;name:en=Russia Holiday Garden
+7090379839,node,126.6271929,45.7016022,,amenity=restaurant
+7090418599,node,126.6231866,45.7472328,,amenity=restaurant
+7090420079,node,126.5985003,45.7571095,必胜客,amenity=restaurant;brand=必胜客;brand:en=Pizza Hut;brand:wikidata=Q191615;brand:zh=必胜客;cuisine=pizza
+7090420841,node,126.5905602,45.7554874,,amenity=restaurant
+7090428588,node,126.6160998,45.7713636,,amenity=restaurant
+7090771011,node,126.6126096,45.7784834,Melanie,amenity=restaurant;cuisine=russian;name=Melanie
+7090773424,node,126.6112362,45.7768504,必胜客,amenity=restaurant;brand=必胜客;brand:en=Pizza Hut;brand:wikidata=Q191615;brand:zh=必胜客;cuisine=pizza
+7090798448,node,126.610302,45.7686565,,amenity=restaurant
+7094277519,node,126.61151,45.7599948,,amenity=restaurant
+7094310418,node,126.6097031,45.7688395,,amenity=restaurant;cuisine=barbecue
+7783518885,node,126.6057543,45.7655603,德龙火锅,amenity=restaurant;name=德龙火锅
+8273520717,node,126.6129985,45.7727996,塔道斯西餐厅 TATOC Ресторан,amenity=restaurant;check_date=2024-08-26;cuisine=russian;name=塔道斯西餐厅 TATOC Ресторан;name:en=TATOC - Porque Boteman estaba cerrado;name:ru=Ресторан TATOC
+8273521817,node,126.6738614,45.7282364,,"amenity=restaurant;cuisine=chinese;name:en=? - Nuestra Primera Cena, delicioso"
+8735833063,node,126.5604495,45.7308458,刘老妈砂锅坛肉,amenity=restaurant;cuisine=chinese;level=-1;name=刘老妈砂锅坛肉;name:en=Mama Liu Meat in casserole;outdoor_seating=no
+8735833064,node,126.5606356,45.7309553,喜家德水饺,amenity=restaurant;cuisine=chinese;level=-1;name=喜家德水饺;name:en=Xijiade dumplings
+8736063414,node,126.5583093,45.7337458,哈尔滨记忆,amenity=restaurant;cuisine=chinese;name=哈尔滨记忆;name:en=Harbin memory
+8946725299,node,126.7009941,45.7944762,职工食堂,amenity=restaurant;cuisine=chinese;name=职工食堂
+9139902574,node,126.6278838,45.7137149,颐丰园,amenity=restaurant;cuisine=食堂;name=颐丰园
+9289607942,node,126.5257324,45.8720624,肯德基(翰林餐厅),amenity=restaurant;cuisine=burger;chicken;coffee_shop;ice_cream;name=肯德基(翰林餐厅)
+9289607943,node,126.5380731,45.8721509,麦当劳（金色地标餐厅）,amenity=restaurant;cuisine=burger;chicken;ice_cream;coffee_shop;name=麦当劳（金色地标餐厅）;name:zh=麦当劳（金色地标餐厅）;name:zh-Hans=麦当劳（金色地标餐厅）;name:zh-Hant=麥當勞（金色地標餐廳）
+10007165561,node,126.5876498,45.7008705,海底捞火锅,amenity=restaurant;brand=海底捞火锅;brand:en=Haidilao Hot Pot;brand:wikidata=Q5638920;brand:zh=海底捞火锅;brand:zh-Hans=海底捞火锅
+10007165562,node,126.6022363,45.7188931,海底捞火锅,amenity=restaurant;brand=海底捞火锅;brand:en=Haidilao Hot Pot;brand:wikidata=Q5638920;brand:zh=海底捞火锅;brand:zh-Hans=海底捞火锅
+10007165563,node,126.6372459,45.7572953,海底捞火锅,amenity=restaurant;brand=海底捞火锅;brand:en=Haidilao Hot Pot;brand:wikidata=Q5638920;brand:zh=海底捞火锅;brand:zh-Hans=海底捞火锅
+10007165564,node,126.6944259,45.7546932,海底捞火锅,amenity=restaurant;brand=海底捞火锅;brand:en=Haidilao Hot Pot;brand:wikidata=Q5638920;brand:zh=海底捞火锅;brand:zh-Hans=海底捞火锅
+11304027669,node,126.61373,45.7700792,,amenity=restaurant;cuisine=american;asian;italian;name:en=Nuba;name:ru=Нуба стейки
+11626354272,node,126.6455227,45.7490699,金刚山烧烤店(南岗中山店),amenity=restaurant;name=金刚山烧烤店(南岗中山店);name:ru=BBQ на горе (топовое место)
+11813200069,node,126.6146486,45.7725139,米德维奇俄式西餐厅(西六道街店),addr:housenumber=27;addr:street=黑龙江省哈尔滨市道里区西六道街27号;amenity=restaurant;name=米德维奇俄式西餐厅(西六道街店);name:ru=Ресторан русской западной кухни «Мидвич»
+11813202669,node,126.6099343,45.7709182,红专回民馆(哈尔滨中央大街店),amenity=restaurant;name=红专回民馆(哈尔滨中央大街店);name:ru=Мусульманский ресторан
+11813210769,node,126.6043039,45.7693975,诚诚老松滨(红专街店),amenity=restaurant;name=诚诚老松滨(红专街店);name:ru=Чэнчэн Лаосунбинь
+11900402969,node,126.613419,45.7654642,,amenity=restaurant;name:en=Korea BBQ;name:ru=Корейское барбекю
+11901092970,node,126.6133898,45.7748562,,amenity=restaurant;name:en=Cantonese cuisine;name:ru=Ресторан кантонской кухни
+11903614769,node,126.6040066,45.7741985,,amenity=restaurant;name:ru=Мусульманский ресторан
+11903614770,node,126.6067489,45.7741086,,amenity=restaurant;name:ru=Тушёный гусь
+11903632069,node,126.6075008,45.773022,,amenity=restaurant;name:ru=Самовар
+11904490169,node,126.6137166,45.7679704,,amenity=restaurant;name:ru=Самовар Сябу Сябу
+11904490170,node,126.6095028,45.7763443,汪世兴京味烤鸭店(友谊路店),amenity=restaurant;name=汪世兴京味烤鸭店(友谊路店);name:en=Wangshixing;name:ru=Утка по-пекински (на вынос)
+11904490669,node,126.6104327,45.7717768,,amenity=restaurant;name:en=Yuan's hot pot
+11904494469,node,126.6116482,45.7724316,,amenity=restaurant;name:en=Beijing Hot Pot
+11904503369,node,126.6112305,45.7720273,,amenity=restaurant;name:en=Da Long Yi Hot pot
+11904503569,node,126.6112891,45.7723207,,amenity=restaurant;name:en=Tanxunancientlane;name:ru=Ресторан Русской кухни Терины
+11906850670,node,126.6366558,45.7791614,,amenity=restaurant;name:ru=Чжан Баопу
+11918988777,node,126.6128085,45.7717209,,amenity=restaurant;name:en=SP western food
+11918988972,node,126.613698,45.7678569,汇炙烤肉(锦秀商厦店),addr:postcode=150000;amenity=restaurant;level=3;name=汇炙烤肉(锦秀商厦店);name:en=Huizhi Buffet;name:ru=Хуэйчжи Барбекю Буффет
+11918988977,node,126.6136951,45.771041,马迭尔,amenity=restaurant;check_date=2024-08-26;name=马迭尔;name:en=Madieer
+11918988978,node,126.6133494,45.7711683,马迭尔西餐厅,amenity=restaurant;check_date=2024-08-26;name=马迭尔西餐厅;name:en=Modern Coffee & Restaurant;shop=coffee
+11918990069,node,126.6134006,45.7683461,韩盛·盛江山自助料理(中央大街店),addr:postcode=150000;amenity=restaurant;name=韩盛·盛江山自助料理(中央大街店);name:ru=Барбекю шведский стол 3 этаж (Хан Шэн Шэн)
+11918990073,node,126.6143268,45.7679851,,amenity=restaurant;name:ru=Ресторан Кузьмин
+11918990170,node,126.6134729,45.7710099,,amenity=restaurant;name:ru=Помидор
+11919677975,node,126.6124768,45.7713367,小资太太茶餐厅,addr:postcode=150000;amenity=restaurant;name=小资太太茶餐厅;name:en=Xiao Zi Tai Tai;name:ru=Утка по Пекински Xiao Zi Tai Tai;name:zh=小资太太茶餐厅
+11963936869,node,126.5857867,45.7030905,红场全鸭季HENNA,amenity=restaurant;name=红场全鸭季HENNA;name:en=HENNA;name:ru=HENNA лучшая утка по Пекински
+11984849269,node,126.5958929,45.7688195,,amenity=restaurant;name:ru=Старый повар
+12069604097,node,126.6116674,45.7703397,Сунгарь,amenity=restaurant;cuisine=russian;name=Сунгарь;name:ru=Сунгарь
+12069604098,node,126.6118956,45.7714421,Petersburg,amenity=restaurant;cuisine=russian;name=Petersburg;name:en=Petersburg;name:ru=Петербург
+12069616387,node,126.6121076,45.7701856,1903,amenity=restaurant;cuisine=russian;name=1903
+12091053169,node,126.5602598,45.7329354,,amenity=restaurant;name:ru=Кухня тысячи островов
+12138991200,node,126.612058,45.7749293,小资味,amenity=restaurant;check_date=2024-08-26;name=小资味
+12139009069,node,126.6147622,45.767056,玉将麵,amenity=restaurant;check_date=2024-08-26;cuisine=chinese;name=玉将麵
+12139038882,node,126.6578176,45.7769209,张记正宗安徽板面馄饨,amenity=restaurant;check_date=2024-08-26;cuisine=chinese;name=张记正宗安徽板面馄饨
+12139038883,node,126.6582451,45.7775215,川天椒麻辣烫,amenity=restaurant;check_date=2024-08-26;cuisine=chinese;name=川天椒麻辣烫
+12142224498,node,126.6398015,45.7554076,步大叔黏糊麻辣烫,amenity=restaurant;check_date=2024-08-28;cuisine=chinese;name=步大叔黏糊麻辣烫
+12142229403,node,126.6393126,45.7557673,小馋猫烤肉拌饭,addr:housenumber=61-1;addr:street=国民街;amenity=restaurant;branch=秋林店;check_date=2024-08-28;cuisine=chinese
+12142271713,node,126.6161599,45.7972136,,amenity=restaurant;check_date=2024-08-27
+12142271723,node,126.6116444,45.7682907,洋葱头,amenity=restaurant;check_date=2024-08-28;cuisine=russian;name=洋葱头
+12142271725,node,126.610806,45.7680392,自由煮艺自助旋转小火锅,amenity=restaurant;check_date=2024-08-28;cuisine=chinese;level=-0.5;name=自由煮艺自助旋转小火锅
+12196449901,node,126.6145742,45.7671489,,amenity=restaurant;name:ru=Стейк Хаус и Русская Кухня
+12322540801,node,126.6388634,45.7578573,,amenity=restaurant;name:ru=Jiuhe Sheng Морепродукты и барбекю-шведский стол;name:zh=玖和盛海鲜烤肉自助料理
+12376854425,node,126.6436263,46.0457696,,amenity=restaurant;cuisine=malatang
+12469857902,node,126.6092837,45.7764478,,amenity=restaurant;name:en=Seahey;name:ru=Шведский стол Шанхайских морепродуктов;name:zh=珊海甄选海鲜自助
+12706920403,node,126.6349736,45.7525317,汉斯南美烤肉,addr:housenumber=40;addr:street=Xidazhi Street;amenity=restaurant;name=汉斯南美烤肉;name:en=Golden Hans
+12728579201,node,126.5242065,45.8091074,火锅泰斗,addr:housenumber=268;addr:street=利源街;amenity=restaurant;cuisine=chinese;name=火锅泰斗;name:en=Hot Pot Taidou
+12737826801,node,126.6805511,45.7484198,桑竹之属(盟科汇店),addr:housenumber=157;addr:postcode=150000;addr:street=长江路;amenity=restaurant;cuisine=chinese;name=桑竹之属(盟科汇店)
+12752007401,node,126.5600332,45.7298594,必胜客(群力王府井店),addr:housenumber=899;addr:street=景江东路;amenity=restaurant;name=必胜客(群力王府井店);name:en=Pizza Hut
+12752045401,node,126.5263007,45.7303382,老康金牛记,addr:housenumber=3335;addr:street=群力大道;amenity=restaurant;cuisine=chinese;name=老康金牛记
+12758848201,node,126.5986287,45.7637919,丽兹秘密花园西餐厅,addr:housenumber=6-6;addr:street=爱建路;amenity=restaurant;name=丽兹秘密花园西餐厅;name:en=Secret Garden;opening_hours=Mo-Su 10:30-23:00
+12761981901,node,126.5799439,45.738883,生态烤牛肉(安阳路店),addr:housenumber=27;addr:street=安阳路;amenity=restaurant;cuisine=chinese;name=生态烤牛肉(安阳路店);opening_hours=Mo-Su 10:00-22:00
+12771476902,node,126.6170647,45.702998,韩式意大利面,amenity=restaurant;name=韩式意大利面;name:en=Kpasta Korean-Style Italy Noodle
+12773557601,node,126.5336698,45.7359619,纳西谣云南鲜肉烧烤 （群力店）,addr:housenumber=756;addr:street=群力第二大道;amenity=restaurant;name=纳西谣云南鲜肉烧烤 （群力店）
+12794648901,node,126.6132562,45.7673982,老俄侨私房菜（中央大街店）,addr:housenumber=4;addr:street=端街;amenity=restaurant;name=老俄侨私房菜（中央大街店）;opening_hours=Mo-Su 11:00-21:00
+12798897102,node,126.6197672,45.7430871,,amenity=restaurant;cuisine=german;name:en=Fordberg Restaurant German Style;name:ru=Немецкий ресторан Фодберг;name:zh=弗德堡德国小馆(工大店)
+12801968201,node,126.5472886,45.8701038,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12801969801,node,126.5251224,45.8721056,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12802110701,node,126.6420022,45.771119,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803428901,node,126.6298247,45.7591852,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803433801,node,126.6715892,45.7407235,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803435401,node,126.5649892,45.7238761,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803436501,node,126.561065,45.7311802,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803438001,node,126.5345189,45.735442,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803449001,node,126.6881763,45.7272861,喜家德虾,addr:housenumber=122;addr:street=升永街;amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803449701,node,126.6438146,45.7172461,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803451501,node,126.5776301,45.6969742,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803451601,node,126.586303,45.7008777,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803452401,node,126.5729371,45.7054908,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12803760801,node,126.5328705,45.8081459,味千拉面,amenity=restaurant;brand=味千拉面;brand:en=Ajisen Ramen;brand:ja=味千ラーメン;brand:wikidata=Q4699761;brand:zh=味千拉面
+12823286101,node,126.6109293,45.7767375,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI (-1 этаж)
+12825662801,node,126.5455617,45.8036312,喜家德虾,amenity=restaurant;name=喜家德虾;name:en=Dumpling XI
+12864081201,node,126.643475,45.7572179,,amenity=restaurant;name:ru=Шведский стол
+12864173601,node,126.5828701,45.6981822,,amenity=restaurant;name:ru=Шведский стол
+12941913505,node,126.6469141,45.760685,,"amenity=restaurant;name:ru=Ресторан ""Близкий друг"" фирменный гобаждоу"
+12980141802,node,126.6153403,45.7682297,,"addr:street=西十三道街;amenity=restaurant;cuisine=russian;name:ru=""Блюда русских эмигрантов"""
+13154520501,node,126.6363162,45.7540814,,amenity=restaurant;name:ru=Ресторан Портман
+13154549401,node,126.638843,45.7526317,,amenity=restaurant;name:ru=Грузинский ресторан Тамара
+13154584901,node,126.6386059,45.7518591,,amenity=restaurant;name:ru=Ресторан Русский
+13154585101,node,126.6388791,45.7517156,,amenity=restaurant;name:ru=Ресторан Китай и Россия
+13154587201,node,126.6395326,45.7514204,,amenity=restaurant;name:ru=Ресторан Морепродукты
+13154587402,node,126.6404305,45.7518,,amenity=restaurant;name:en=Madieer
+13154747901,node,126.690761,45.7462788,,amenity=restaurant;name:ru=Ресторан морепродуктов 8 Порт
+13232639901,node,126.6325083,45.7808699,杜漫西餐厅(中华巴洛克店),amenity=restaurant;name=杜漫西餐厅(中华巴洛克店);name:ru=Русский ресторан Duman
+13236545801,node,126.5768959,45.6969577,,amenity=restaurant;name:ru=Барбекю-бар
+13236572801,node,126.585896,45.7015968,,amenity=restaurant;name:ru=Суп с желешками
+13242887701,node,126.6214162,45.7698274,,amenity=restaurant;name:ru=Бегущий пельмень
+13249726601,node,126.6078798,45.7632846,Jingweikayoya,amenity=restaurant;name=Jingweikayoya;name:ru=Утка по пекински на вынос
+13397095697,node,126.5192516,45.8054884,老牌坊云南鱼豆花火锅(世贸店),addr:city=哈尔滨;addr:district=松北区;addr:housenumber=190;addr:province=黑龙江;addr:street=世茂大道;amenity=restaurant
+13397095698,node,126.5186562,45.8053949,山河屯铁锅炖(松北店),addr:city=哈尔滨;addr:district=松北区;addr:housenumber=182;addr:province=黑龙江;addr:street=世茂大道;amenity=restaurant
+13539281101,node,126.5879147,45.7027994,壹家海派老火锅(哈尔滨西城红场店),addr:housenumber=299;addr:street=哈西大街;amenity=restaurant;name=壹家海派老火锅(哈尔滨西城红场店)
+13546410401,node,126.6163429,45.7714942,东方饺子王(尚志店),addr:housenumber=168;addr:street=尚志大街;amenity=restaurant;name=东方饺子王(尚志店);name:en=Oriental King of Dumplings
+13787158102,node,126.6133029,45.7735199,黄金时段餐厅,"amenity=restaurant;name=黄金时段餐厅;name:ru=Ресторан ""Золотое время"""
+13800638107,node,126.6221334,45.7688717,,amenity=restaurant;name:ru=Ресторан Москва
+13987440801,node,126.6170445,45.7688413,,amenity=restaurant;name:ru=Малатан
+13998850602,node,126.5912221,45.7563231,,amenity=restaurant;name:en=Aoben;name:ru=Бранч кафе
+14017068501,node,126.5654967,45.7096607,,amenity=restaurant;name:en=Dumplings;name:ru=Пельмени пельмехи;opening_hours=24/7
+14023929301,node,126.635566,45.7801751,Дамплинги,amenity=restaurant;name=Дамплинги
+14028160301,node,126.589407,45.7016252,,amenity=restaurant;name:en=Dumplings;name:ru=Пельменная где-то тут (ручной лепки)
+259181645,way,126.62180831999999,45.74120366,西苑餐厅,amenity=restaurant;building=yes;name=西苑餐厅;name:en=Xiyuan Restaurant;name:zh=西苑餐厅;name:zh-Hans=西苑餐厅
+319264974,way,126.62616604,45.74206890000001,学苑楼,amenity=restaurant;building=yes;name=学苑楼;name:en=Xueyuan Dining Hall;name:zh=学苑楼
+319266332,way,126.62556508461537,45.742388376923074,学子餐厅,amenity=restaurant;building=yes;name=学子餐厅;name:en=Xuezi Dining Hall;name:zh=学子餐厅
+338591661,way,126.67693798571429,45.75791525714286,天香餐厅,amenity=restaurant;building=yes;name=天香餐厅
+338592086,way,126.67567204545456,45.756148563636366,锦绣餐厅,amenity=restaurant;building=yes;name=锦绣餐厅
+338592087,way,126.67565564444446,45.755695566666674,清泽餐厅,amenity=restaurant;building=yes;name=清泽餐厅
+340237510,way,126.65402058181817,45.74049922727273,省直机关食堂,amenity=restaurant;building=yes;name=省直机关食堂
+598232927,way,126.63644205384615,45.71969044615385,俭德园,amenity=restaurant;building=yes;name=俭德园
+667797116,way,126.71869745555556,45.7377003,南一食堂,amenity=restaurant;building=yes;fast_food=cafeteria;name=南一食堂;name:zh=东农火锅城
+668837497,way,126.7194645,45.73779891666666,东农饺子园,amenity=restaurant;building=yes;cuisine=chinese;fast_food=cafeteria;name=东农饺子园;outdoor_seating=no
+668837498,way,126.71910527,45.738421669999994,棘园餐厅,amenity=restaurant;building=yes;cuisine=chinese;name=棘园餐厅;outdoor_seating=no
+668837499,way,126.71936631999999,45.7391109,东农面园,amenity=restaurant;building=yes;fast_food=cafeteria;name=东农面园
+668837589,way,126.71730955999999,45.74583018,北区第四食堂,amenity=restaurant;building=yes;fast_food=cafeteria;name=北区第四食堂
+668837610,way,126.71909122857143,45.746907528571434,北区第三食堂,amenity=restaurant;building=yes;fast_food=cafeteria;name=北区第三食堂
+675690977,way,126.6783216882353,45.771080747058825,美食城,amenity=restaurant;building=yes;name=美食城
+675708937,way,126.67791974117645,45.77436722352941,美食广场,amenity=restaurant;building=yes;name=美食广场
+706291727,way,126.61276438,45.70196004,食堂,air_conditioning=yes;amenity=restaurant;building=yes;fast_food=cafeteria;name=食堂;name:zh=食堂
+769708543,way,126.5329452736842,45.72018266842105,,amenity=restaurant;building=yes
+782291402,way,126.55783765333334,45.86130938666667,一食堂,amenity=restaurant;building=yes;fast_food=cafeteria;name=一食堂
+782308651,way,126.55754311999999,45.864508912,二食堂（滨湖园）,amenity=restaurant;building=yes;fast_food=cafeteria;name=二食堂（滨湖园）
+819522184,way,126.63742724000001,45.75271384,久里1928美式精酿花园,addr:housenumber=405;addr:street=花园街;amenity=restaurant;building=yes;building:levels=2;building:material=stone
+887034769,way,126.62807781428572,45.71000507142857,,amenity=restaurant;building=yes
+935256151,way,126.67277870000001,45.7576557,食堂、超市,amenity=restaurant;building=yes;name=食堂、超市
+969815993,way,126.66489673636364,45.77933807272728,红事会酒店,amenity=restaurant;building=yes;name=红事会酒店
+988869896,way,126.62762198,45.71359184000001,颐丰园,amenity=restaurant;building=yes;building:levels=4;name=颐丰园
+1006913556,way,126.5174916,45.86904274,黑龙江工商学院饮食服务中心,amenity=restaurant;building=school;cuisine=regional;chinese;name=黑龙江工商学院饮食服务中心
+1052170221,way,126.61743648,45.73844868,吴记酱骨头炖菜馆,amenity=restaurant;building=yes;name=吴记酱骨头炖菜馆;name:zh=吴记酱骨头炖菜馆;name:zh-Hans=吴记酱骨头炖菜馆;name:zh-Hant=吳記醬骨頭燉菜館
+1069003166,way,126.71670642,45.751255279999995,吉时行乐,amenity=restaurant;building=yes;name=吉时行乐
+1084076473,way,126.61363326666667,45.704408428571426,黑大A区食堂,addr:postcode=150000;air_conditioning=yes;amenity=restaurant;building=yes;name=黑大A区食堂;name:ru=Студенческая столовая зоны (А)
+1084183011,way,126.6241576,45.7065687,黑龙江大学丽泽园食堂,addr:city=哈尔滨市;addr:district=南岗区;addr:province=黑龙江省;amenity=restaurant;building=yes;building:levels=4
+1092670189,way,126.62999526923076,45.7291278,南苑餐厅,amenity=restaurant;building=yes;name=南苑餐厅;name:zh=南苑餐厅
+1315639915,way,126.62635502999998,45.71219909,东北炖菜香,amenity=restaurant;building=yes;name=东北炖菜香
+1317322289,way,126.57338424,45.74504322,,amenity=restaurant;building=yes
+1349361593,way,126.69788064,45.76056322,杏花村,amenity=restaurant;building=yes;name=杏花村
+1390304870,way,126.69099116,45.69320046,老六杀猪菜,amenity=restaurant;building=commercial;name=老六杀猪菜
+1414593484,way,126.67826142222222,45.77520883333333,快乐食间,amenity=restaurant;building=yes;name=快乐食间
+1414593496,way,126.67711855555555,45.77587868888889,杏园,amenity=restaurant;building=yes;name=杏园

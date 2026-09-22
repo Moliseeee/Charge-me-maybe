@@ -1,0 +1,121 @@
+id,type,lon,lat,name,tags
+1719057957,node,126.621006,45.7668936,,name:en=Novotel Hotel;name:mn=Отель Новотель;tourism=hotel
+1719076655,node,126.6211903,45.7705734,,name:en=Jinhai Family Hotel;tourism=hotel
+1719100476,node,126.6232931,45.765619,锦江之星,brand=锦江之星;brand:en=Jinjiang Inn;brand:wikidata=Q60712573;brand:zh=锦江之星;name=锦江之星;name:en=Jinjiang Inn
+1719100477,node,126.6209328,45.7652897,如家酒店,brand=如家酒店;brand:en=Home Inn;brand:wikidata=Q4980954;brand:zh=如家酒店;name=如家酒店;name:en=Home Inn
+1719100490,node,126.6171133,45.765357,,name:en=Dongfang Hotel;tourism=hotel
+1719100581,node,126.6181862,45.7714565,,name:en=Xi'er West Hotel;tourism=hotel
+2206733103,node,126.6139647,45.7653694,,addr:postcode=150000;brand=Holiday Inn;brand:wikidata=Q2717882;name:en=WanDa Holiday Hotel;tourism=hotel
+3361601275,node,126.5885269,45.6993054,哈尔滨万达嘉华酒店,addr:city=Harbin;addr:housenumber=158;addr:postcode=150080;addr:street=Zhongxing Avenue;name=哈尔滨万达嘉华酒店;name:en=Wanda Realm Harbin
+4162287591,node,126.632243,45.7284268,锦江之星品尚,addr:street=王兆街;name=锦江之星品尚;tourism=hotel
+4231967990,node,126.6108398,45.7684254,,addr:housenumber=27;addr:street=通江街;name:en=Kazy Int'l Youth Hostel;phone=+86 451 8765 4211;tourism=hostel;website=http://www.harbinkazy.com
+4623167690,node,126.6305145,45.758605,哈尔滨龙门贵宾楼酒店,addr:housenumber=85号;addr:street=红军街 - Hongjun Street;air_conditioning=yes;brand=哈尔滨龙门贵宾楼酒店;internet_access=yes;internet_access:fee=customers
+5061265721,node,126.6273858,45.7677351,,name:en=Harbin Petrochemical Hotel;tourism=hotel
+5069192947,node,126.6152347,45.7542199,,tourism=hostel
+5304147022,node,126.6059809,45.7532712,锦江之星,brand=锦江之星;brand:en=Jinjiang Inn;brand:wikidata=Q60712573;brand:zh=锦江之星;name=锦江之星;name:en=Jinjiang Inn
+5400346272,node,126.6011368,45.7178633,,name:en=Hash Hostel;operator=Hash Hostel;tourism=hostel
+5464867921,node,126.6145068,45.7750708,袋鼠选锁酒店,name=袋鼠选锁酒店;tourism=hotel
+6314351586,node,126.6213823,45.7642801,,brand=Da Yang Hotel;name:en=Da Yang Hotel;name:ru=Гостиница Да Янг;tourism=hotel
+6534526297,node,126.5999737,45.7676963,,name:en=Longmen Capsule Hostel;tourism=hostel
+6901251785,node,126.6175368,45.7654016,如家酒店,addr:housenumber=19;addr:street=West Shiliudao Street;brand=如家酒店;brand:en=Home Inn;brand:wikidata=Q4980954;brand:zh=如家酒店
+7085837206,node,126.6166859,45.7595375,,tourism=hotel
+7088522150,node,126.6152818,45.7700501,,tourism=hotel
+7090379327,node,126.6089708,45.7668679,,tourism=hotel
+7090413907,node,126.6052689,45.7556238,,name:en=Bin Yu Hotel;tourism=hotel
+7090419204,node,126.5907819,45.7638872,亚朵酒店,brand=亚朵酒店;brand:en=Atour Hotel;brand:wikidata=Q111081972;brand:zh=亚朵酒店;name=亚朵酒店;name:en=Atour Hotel
+7090419948,node,126.5897876,45.7627647,,name:en=Shangri-La Hotel;tourism=hotel
+7090793955,node,126.6102362,45.7696522,,name:en=Junyi Hotel;tourism=hotel
+7094295003,node,126.6086707,45.7565558,宜必思酒店,brand=宜必思酒店;brand:en=Ibis;brand:wikidata=Q920166;brand:zh=宜必思酒店;name=宜必思酒店;name:en=Ibis Hotel
+7747711788,node,126.4954217,45.7965278,,name:en=Mercury Harbin Songbei hotel;tourism=hotel
+7783443885,node,126.6158101,45.7672396,中央公馆酒店,name=中央公馆酒店;tourism=hotel
+7802576747,node,126.522687,45.7962823,JW万豪酒店,name=JW万豪酒店;tourism=hotel
+8735556305,node,126.6163618,45.7142466,如家商旅酒店,name=如家商旅酒店;name:en=Homeinn Business Hotel;operator=首旅如家酒店集团;tourism=hotel
+8946725300,node,126.7012555,45.7943149,职工宿舍,name=职工宿舍;tourism=hostel
+10314209710,node,126.6119606,45.7749027,,addr:street=西二道街;tourism=hotel
+10314230109,node,126.6081274,45.7288557,,internet_access=wlan;phone=+86 186 2050 3221;tourism=hotel
+10566947276,node,126.6193232,45.7651914,全季酒店,brand=全季酒店;brand:en=Ji Hotel;brand:wikidata=Q116895638;brand:zh=全季酒店;name=全季酒店;name:en=Ji Hotel
+10723743705,node,126.6123981,45.7727116,富壹號國際青年旅舍,addr:housenumber=3号-1层;addr:street=红霞街;name=富壹號國際青年旅舍;name:ru=Международный молодежный хостел в Фуйи;tourism=hostel
+10846438706,node,126.6995979,45.7372019,,tourism=hotel
+10899561924,node,126.5832015,45.7565923,富力 丽思卡尔顿酒店,"addr:postcode=150000;name=富力 丽思卡尔顿酒店;name:ru=Отель ""Ритц-Карлтон"";tourism=hotel"
+10967529207,node,126.6162156,45.7657805,遇見青年旅舍,addr:housenumber=34號;addr:street=西十五道街;name=遇見青年旅舍;tourism=hotel
+11101464317,node,126.5913048,45.7537014,,name:en=Dayang Hotel Harbin Daoli;tourism=hotel
+11161431175,node,126.7546573,45.7164315,哈尔滨永泰喜来登酒店,brand=Sheraton;brand:wikidata=Q634831;name=哈尔滨永泰喜来登酒店;tourism=hotel
+11163354816,node,126.4917861,45.7986593,哈尔滨万达文华酒店,addr:postcode=150000;name=哈尔滨万达文华酒店;name:en=Wanda Vista Hotel;tourism=hotel
+11163354817,node,126.4890434,45.7999124,皇冠假日酒店,brand=Crowne Plaza;brand:wikidata=Q2746220;name=皇冠假日酒店;name:en=Crowne Plaza;tourism=hotel
+11163354818,node,126.4894696,45.799247,融创施柏阁酒店,check_date=2026-08-03;name=融创施柏阁酒店;tourism=hotel
+11409202769,node,126.4972328,45.7879361,,addr:housenumber=1793;addr:postcode=150028;addr:street=创新一路;name:en=Holiday Inn Express Harbin Songbei New District;phone=+86 451 8795 4555;tourism=hotel
+11422488072,node,126.6145697,45.7644964,宜必思酒店,brand=宜必思酒店;brand:en=Ibis;brand:wikidata=Q920166;brand:zh=宜必思酒店;name=宜必思酒店;name:en=Ibis Hotel
+11806542669,node,126.6137266,45.7749514,,addr:housenumber=27;addr:street=西二道街;internet_access=wlan;tourism=hotel
+11810979006,node,126.613946,45.7748888,际丰假日酒店,name=际丰假日酒店;name:en=Gfour Holiday Hotel ( Harbin Central Street InterFeng Holiday Hotel);name:zh=哈尔滨中央大街际丰假日酒店;tourism=hotel
+11813227577,node,126.6135554,45.771067,马迭尔宾馆,name=马迭尔宾馆;name:en=Modern Hotel;name:ru=Modern Hotel;tourism=hotel
+11871621769,node,126.6062464,45.7747285,,internet_access=wlan;name:en=Hubsburg;opening_hours=24/7;tourism=hotel
+11903679669,node,126.609912,45.7740627,凯瑞酒店,name=凯瑞酒店;name:en=Hotel Carui;tourism=hotel
+11934306971,node,126.4989605,45.7958212,敖麓谷雅酒店,name=敖麓谷雅酒店;tourism=hotel
+12069220291,node,126.6121868,45.769181,,name:en=True Go Hotel;tourism=hotel
+12069613271,node,126.6122629,45.770233,Великий князь 1903,name=Великий князь 1903;name:ru=Великий князь 1903;tourism=hotel
+12139076702,node,126.6202777,45.7618208,哈尔滨万枫酒店,addr:housenumber=32;addr:postcode=150000;addr:street=霁虹街;brand=Fairfield Inn;brand:wikidata=Q5430314;name=哈尔滨万枫酒店
+12142271726,node,126.6099881,45.7678258,行宿旅舍,addr:floor=2;addr:housenumber=93;addr:street=霞曼街;check_date=2024-08-28;level=1;name=行宿旅舍
+12196449801,node,126.614463,45.7670666,,name:en=N23 Mansion Hotel;tourism=hotel
+12196449802,node,126.6139847,45.766964,锦江之星,brand=锦江之星;brand:en=Jinjiang Inn;brand:wikidata=Q60712573;brand:zh=锦江之星;name=锦江之星;name:en=Jinjiang Inn
+12374979401,node,126.641476,45.7555127,,name:ru=Отель Ибис;tourism=hotel
+12446891352,node,126.6489588,45.7526045,凡里酒店,addr:city=哈尔滨市;addr:district=南岗区;addr:housenumber=206号;addr:province=黑龙江省;addr:street=果戈里大街;internet_access=wlan
+12468326806,node,126.6084867,45.775943,,name:en=Home Inn Selected;tourism=hotel
+12487653001,node,126.6290296,45.758166,,name:en=beinei hotel;name:ru=бейбей;tourism=hotel
+12669340101,node,126.6148067,45.7733937,智选假日酒店,brand=Holiday Inn Express;brand:wikidata=Q5880423;name=智选假日酒店;name:en=Holiday Inn Express Harbin Central Avenue by IHG;name:zh=哈尔滨中央大街智选假日酒店;tourism=hotel
+12669340201,node,126.613869,45.7732699,季枫国际酒店,name=季枫国际酒店;name:en=Jifeng International Hotel;name:zh=季枫国际酒店(哈尔滨中央大街圣索菲亚教堂店);tourism=hotel
+12700775101,node,126.5325592,45.6980883,,name:en=Orange Crystal;tourism=hotel
+12727179201,node,126.6364189,45.7807221,巴洛克酒店（哈尔滨中华巴洛克店）,addr:housenumber=55;addr:postcode=150000;addr:street=南三道街;internet_access=wlan;name=巴洛克酒店（哈尔滨中华巴洛克店）;name:en=Baroque Hotel Harbin China Baroque
+12743832501,node,126.635497,45.7752675,松悦酒店(哈尔滨承德广场中华巴洛克店),addr:housenumber=138;addr:street=南和街;name=松悦酒店(哈尔滨承德广场中华巴洛克店);name:en=Songyue Hotel (Harbin Chengde Square Chinese Baroque Store);tourism=hotel
+12771541401,node,126.577308,45.7057059,奇禧酒店（哈西万达广场高铁站店）,name=奇禧酒店（哈西万达广场高铁站店）;tourism=hotel
+12837021201,node,126.6782152,45.7420485,,name:en=TGM Hotel;tourism=hotel
+12845370201,node,126.6031225,45.7667968,华谊东方酒店（哈尔滨中央大街地铁站哈尔滨站店）,addr:housenumber=1;addr:postcode=150000;addr:street=安隆街;internet_access=wlan;name=华谊东方酒店（哈尔滨中央大街地铁站哈尔滨站店）;name:en=Huayi Oriental Hotel (Harbin Central Street Subway Station Harbin Station)
+12872453293,node,126.614365,45.7733423,你好酒店,name=你好酒店;name:en=Ni Hao Hotel (Harbin Zhongyang Dajie)  Hello Hotel;name:zh=你好酒店(哈尔滨中央大街店);tourism=hotel
+12953097001,node,126.6210724,45.7773805,,name:en=Harbin Xiyue Hotel;tourism=hotel
+13120738801,node,126.6065656,45.7744077,,name:en=Joy City;tourism=hotel
+13142129501,node,126.6139298,45.7754966,全季酒店,brand=全季酒店;brand:en=Ji Hotel;brand:wikidata=Q116895638;brand:zh=全季酒店;name=全季酒店;name:en=Ji Hotel
+13142129601,node,126.6141214,45.7752343,,name:en=Amur Hotel;name:ru=Гостиница Амур;tourism=hotel
+13142129801,node,126.6139091,45.7752053,,name:en=K Hotel;tourism=hotel
+13142129901,node,126.6136006,45.7751665,如家酒店,brand=如家酒店;brand:en=Home Inn;brand:wikidata=Q4980954;brand:zh=如家酒店;name=如家酒店;name:en=Home Inn
+13168269339,node,126.6070825,45.7613403,如家商旅酒店,name=如家商旅酒店;tourism=hotel
+13267151801,node,126.6176178,45.7672047,富士雅致酒店（哈尔滨中央大街圣索菲亚教堂店）,addr:housenumber=108;addr:street=尚志大街;name=富士雅致酒店（哈尔滨中央大街圣索菲亚教堂店）;tourism=hotel
+13410068301,node,126.6113708,45.7745445,哈尔滨中央大街华特酒店（索菲亚教堂店）,addr:housenumber=5;addr:postcode=150018;addr:street=上游街;name=哈尔滨中央大街华特酒店（索菲亚教堂店）;name:en=Harbin Central Street Huate Hotel (Sofia Church);tourism=hotel
+13594957401,node,126.6139195,45.7664939,,check_date=2026-02-24;name:en=Hotel Country Inn by Radisson;name:fr=Hotel Country Inn by Radisson;tourism=hotel
+13594976401,node,126.6139197,45.7664907,,check_date=2026-02-24;name:en=Hotel Country Inn by Radisson;name:fr=Hotel Country Inn by Radisson;tourism=hotel
+13612574701,node,126.606544,45.7744392,,name:en=Joy Boutique Hotel;tourism=hotel
+13664094201,node,126.6192736,45.7743366,,name:en=ZX hotel;name:ru=ZX hotel;tourism=hotel
+13671184601,node,126.6132507,45.7746271,,tourism=hotel
+13755067403,node,126.6223016,45.7639249,奥利加尔酒店,addr:housenumber=13;addr:postcode=150010;addr:street=兆麟街;name=奥利加尔酒店;name:en=Aulicare Collection Hotel Harbin (Oligar);tourism=hotel
+13875078701,node,126.6497361,45.7661747,,name:en=Home Inn Selected Hotel;tourism=hotel
+13931081601,node,126.6273014,45.7673539,Atour S Hotel,name=Atour S Hotel;tourism=hotel
+13932656001,node,126.612537,45.7784648,,name:en=JJ Hotel;tourism=hotel
+13963903901,node,126.6128725,45.761167,,name:en=Baibo Hotel;tourism=hotel
+13976814201,node,126.6166529,45.7722691,,name:en=Echarm Plus Hotel;tourism=hotel
+14004380501,node,126.6083992,45.7760893,,tourism=hotel
+14021568301,node,126.6271558,45.7648222,Earl Hotel,name=Earl Hotel;tourism=hotel
+14028241701,node,126.5638413,45.7064897,,"internet_access=wlan;name:en=Wangyue Qingcheng Hotel (Haxi High-speed Railway Station);name:ru=Супер отель, рег. на 7А этаже;tourism=hotel"
+14063980101,node,126.6132244,45.7745777,Gfour,addr:housenumber=27;addr:street=西二道街;internet_access=wlan;name=Gfour;tourism=hotel
+14064158601,node,126.6123094,45.7688637,Снеговик,name=Снеговик;tourism=hotel
+316989122,way,126.63365237777778,45.7193818,专家公寓,building=yes;name=专家公寓;operator=东北林业大学;tourism=hotel
+338087028,way,126.636422,45.75449581,国际饭店,brand=国际饭店;building=yes;name=国际饭店;name:zh=国际饭店;name:zh-Hans=国际饭店;name:zh-Hant=國際飯店
+338090419,way,126.63296662941175,45.75313961764706,海韵商务酒店,brand=海韵商务酒店;building=yes;name=海韵商务酒店;name:zh=海韵商务酒店;name:zh-Hans=海韵商务酒店;name:zh-Hant=海韻商務酒店
+340217624,way,126.67328623103448,45.738104113793106,索菲特大酒店,brand=Sofitel;brand:wikidata=Q749431;building=yes;name=索菲特大酒店;name:en=Sofitel;name:zh=索菲特大酒店
+350485421,way,126.59116179166666,45.78256679166666,哈尔滨丽江楼酒店,"building=yes;name=哈尔滨丽江楼酒店;name:en=Harbin Linjiang Lou Hotel;name:ru=Отель ""Харбинская башня Лицзян"";name:zh=哈尔滨丽江楼酒店;name:zh-Hans=哈尔滨丽江楼酒店"
+350485422,way,126.59192184166666,45.7831089,哈尔滨冰岛酒店,building=yes;name=哈尔滨冰岛酒店;name:en=Harbin Bingdao Hotel;name:ru=Отель Harbin Iceland Hotel;name:zh=哈尔滨冰岛酒店;name:zh-Hans=哈尔滨冰岛酒店
+350485787,way,126.58909668999999,45.78492618,波斯特酒店太阳岛度假村,building=yes;name=波斯特酒店太阳岛度假村;name:en=Bosite Hotel Holiday Village;name:ru=Отель Post Hotel Sun Island Resort;name:zh=波斯特酒店太阳岛度假村;name:zh-Hans=波斯特酒店太阳岛度假村
+549838516,way,126.69229888095238,45.751197123809526,华旗饭店,building=hotel;name=华旗饭店;name:en=Victories Hotel;name:zh=华旗饭店;tourism=hotel
+561978748,way,126.69701564615386,45.748679461538465,哈尔滨会展中心希尔顿酒店,brand=Hilton;brand:wikidata=Q598884;building=yes;name=哈尔滨会展中心希尔顿酒店;name:en=Hilton;operator=Marriott
+573813581,way,126.70205246666667,45.75453973333333,悠融酒店,building=yes;name=悠融酒店;name:en=Yourong Hotel;tourism=hotel
+782308733,way,126.55764901153846,45.86743512692307,梦溪宾馆,building=yes;name=梦溪宾馆;tourism=hotel
+817765574,way,126.58953694285715,45.76298928571429,哈尔滨香格里拉,"building=yes;name=哈尔滨香格里拉;name:ru=Шангри-Ла, Харбин;tourism=hotel"
+836733604,way,126.63297564,45.97795172,东瑞生态酒店,building=yes;name=东瑞生态酒店;tourism=hotel
+868634401,way,126.54924851999999,45.80070562,哈尔滨松北香格里拉酒店,building=yes;name=哈尔滨松北香格里拉酒店;tourism=hotel
+951606521,way,126.68438288,45.72918954000001,亚朵酒店,brand=亚朵酒店;brand:en=Atour Hotel;brand:wikidata=Q111081972;brand:zh=亚朵酒店;building=apartments;name=亚朵酒店
+1078972783,way,126.57967384117649,45.78232165294118,北极熊酒店,building=yes;name=北极熊酒店;name:zh=北极熊酒店;name:zh-Hans=北极熊酒店;name:zh-Hant=北極熊酒店;tourism=hotel
+1080314927,way,126.63862892105264,45.75630352631579,,building=yes;tourism=hotel
+1113442144,way,126.58819414,45.6991527,哈尔滨富力万达嘉华酒店,building=yes;name=哈尔滨富力万达嘉华酒店;name:en=Wanda Realm Harbin;tourism=hotel
+1120589409,way,126.66509092000001,45.73197718,勃莱梅大酒店,building=yes;name=勃莱梅大酒店;tourism=hotel
+1123114728,way,126.68746222857143,45.73375014285715,北大荒国际饭店,building=hospital;name=北大荒国际饭店;tourism=hotel
+1172399819,way,126.66303631999999,45.73664848,,tourism=hotel
+1172850845,way,126.5454922142857,45.8069983,丽呈东谷酒店,building=yes;name=丽呈东谷酒店;tourism=hotel
+1467943038,way,126.61120548,45.70968876,雅柏酒店（黑龙江大学962医院店）,building=yes;name=雅柏酒店（黑龙江大学962医院店）;tourism=hotel
+1501795796,way,127.0110843,45.552700699999995,叁乾会馆,building=yes;name=叁乾会馆;old_name=阿城继电器厂招待所;阿继招待所;tourism=hotel

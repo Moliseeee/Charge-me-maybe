@@ -1,0 +1,102 @@
+id,type,lon,lat,name,tags
+4464720590,node,126.6376034,45.7620701,,amenity=hospital;healthcare=hospital;name:en=physical examination
+5593461521,node,126.6535515,45.7095832,,amenity=hospital;name:en=The Fifth Hospital of Harbin
+8385907644,node,126.5982204,45.7454011,哈尔滨妇产医院,addr:city=哈尔滨市;addr:district=道里区;addr:province=黑龙江省;addr:street=通达街;amenity=hospital;emergency=yes
+9951926084,node,126.8335507,45.7035076,糖厂医院,amenity=hospital;healthcare=hospital;name=糖厂医院
+10558640809,node,126.5955834,45.752875,哈尔滨医科大学附属第一医院（大桥院区）,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学附属第一医院（大桥院区）;name:en=First Affiliated Hospital of Harbin Medical University (Daqiao Branch);name:zh=哈尔滨医科大学附属第一医院（大桥院区）
+10558640826,node,126.5496646,45.7208433,综合性创伤救治中心,amenity=hospital;emergency=yes;healthcare=hospital;name=综合性创伤救治中心;name:zh=综合性创伤救治中心;name:zh-Hans=综合性创伤救治中心
+12199172877,node,126.6326655,45.7769446,东来医院,amenity=hospital;healthcare=hospital;name=东来医院
+13647228963,node,126.5527082,45.8125544,哈尔滨商业大学校医院,amenity=hospital;healthcare=hospital;name=哈尔滨商业大学校医院
+13657838446,node,126.592952,45.7379207,武警医院,amenity=hospital;healthcare=hospital;name=武警医院;official_name=中国人民武装警察部队黑龙江省总队医院
+13977625202,node,126.6484011,45.787998,,amenity=hospital;name:ru=Четвёртая Больница города Харбина
+316888459,way,126.63511532,45.71727938,东北林业大学校医院,amenity=hospital;emergency=no;healthcare=hospital;name=东北林业大学校医院;operator=东北林业大学
+338081704,way,126.6448607625,45.7384889375,黑龙江中德骨科医院,amenity=hospital;healthcare=hospital;name=黑龙江中德骨科医院
+338285801,way,126.63136705263157,45.76128303157895,哈尔滨医科大学第四附属医院（哈医大四院）,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学第四附属医院（哈医大四院）;name:en=Fourth Affiliated Hospital of Harbin Medical University;name:zh=哈尔滨医科大学第四附属医院（哈医大四院）
+338431730,way,126.6225159,45.77111118888889,哈尔滨市第一医院,amenity=hospital;healthcare=hospital;name=哈尔滨市第一医院;name:en=Harbin Number 1 Hospital
+338567303,way,126.61889739285714,45.77841067142857,哈尔滨市儿童医院,amenity=hospital;healthcare=hospital;name=哈尔滨市儿童医院;name:en=Harbin Child Hospital;name:zh=哈尔滨市儿童医院
+338591662,way,126.67676284444444,45.75814183333333,哈工大二校区医院,amenity=hospital;healthcare=hospital;name=哈工大二校区医院
+340788564,way,126.66702842,45.77344933333334,黑龙江省军区医院,amenity=hospital;healthcare=hospital;name=黑龙江省军区医院;name:en=Heilongjiang Military Hospital;name:zh=黑龙江省军区医院
+340832519,way,126.64448365999999,45.76327134,哈医大一院急诊急救中心,amenity=hospital;emergency=yes;healthcare=hospital;name=哈医大一院急诊急救中心;name:zh=哈医大一院急诊急救中心;name:zh-Hans=哈医大一院急诊急救中心
+340849798,way,126.64232546363637,45.76563937272727,哈尔滨医科大学附属第一医院,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学附属第一医院;name:en=First Affiliated Hospital of Harbin Medical University;name:ru=Первая дочерняя больница Харбинского медицинского университета
+340851534,way,126.64106228518519,45.7629465925926,哈医大一院血液肿瘤中心,amenity=hospital;emergency=yes;healthcare=hospital;name=哈医大一院血液肿瘤中心;name:zh=哈医大一院血液肿瘤中心;name:zh-Hans=哈医大一院血液肿瘤中心
+350485977,way,126.59267735714286,45.784553442857145,黑龙江省康复医院,amenity=hospital;healthcare=hospital;name=黑龙江省康复医院;name:en=Heilongjiang Recovery Hospital;name:ru=Провинциальная реабилитационная больница;name:zh=黑龙江省康复医院
+602563217,way,126.50518241428573,45.820714457142856,哈医大四院（松北院区）,alt_name=哈医大四院江北院区;amenity=hospital;healthcare=hospital;name=哈医大四院（松北院区）
+675437800,way,126.5080908,45.83312418333333,黑龙江仁慈精准肿瘤医院,amenity=hospital;healthcare=hospital;name=黑龙江仁慈精准肿瘤医院
+675464011,way,126.54005257142857,45.81546408571428,黑龙江省第二医院,amenity=hospital;healthcare=hospital;name=黑龙江省第二医院
+675658521,way,126.54839049,45.878709889999996,顺迈医院,amenity=hospital;healthcare=hospital;name=顺迈医院;name:zh=顺迈医院;name:zh-Hans=顺迈医院;name:zh-Hant=順邁醫院
+675658588,way,126.526449075,45.8598180625,海员医院,amenity=hospital;healthcare=hospital;name=海员医院
+675733279,way,126.6753058,45.769247039999996,哈尔滨工程大学医院,addr:city=Harbin;addr:district=Nangang;addr:postcode=150050;addr:province=Heilongjiang;amenity=hospital;building=yes
+705311751,way,126.6939971,45.72368006000001,香坊区人民医院,amenity=hospital;healthcare=hospital;name=香坊区人民医院
+705311752,way,126.69163968999999,45.7203625,🏥 省疾控中心,amenity=hospital;healthcare=hospital;name=🏥 省疾控中心
+705398922,way,126.67648423333333,45.70552253333333,星光医院,amenity=hospital;healthcare=hospital;name=星光医院
+705398923,way,126.6773216909091,45.70723136363636,汽轮机医院,amenity=hospital;healthcare=hospital;name=汽轮机医院
+705418583,way,126.65846778,45.70623836,东方医院,amenity=hospital;healthcare=hospital;name=东方医院
+705428988,way,126.70360387000001,45.71544682,黑龙江省第三医院哈尔滨院区,amenity=hospital;healthcare=hospital;name=黑龙江省第三医院哈尔滨院区
+705444742,way,126.6931431,45.730161328571434,哈尔滨市传染病医院,amenity=hospital;healthcare=hospital;name=哈尔滨市传染病医院
+705458605,way,126.66609645714286,45.72747017142858,黑龙江省医院（香坊院区）,amenity=hospital;healthcare=hospital;name=黑龙江省医院（香坊院区）
+705616836,way,126.70589488571429,45.74296942857143,黑龙江省社会康复医院,amenity=hospital;healthcare=hospital;name=黑龙江省社会康复医院
+705616841,way,126.69339895555555,45.7386905,黑龙江省中医药大学第三附属医院,amenity=hospital;healthcare=hospital;name=黑龙江省中医药大学第三附属医院
+705716717,way,126.64534361999999,45.726663439999996,黑龙江中医药大学附属第一医院,amenity=hospital;emergency=yes;healthcare=hospital;name=黑龙江中医药大学附属第一医院;name:en=First Affiliated Hospital of Heilongjiang University of Chinese Medicine;name:zh=黑龙江中医药大学附属第一医院
+705753340,way,126.65047738333334,45.70705091666667,哈尔滨市第五医院,amenity=hospital;healthcare=hospital;name=哈尔滨市第五医院
+705753341,way,126.63287162,45.69520803333333,哈尔滨医科大学第三临床医学院（肿瘤医院）,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学第三临床医学院（肿瘤医院）;name:zh=哈尔滨医科大学第三临床医学院（肿瘤医院）;name:zh-Hans=哈尔滨医科大学第三临床医学院（肿瘤医院）
+705753342,way,126.61520649166665,45.69209429166667,哈尔滨医科大学附属第二医院,"amenity=hospital;description=Harbin Medical University Cancer Hospital (also known as The Second Affiliated Hospital of Harbin Medical University) was founded in 1972, which is the only 3A-grade hospital in Heilongjiang province.;emergency=yes;healthcare=hospital;name=哈尔滨医科大学附属第二医院;name:en=Harbin Medical University Cancer Hospital (The Second Affiliated Hospital of Harbin Medical University)"
+723364639,way,126.54123944285713,45.66884651428571,王岗医院,amenity=hospital;healthcare=hospital;name=王岗医院
+782333740,way,126.55732091666665,45.870808983333326,大学城医院,amenity=hospital;emergency=yes;healthcare=hospital;name=大学城医院;name:zh=大学城医院;name:zh-Hans=大学城医院
+834191283,way,126.64834768,45.57711448,黑龙江中医药大学·附属第二医院,amenity=hospital;healthcare=hospital;name=黑龙江中医药大学·附属第二医院
+871064066,way,126.69770304999999,45.677694583333334,,amenity=hospital;healthcare=clinic
+913396495,way,126.66643472000001,45.691213,,amenity=hospital;healthcare=hospital
+935256157,way,126.669419225,45.7573429125,运动康复中心,amenity=hospital;healthcare=hospital;name=运动康复中心
+957366700,way,126.5538162,45.68011909,北大荒集团总医院,amenity=hospital;healthcare=hospital;name=北大荒集团总医院
+964883552,way,126.53732885555554,45.68435006666667,哈尔滨市中医医院,amenity=hospital;healthcare=hospital;name=哈尔滨市中医医院
+964888192,way,126.93176773636364,45.6912532,哈尔滨市第六医院（新址）,amenity=hospital;healthcare=hospital;name=哈尔滨市第六医院（新址）
+1041894727,way,126.64785241818181,45.76457768181818,哈尔滨市北方人民医院,amenity=hospital;healthcare=hospital;name=哈尔滨市北方人民医院
+1042847717,way,126.71749052857142,45.80693921428571,哈尔滨第一专科医院•新址,amenity=hospital;healthcare=hospital;name=哈尔滨第一专科医院•新址;name:ru=Первая специализированная больница Харбина (новое здание)
+1050158765,way,126.50308676666667,45.81967446666667,星源康养中心,addr:city=哈尔滨;addr:housenumber=766;addr:province=黑龙江省;addr:street=翔安北大街;amenity=hospital;healthcare=hospital
+1066640320,way,126.62077300000001,45.6989114,医大二院·科研所,amenity=hospital;healthcare=hospital;name=医大二院·科研所;name:zh=医大二院·科研所;name:zh-Hans=医大二院·科研所;name:zh-Hant=醫大二院·科研所
+1080314930,way,126.631736475,45.752317675,黑龙江省中医医院(南岗分院),amenity=hospital;healthcare=hospital;name=黑龙江省中医医院(南岗分院)
+1080314939,way,126.64578558000001,45.763829799999996,黑龙江省总工会医院,amenity=hospital;healthcare=hospital;name=黑龙江省总工会医院;name:zh=黑龙江省总工会医院;name:zh-Hans=黑龙江省总工会医院;name:zh-Hant=黑龍江省總工會醫院
+1081200637,way,126.65232268888889,45.76630551111111,黑龙江省第二医院,amenity=hospital;healthcare=hospital;name=黑龙江省第二医院
+1082443700,way,126.62883594444445,45.72300877777778,黑龙江省红十字(森工总)医院,amenity=hospital;healthcare=hospital;name=黑龙江省红十字(森工总)医院;name:ru=Больница Красного Креста провинции Хэйлунцзян (Лесное хозяйство)
+1085092298,way,126.62517102,45.83054582,哈尔滨医科大学附属第六医院（伍联德医院）,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学附属第六医院（伍联德医院）;name:en=Sixth Affiliated Hospital of Harbin Medical University;name:zh=哈尔滨医科大学附属第六医院（伍联德医院）
+1088968569,way,126.60428680588235,45.84555968823529,普宁医院,amenity=hospital;healthcare=hospital;name=普宁医院
+1110031405,way,126.69516324000001,45.774932660000005,爱婴医院,amenity=hospital;healthcare=hospital;name=爱婴医院
+1110304785,way,126.70052605999999,45.7837837,仁芯医院,amenity=hospital;healthcare=hospital;name=仁芯医院
+1110472293,way,126.69371696,45.769943260000005,哈尔滨市第一专科医院,amenity=hospital;healthcare=hospital;name=哈尔滨市第一专科医院
+1110545947,way,126.68947121428572,45.76925958571429,哈尔滨市第二医院,amenity=hospital;healthcare=hospital;name=哈尔滨市第二医院
+1111530349,way,126.68805411999999,45.76718094,誉华医院,amenity=hospital;healthcare=hospital;name=誉华医院
+1111530350,way,126.69055627142858,45.76726667142857,哈尔滨市胸科医院,amenity=hospital;healthcare=hospital;name=哈尔滨市胸科医院
+1113772749,way,126.5242905,45.68808182,黑龙江省平济医院,amenity=hospital;healthcare=hospital;name=黑龙江省平济医院
+1113772750,way,126.52197486,45.68691864,高新医院,amenity=hospital;healthcare=hospital;name=高新医院
+1119372867,way,126.66406485714286,45.73578215714286,广积德中医院,amenity=hospital;healthcare=hospital;name=广积德中医院
+1126238095,way,126.6756508,45.764686080000004,黑龙江九州妇科医院,amenity=hospital;healthcare=hospital;name=黑龙江九州妇科医院
+1132359244,way,126.54937397142858,45.72105727857143,哈尔滨医科大学附属第一医院（群力院区）,amenity=hospital;emergency=yes;healthcare=hospital;name=哈尔滨医科大学附属第一医院（群力院区）;name:zh=哈尔滨医科大学附属第一医院（群力院区）;name:zh-Hans=哈尔滨医科大学附属第一医院（群力院区）
+1132362174,way,126.64484311999999,45.77334776,哈医大一院附属伍连德纪念医院,amenity=hospital;emergency=yes;healthcare=hospital;name=哈医大一院附属伍连德纪念医院;name:zh=哈医大一院附属伍连德纪念医院;name:zh-Hans=哈医大一院附属伍连德纪念医院
+1135454131,way,126.60352763636364,45.708094063636366,解放军九六二医院,amenity=hospital;healthcare=hospital;name=解放军九六二医院;name:zh=解放军九六二医院;name:zh-Hans=解放军九六二医院;name:zh-Hant=解放軍九六二醫院
+1166154534,way,126.68201566,45.73642986,嵩山医院,amenity=hospital;healthcare=hospital;name=嵩山医院
+1166154551,way,126.698431,45.735819119999995,建成医院,amenity=hospital;healthcare=hospital;name=建成医院
+1166154561,way,126.66911644285715,45.72922772857142,黑龙江省中医医院（三辅街）,amenity=hospital;healthcare=hospital;name=黑龙江省中医医院（三辅街）
+1166154571,way,126.66174545714286,45.73612648571429,,amenity=hospital;healthcare=hospital
+1167082540,way,126.68713285714286,45.73997408571429,济康医院,amenity=hospital;healthcare=hospital;name=济康医院
+1172103646,way,126.68626429999999,45.74310888,,amenity=hospital;healthcare=hospital
+1172399840,way,126.66644548,45.74106442,和美妇产医院,amenity=hospital;healthcare=hospital;name=和美妇产医院
+1172399862,way,126.6602521,45.74284716666667,黑龙江玛丽亚妇产医院,amenity=hospital;healthcare=hospital;name=黑龙江玛丽亚妇产医院
+1172643288,way,126.64603582,45.752522479999996,神农中医院,amenity=hospital;healthcare=hospital;name=神农中医院
+1172689451,way,126.63517642,45.762115019999996,中医大二院,amenity=hospital;healthcare=hospital;name=中医大二院
+1172689452,way,126.63684304,45.760437460000006,黑龙江焦视眼科医院,amenity=hospital;healthcare=hospital;name=黑龙江焦视眼科医院
+1172689515,way,126.63044311428573,45.75920948571429,哈医大四院,amenity=hospital;healthcare=hospital;name=哈医大四院
+1172705668,way,126.62645828,45.76562792,夏氏骨伤科医院,amenity=hospital;healthcare=hospital;name=夏氏骨伤科医院
+1172705686,way,126.62188954000001,45.7618247,黑龙江三精肾脏病专科医院,amenity=hospital;healthcare=hospital;name=黑龙江三精肾脏病专科医院
+1172705692,way,126.61946838333334,45.76338295,北方血管病医院,amenity=hospital;healthcare=hospital;name=北方血管病医院
+1172705693,way,126.61849547142857,45.763089414285716,公安医院,amenity=hospital;healthcare=hospital;name=公安医院
+1172850867,way,126.54267045,45.82022583333333,哈尔滨长峰血管瘤医院,amenity=hospital;healthcare=hospital;name=哈尔滨长峰血管瘤医院
+1176293808,way,126.60398772666667,45.897647819999996,利民中心医院,amenity=hospital;healthcare=hospital;name=利民中心医院
+1208136957,way,126.89532378235293,45.906405005882355,白鱼泡医院,amenity=hospital;healthcare=hospital;name=白鱼泡医院
+1266064274,way,126.63192523333333,45.74041306666667,,amenity=hospital;healthcare=hospital
+1313317416,way,126.67294422,45.692516139999995,哈尔滨德格藏医医院,amenity=hospital;healthcare=hospital;name=哈尔滨德格藏医医院
+1316693099,way,126.30505421666668,45.63115981666667,,amenity=hospital;healthcare=hospital
+1322116942,way,126.66402515555556,45.58196788888889,二四二医院,amenity=hospital;healthcare=hospital;name=二四二医院
+1364304327,way,126.60048954999999,45.8848749875,森海医院/康养中心,amenity=hospital;healthcare=hospital;name=森海医院/康养中心
+1446305146,way,126.53836276666668,45.81647924999999,润福康养,amenity=hospital;healthcare=hospital;name=润福康养
+1447383197,way,126.58333889090909,45.72389168181818,道里区人民医院,amenity=hospital;healthcare=hospital;name=道里区人民医院
+1518202098,way,126.6033168090909,45.97004302727273,黑龙江省传染病防治院,amenity=hospital;healthcare=hospital;name=黑龙江省传染病防治院
+1551707591,way,126.66120264999999,45.753701533333334,南岗区人民医院,amenity=hospital;healthcare=hospital;name=南岗区人民医院

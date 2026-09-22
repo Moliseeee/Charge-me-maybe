@@ -1,0 +1,308 @@
+id,type,lon,lat,name,tags
+1632773343,node,126.672787,45.7474382,,bus=yes;highway=bus_stop;public_transport=platform
+1632773344,node,126.6729986,45.7471212,"7, 24, 71, 112, 209","bus=yes;highway=bus_stop;name=7, 24, 71, 112, 209;name:zh=7, 24, 71, 112, 209;public_transport=platform"
+1632773345,node,126.6668646,45.7483831,,bus=yes;highway=bus_stop;public_transport=platform
+1632773347,node,126.6618088,45.7432859,,bus=yes;highway=bus_stop;public_transport=platform
+1632794711,node,126.6384183,45.7862302,,bus=yes;highway=bus_stop;public_transport=platform
+1632794714,node,126.6650535,45.7571201,,bus=yes;highway=bus_stop;public_transport=platform
+1632794737,node,126.6400613,45.7835971,,bus=yes;highway=bus_stop;public_transport=platform
+1632794741,node,126.6486763,45.7805441,,bus=yes;highway=bus_stop;public_transport=platform
+1632794743,node,126.6646523,45.7533908,,bus=yes;highway=bus_stop;public_transport=platform
+1704313334,node,126.6180529,45.7028366,,amenity=bus_station;bus=yes;public_transport=station
+3485520880,node,126.5884154,45.7593089,公路大桥,bus=yes;highway=bus_stop;name=公路大桥;public_transport=platform
+4464689394,node,126.6252432,45.7258009,林兴路,amenity=bus_station;bus=yes;name=林兴路;name:en=lin xing lu;public_transport=station
+4464689395,node,126.6350697,45.7566123,北方世贸中心,bench=no;bus=yes;description=二手手机交易市场;highway=bus_stop;name=北方世贸中心;name:zh=北方世贸中心
+4464719694,node,126.6715921,45.7516314,"bus 89, 86 hIT","amenity=bus_station;bus=yes;name=bus 89, 86 hIT;name:zh=bus 89, 86 hIT;public_transport=station"
+4464720292,node,126.6188503,45.7686132,,amenity=bus_station;bus=yes;public_transport=station
+4464720591,node,126.6215797,45.7707072,市一院,amenity=bus_station;bus=yes;name=市一院;name:en=bus station go to school;public_transport=station
+4464720595,node,126.6189767,45.7274379,yipeng school bus station back school,amenity=bus_station;bus=yes;name=yipeng school bus station back school;name:en=379-19 station musaydongjia;name:zh=yipeng school bus station back school;public_transport=station
+4658604795,node,126.6835454,45.7382317,mostque back school 86,amenity=bus_station;bus=yes;name=mostque back school 86;name:zh=mostque back school 86;public_transport=station
+4677624389,node,126.680652,45.7358306,shi zhi mosque,amenity=bus_station;name=shi zhi mosque;name:zh=shi zhi mosque
+4837823023,node,126.6652938,45.7760751,105,bus=yes;highway=bus_stop;name=105;name:zh=105;public_transport=platform
+4837823024,node,126.644287,45.7664744,,bus=yes;highway=bus_stop;public_transport=platform
+4837823025,node,126.6497774,45.7684553,105,bus=yes;highway=bus_stop;name=105;name:zh=105;public_transport=platform
+4837835021,node,126.6576521,45.7711161,105,bus=yes;highway=bus_stop;name=105;name:zh=105;public_transport=platform
+4839895125,node,126.5791184,45.8215068,,bus=yes;highway=bus_stop;name:en=29 bus stop;name:zh=29 bus stop;public_transport=platform
+4839895127,node,126.5976079,45.7708258,人民广场,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=人民广场;name:zh=人民广场"
+4839895723,node,126.566399,45.7747417,太阳岛道口,bus=yes;highway=bus_stop;name=太阳岛道口;name:zh=太阳岛道口;public_transport=platform
+4839895825,node,126.5848068,45.8174369,,bus=yes;highway=bus_stop;public_transport=platform
+4839895826,node,126.554121,45.8126037,,bus=yes;highway=bus_stop;public_transport=platform
+4839895827,node,126.5554285,45.8066747,"29, 119, 127, 35","bus=yes;highway=bus_stop;name=29, 119, 127, 35;public_transport=platform"
+4839895828,node,126.5622347,45.7778053,冰雪大世界,bus=yes;highway=bus_stop;name=冰雪大世界;public_transport=platform
+4839903622,node,126.5488858,45.8054516,"29, 35, 127, 122","bus=yes;highway=bus_stop;name=29, 35, 127, 122;public_transport=platform"
+4839903623,node,126.5941448,45.7670767,报业大厦,bus=yes;highway=bus_stop;name=报业大厦;public_transport=platform
+4841455121,node,126.6086607,45.6985117,"11, 67, 68, 104, 106, 114, 98, 203, 218, 57, 220, 369","bus=yes;highway=bus_stop;name=11, 67, 68, 104, 106, 114, 98, 203, 218, 57, 220, 369;name:en=11, 67, 68, 104, 106, 114, 98, 203, 218, 57, 220, 369;public_transport=platform"
+4841455221,node,126.602023,45.7017061,"31, 120, 363, 83, 87, 220, 218, 363, 58, 57","bus=yes;highway=bus_stop;name=31, 120, 363, 83, 87, 220, 218, 363, 58, 57;name:en=31, 120, 363, 83, 87, 220, 218, 363, 58, 57;name:zh=31, 120, 363, 83, 87, 220, 218, 363, 58, 57;public_transport=platform"
+4841455222,node,126.6031829,45.6951241,69,bus=yes;highway=bus_stop;name=69;name:en=69;name:zh=69;public_transport=platform
+4841455321,node,126.5989466,45.7014339,83,bus=yes;highway=bus_stop;name=83;name:en=83;name:zh=83;public_transport=platform
+4903008621,node,126.6631274,45.7359701,民航大夏,bus=yes;highway=bus_stop;name=民航大夏;name:zh=民航大夏;public_transport=platform
+4903015322,node,126.6617355,45.7375962,民航大夏,amenity=bus_station;bus=yes;name=民航大夏;name:zh=民航大夏;public_transport=station
+5533905021,node,126.6223071,45.7596742,,amenity=bus_station;bus=yes;name:en=Where the actual railway entry is;public_transport=station
+5641205721,node,126.6094207,45.7699323,通江街,bus=yes;highway=bus_stop;name=通江街;name:en=Tone Jiang Jie;public_transport=platform
+5669487022,node,126.7008496,45.7868466,,bus=yes;highway=bus_stop;name:en=#6 Bus To Main Train Station;public_transport=platform
+5725800572,node,126.5010788,45.8267647,216路,bus=yes;highway=bus_stop;name=216路;public_transport=platform
+5725800573,node,126.5019131,45.8250021,129路,bus=yes;highway=bus_stop;name=129路;public_transport=platform
+5725800574,node,126.5018967,45.8244387,123路,bus=yes;highway=bus_stop;name=123路;public_transport=platform
+5824604421,node,126.7029135,45.7880298,三棵树公路客运站,amenity=bus_station;bus=yes;name=三棵树公路客运站;public_transport=station
+5843951294,node,126.506289,45.8267556,123路，129路，216路,bus=yes;highway=bus_stop;name=123路，129路，216路;public_transport=platform
+6312425120,node,126.5628012,45.7780746,冰雪大世界,bus=yes;highway=bus_stop;name=冰雪大世界;public_transport=platform
+6313176327,node,126.6505755,45.6966941,,bus=yes;highway=bus_stop;public_transport=platform
+6313176328,node,126.6511202,45.6970018,,bus=yes;highway=bus_stop;public_transport=platform
+6313264016,node,126.6544128,45.6707476,,bus=yes;highway=bus_stop;public_transport=platform
+6313264017,node,126.6538864,45.6712349,,bus=yes;highway=bus_stop;public_transport=platform
+6313264021,node,126.6555975,45.6656365,,bus=yes;highway=bus_stop;public_transport=platform
+6313264022,node,126.6550915,45.6658945,,bus=yes;highway=bus_stop;public_transport=platform
+6313264302,node,126.6490411,45.6497643,,bus=yes;highway=bus_stop;public_transport=platform
+6313264303,node,126.6485967,45.6494727,,bus=yes;highway=bus_stop;public_transport=platform
+6313928704,node,126.8183548,45.744979,,bus=yes;highway=bus_stop;public_transport=platform
+6313928705,node,126.8196755,45.7445374,,bus=yes;highway=bus_stop;public_transport=platform
+6313928713,node,126.8126046,45.7489738,,bus=yes;highway=bus_stop;public_transport=platform
+6313928716,node,126.813059,45.7484434,,bus=yes;highway=bus_stop;public_transport=platform
+6326297428,node,126.5760535,45.8139078,,bus=yes;highway=bus_stop;public_transport=platform
+6901251286,node,126.6267542,45.7565103,,bus=yes;highway=bus_stop;public_transport=platform
+7304944235,node,126.5529286,45.8592673,哈师大（北学区）公交站,bus=yes;highway=bus_stop;name=哈师大（北学区）公交站;public_transport=platform
+7305390760,node,126.5494071,45.8705025,学院路道口公交站,bus=yes;highway=bus_stop;name=学院路道口公交站;name:zh=学院路道口公交站;name:zh-Hans=学院路道口公交站;name:zh-Hant=學院路道口公交站
+7305390761,node,126.5490867,45.8694577,学院路公交站,bus=yes;highway=bus_stop;name=学院路公交站;name:zh=学院路公交站;name:zh-Hans=学院路公交站;name:zh-Hant=學院路公交站
+7305390762,node,126.548147,45.8691509,学院路道口公交站,bus=yes;highway=bus_stop;name=学院路道口公交站;name:zh=学院路道口公交站;name:zh-Hans=学院路道口公交站;name:zh-Hant=學院路道口公交站
+7305432970,node,126.5477885,45.8654668,柒季城公交站,bus=yes;highway=bus_stop;name=柒季城公交站;name:zh=柒季城公交站;name:zh-Hans=柒季城公交站;name:zh-Hant=柒季城公交站
+7305432971,node,126.5457304,45.8607294,师大嘉园小区公交站,bus=yes;highway=bus_stop;name=师大嘉园小区公交站;name:zh=师大嘉园小区公交站;name:zh-Hans=师大嘉园小区公交站;name:zh-Hant=師大嘉園小區公交站
+7915338810,node,126.594442,45.662996,光宇道口,amenity=bus_station;bus=yes;name=光宇道口;public_transport=station
+8735556306,node,126.6061787,45.7137557,理工大学地铁口,bus=yes;highway=bus_stop;name=理工大学地铁口;name:zh=理工大学地铁口;name:zh-Hans=理工大学地铁口;name:zh-Hant=理工大學地鐵口
+8948999361,node,126.7187622,45.7298182,农业大学/团结街,bus=yes;highway=bus_stop;name=农业大学/团结街;public_transport=platform;shelter=yes
+9682341687,node,126.5901178,45.7624204,龙江银行总行,bus=yes;highway=bus_stop;name=龙江银行总行;name:ru=Головной офис банка в Лунцзяне;public_transport=platform
+9682341688,node,126.5983257,45.769806,工部街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=工部街;public_transport=platform"
+9682341689,node,126.6001596,45.7725413,市人大,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=市人大;public_transport=platform"
+9682341690,node,126.6056387,45.7758237,通江湿地公交枢纽站,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=通江湿地公交枢纽站;name:ru=Автобусная станция водно-болотного угодья Тунцзян"
+9682341691,node,126.6106616,45.7762679,防洪纪念塔（百盛购物广场）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（百盛购物广场）;public_transport=platform"
+9682341692,node,126.6139295,45.7768445,防洪纪念塔（友谊路）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（友谊路）;public_transport=platform"
+9682341693,node,126.613772,45.7766315,防洪纪念塔（友谊路）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（友谊路）;public_transport=platform"
+9682341694,node,126.6135721,45.7765746,防洪纪念塔（友谊路）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（友谊路）;public_transport=platform"
+9682341695,node,126.6144793,45.7766822,防洪纪念塔（友谊路）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（友谊路）;public_transport=platform"
+9682341696,node,126.6150199,45.7764986,防洪纪念塔（友谊路）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（友谊路）;public_transport=platform"
+9682341697,node,126.6180747,45.7772386,儿童医院,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=儿童医院;public_transport=platform"
+9682341698,node,126.6233534,45.780949,市老年大学,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=市老年大学;public_transport=platform"
+9682341699,node,126.6094093,45.7760783,防洪纪念塔（百盛购物广场）,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=防洪纪念塔（百盛购物广场）;public_transport=platform"
+9682341701,node,126.5961072,45.7697808,人民广场,bus=yes;highway=bus_stop;name=人民广场;name:ru=Народная площадь;old_name=市地税局;public_transport=platform
+9682341702,node,126.594053,45.7672875,报业大厦,bus=yes;highway=bus_stop;name=报业大厦;name:ru=Здание редакции газеты;public_transport=platform
+9682341703,node,126.5896996,45.762343,龙江银行总行,bus=yes;highway=bus_stop;name=龙江银行总行;public_transport=platform
+9682341704,node,126.5890684,45.7616577,公路大桥,bus=yes;highway=bus_stop;name=公路大桥;name:ru=Автомобильный мост;public_transport=platform
+9682341705,node,126.6163821,45.7772001,儿童医院,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=儿童医院;public_transport=platform"
+9682341706,node,126.6247995,45.7816832,市老年大学,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=市老年大学;public_transport=platform"
+9682341707,node,126.6317514,45.7837411,道外三道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外三道街;public_transport=platform"
+9682341708,node,126.6322548,45.7840663,道外三道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外三道街;public_transport=platform"
+9682341709,node,126.6369249,45.7854944,道外七道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外七道街;public_transport=platform"
+9682341710,node,126.6367058,45.7855719,道外七道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外七道街;public_transport=platform"
+9682341711,node,126.6379769,45.7859315,道外七道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外七道街;public_transport=platform"
+9682341712,node,126.638078,45.7858249,道外七道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外七道街;public_transport=platform"
+9682341713,node,126.6355161,45.7876245,省航运站,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=省航运站;public_transport=platform"
+9682341714,node,126.6438248,45.7883297,道外十二道街,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=道外十二道街;public_transport=platform"
+9704745881,node,126.589716,45.7377541,,bus=yes;highway=bus_stop;public_transport=platform
+9956336210,node,126.4382097,45.7998242,宝能城,highway=bus_stop;name=宝能城;public_transport=platform;trolleybus=yes
+9956336232,node,126.4843964,45.7954159,科技四街,highway=bus_stop;name=科技四街;public_transport=platform;trolleybus=yes
+9956336344,node,126.5863237,45.8187832,东北虎林园,highway=bus_stop;name=东北虎林园;public_transport=platform;trolleybus=yes
+9956336428,node,126.6417674,45.8398882,纪检监察学院,highway=bus_stop;name=纪检监察学院;public_transport=platform;trolleybus=yes
+11405153871,node,126.6283063,45.7586984,,bus=yes;highway=bus_stop;name:en=Bus station Airport;name:ru=Оставновка автобуса в аэропорт;public_transport=platform
+11998137765,node,126.5561627,45.7121233,Airport Bus 3,bus=yes;highway=bus_stop;name=Airport Bus 3;name:ru=Автобус в аэропорт 3;public_transport=platform
+12122671806,node,126.6281414,45.7582089,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671807,node,126.6278565,45.7579075,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671808,node,126.6276814,45.7577006,哈站301,bus=yes;departures_board=yes;highway=bus_stop;name=哈站301;operator=哈尔滨交通集团;public_transport=platform
+12122671809,node,126.6284052,45.7585087,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671810,node,126.6289563,45.7593444,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671811,node,126.6290333,45.7596344,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671812,node,126.6290777,45.7598999,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671813,node,126.6286948,45.761221,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671814,node,126.6287742,45.7615778,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671815,node,126.628961,45.7615029,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671816,node,126.6285266,45.7613025,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671817,node,126.6329982,45.7622424,哈三中（哈医大四院）,bus=yes;departures_board=yes;highway=bus_stop;name=哈三中（哈医大四院）;operator=哈尔滨交通集团;public_transport=platform
+12122671818,node,126.6344132,45.7593232,建设街,bus=yes;departures_board=yes;highway=bus_stop;name=建设街;operator=哈尔滨交通集团;public_transport=platform
+12122671819,node,126.6297222,45.7583344,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671820,node,126.6348638,45.7562197,"博物馆 вход в подземку, рынок","bus=yes;departures_board=yes;highway=bus_stop;name=博物馆 вход в подземку, рынок;operator=哈尔滨交通集团;public_transport=platform"
+12122671821,node,126.6347447,45.7567346,博物馆,bus=yes;departures_board=yes;highway=bus_stop;name=博物馆;operator=哈尔滨交通集团;public_transport=platform
+12122671822,node,126.6348638,45.7550418,博物馆,bus=yes;departures_board=yes;highway=bus_stop;name=博物馆;operator=哈尔滨交通集团;public_transport=platform
+12122671823,node,126.6323257,45.7550695,北方剧场,bus=yes;departures_board=yes;highway=bus_stop;name=北方剧场;operator=哈尔滨交通集团;public_transport=platform
+12122671824,node,126.6311885,45.7555371,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671825,node,126.6265956,45.7560878,哈尔滨火车站（机场巴士站）,bus=yes;departures_board=yes;highway=bus_stop;name=哈尔滨火车站（机场巴士站）;operator=哈尔滨交通集团;public_transport=platform
+12122671826,node,126.6279639,45.7561464,哈站,bus=yes;departures_board=yes;highway=bus_stop;name=哈站;operator=哈尔滨交通集团;public_transport=platform
+12122671827,node,126.6293626,45.7549669,民益街,bus=yes;departures_board=yes;highway=bus_stop;name=民益街;operator=哈尔滨交通集团;public_transport=platform
+12122671828,node,126.6385018,45.7544113,博物馆,bus=yes;departures_board=yes;highway=bus_stop;name=博物馆;operator=哈尔滨交通集团;public_transport=platform
+12122671829,node,126.6384971,45.7548985,博物馆,bus=yes;departures_board=yes;highway=bus_stop;name=博物馆;operator=哈尔滨交通集团;public_transport=platform
+12122671830,node,126.6341026,45.7534077,省博览中心,bus=yes;departures_board=yes;highway=bus_stop;name=省博览中心;operator=哈尔滨交通集团;public_transport=platform
+12122671831,node,126.634224,45.7535039,省博览中心,bus=yes;departures_board=yes;highway=bus_stop;name=省博览中心;operator=哈尔滨交通集团;public_transport=platform
+12122671832,node,126.6355013,45.7542663,省博览中心,bus=yes;departures_board=yes;highway=bus_stop;name=省博览中心;operator=哈尔滨交通集团;public_transport=platform
+12122671833,node,126.6338411,45.7521467,省博览中心,bus=yes;departures_board=yes;highway=bus_stop;name=省博览中心;operator=哈尔滨交通集团;public_transport=platform
+12122671834,node,126.6337804,45.7518322,省博览中心,bus=yes;departures_board=yes;highway=bus_stop;name=省博览中心;operator=哈尔滨交通集团;public_transport=platform
+12122671835,node,126.6313707,45.7510697,哈铁路局,bus=yes;departures_board=yes;highway=bus_stop;name=哈铁路局;operator=哈尔滨交通集团;public_transport=platform
+12122671836,node,126.6314944,45.7508661,哈铁路局,bus=yes;departures_board=yes;highway=bus_stop;name=哈铁路局;operator=哈尔滨交通集团;public_transport=platform
+12122671837,node,126.6274105,45.7477279,哈工大,bus=yes;departures_board=yes;highway=bus_stop;name=哈工大;operator=哈尔滨交通集团;public_transport=platform
+12122671838,node,126.6277724,45.7475829,哈工大,bus=yes;departures_board=yes;highway=bus_stop;name=哈工大;operator=哈尔滨交通集团;public_transport=platform
+12122671839,node,126.6249051,45.7459241,哈工大,bus=yes;departures_board=yes;highway=bus_stop;name=哈工大;operator=哈尔滨交通集团;public_transport=platform
+12122671840,node,126.6232355,45.7455543,教化广场,bus=yes;departures_board=yes;highway=bus_stop;name=教化广场;operator=哈尔滨交通集团;public_transport=platform
+12122671841,node,126.6209589,45.7421991,西大桥,bus=yes;departures_board=yes;highway=bus_stop;name=西大桥;operator=哈尔滨交通集团;public_transport=platform
+12122671842,node,126.6211247,45.7418764,西大桥,bus=yes;departures_board=yes;highway=bus_stop;name=西大桥;operator=哈尔滨交通集团;public_transport=platform
+12122671843,node,126.6162983,45.738125,市骨伤科医院,bus=yes;departures_board=yes;highway=bus_stop;name=市骨伤科医院;operator=哈尔滨交通集团;public_transport=platform
+12122671844,node,126.6165177,45.7378838,市骨伤科医院,bus=yes;departures_board=yes;highway=bus_stop;name=市骨伤科医院;operator=哈尔滨交通集团;public_transport=platform
+12528715601,node,126.5835592,45.8175731,,bus=yes;highway=bus_stop;name:ru=Остановка с Парка тигров. 35; 122; 145 автобусы;public_transport=platform
+12986899570,node,126.6844624,45.7725786,红平小区,bus=yes;highway=bus_stop;name=红平小区;public_transport=platform
+12986899571,node,126.6845568,45.7721828,红平小区,bus=yes;highway=bus_stop;name=红平小区;public_transport=platform
+12986899572,node,126.6853342,45.7716364,红平小区,bus=yes;highway=bus_stop;name=红平小区;public_transport=platform
+12986899592,node,126.6866296,45.7665834,红旗家具城,bus=yes;highway=bus_stop;name=红旗家具城;public_transport=platform
+12986899593,node,126.685613,45.7681809,红旗家具城,bus=yes;highway=bus_stop;name=红旗家具城;public_transport=platform
+12986899594,node,126.6846821,45.7653405,先锋路红旗大街路口,bus=yes;highway=bus_stop;name=先锋路红旗大街路口;public_transport=platform
+12986899595,node,126.6832605,45.7647917,先锋路红旗大街路口,bus=yes;highway=bus_stop;name=先锋路红旗大街路口;public_transport=platform
+12986899596,node,126.6779927,45.7644823,嵩山小区,bus=yes;highway=bus_stop;name=嵩山小区;public_transport=platform
+12986899597,node,126.6779533,45.7640694,嵩山小区,bus=yes;highway=bus_stop;name=嵩山小区;public_transport=platform
+12986899598,node,126.6785452,45.7641355,嵩山小区,bus=yes;highway=bus_stop;name=嵩山小区;public_transport=platform
+12986899599,node,126.6729793,45.7624743,华山路先锋路口,bus=yes;highway=bus_stop;name=华山路先锋路口;public_transport=platform
+12986899600,node,126.6732453,45.7624872,华山路先锋路口,bus=yes;highway=bus_stop;name=华山路先锋路口;public_transport=platform
+12986935801,node,126.6740128,45.7635656,华山路先锋路口,bus=yes;highway=bus_stop;name=华山路先锋路口;public_transport=platform
+12986935802,node,126.6581586,45.7716243,哈工程大学,bus=yes;highway=bus_stop;name=哈工程大学;public_transport=platform
+12986935803,node,126.6574344,45.7713755,军工,bus=yes;highway=bus_stop;name=军工;public_transport=platform
+12986935804,node,126.6583499,45.7714254,军工,bus=yes;highway=bus_stop;name=军工;public_transport=platform
+12986935805,node,126.6575595,45.7711466,哈工程大学,bus=yes;highway=bus_stop;name=哈工程大学;public_transport=platform
+12987184126,node,126.6830468,45.7770742,红河小区,bus=yes;highway=bus_stop;name=红河小区;public_transport=platform
+12987184127,node,126.6835278,45.7773,红河小区,bus=yes;highway=bus_stop;name=红河小区;public_transport=platform
+12987184128,node,126.6839212,45.7781293,宏图街,bus=yes;highway=bus_stop;name=宏图街;public_transport=platform
+12987184129,node,126.6845721,45.7784473,宏图街,bus=yes;highway=bus_stop;name=宏图街;public_transport=platform
+12987184130,node,126.6890896,45.7789837,药六嘉园小区,bus=yes;highway=bus_stop;name=药六嘉园小区;public_transport=platform
+12987184131,node,126.6893698,45.7788295,药六嘉园小区,bus=yes;highway=bus_stop;name=药六嘉园小区;public_transport=platform
+12987184132,node,126.6806228,45.7801616,大新鞋城,bus=yes;highway=bus_stop;name=大新鞋城;public_transport=platform
+12987184133,node,126.6825879,45.7790729,大新鞋城,bus=yes;highway=bus_stop;name=大新鞋城;public_transport=platform
+12987184134,node,126.678291,45.7830647,黑龙江工程学院,bus=yes;highway=bus_stop;name=黑龙江工程学院;public_transport=platform
+12987184135,node,126.6775972,45.7831582,黑龙江工程学院,bus=yes;highway=bus_stop;name=黑龙江工程学院;public_transport=platform
+12987184136,node,126.6737009,45.7829325,太平桥,bus=yes;highway=bus_stop;name=太平桥;public_transport=platform
+12987184137,node,126.67435,45.7831595,太平桥,bus=yes;highway=bus_stop;name=太平桥;public_transport=platform
+12987184138,node,126.6751046,45.7839102,太平桥,bus=yes;highway=bus_stop;name=太平桥;public_transport=platform
+12987184139,node,126.6766978,45.7845885,太平桥,bus=yes;highway=bus_stop;name=太平桥;public_transport=platform
+12987184140,node,126.6779388,45.7844738,太平桥,bus=yes;highway=bus_stop;name=太平桥;public_transport=platform
+12987184141,node,126.681735,45.7857259,黑龙江工程学院,bus=yes;highway=bus_stop;name=黑龙江工程学院;public_transport=platform
+12987184142,node,126.6817133,45.7859527,黑龙江工程学院,bus=yes;highway=bus_stop;name=黑龙江工程学院;public_transport=platform
+12987184143,node,126.6841064,45.7864745,道外公安分局,bus=yes;highway=bus_stop;name=道外公安分局;public_transport=platform
+12987184144,node,126.6849855,45.787046,道外公安分局,bus=yes;highway=bus_stop;name=道外公安分局;public_transport=platform
+12987184145,node,126.6852176,45.7868498,道外公安分局,bus=yes;highway=bus_stop;name=道外公安分局;public_transport=platform
+12987184146,node,126.685462,45.7871893,道外公安分局,bus=yes;highway=bus_stop;name=道外公安分局;public_transport=platform
+12987184147,node,126.688845,45.7861737,桦树街,bus=yes;highway=bus_stop;name=桦树街;public_transport=platform
+12987184148,node,126.688919,45.7847543,桦树街,bus=yes;highway=bus_stop;name=桦树街;public_transport=platform
+12987184149,node,126.694165,45.7863685,桦树街,bus=yes;highway=bus_stop;name=桦树街;public_transport=platform
+12987184150,node,126.694091,45.7861222,桦树街,bus=yes;highway=bus_stop;name=桦树街;public_transport=platform
+12987184151,node,126.6959972,45.7865648,桦树街,bus=yes;highway=bus_stop;name=桦树街;public_transport=platform
+13003864707,node,126.6656921,45.7752545,北门,bus=yes;highway=bus_stop;name=北门;public_transport=platform
+13003864708,node,126.6721171,45.7750825,综合体育馆,bus=yes;highway=bus_stop;name=综合体育馆;public_transport=platform
+13236757136,node,126.5942738,45.7461599,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757137,node,126.5940234,45.7458367,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757138,node,126.593352,45.7451641,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757139,node,126.5934682,45.7453013,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757140,node,126.5935996,45.7449956,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757141,node,126.593808,45.7452028,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757142,node,126.594289,45.7457524,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757143,node,126.5935531,45.7472267,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757144,node,126.5931097,45.747155,建国公园,bus=yes;highway=bus_stop;name=建国公园;public_transport=platform
+13236757145,node,126.5974093,45.7494815,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757146,node,126.5974271,45.749114,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757147,node,126.5987119,45.750884,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757148,node,126.5993181,45.7511603,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757149,node,126.599446,45.7512888,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757150,node,126.5996471,45.7514791,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757151,node,126.5996328,45.7518447,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757152,node,126.5970865,45.750242,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757153,node,126.597057,45.7504105,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757154,node,126.5963229,45.7506987,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757155,node,126.596381,45.7505483,建国街,bus=yes;highway=bus_stop;name=建国街;public_transport=platform
+13236757156,node,126.6029676,45.7546196,安和街,bus=yes;highway=bus_stop;name=安和街;public_transport=platform
+13236757157,node,126.6030258,45.7554449,安和街,bus=yes;highway=bus_stop;name=安和街;public_transport=platform
+13236757158,node,126.6046378,45.7555729,安和街,bus=yes;highway=bus_stop;name=安和街;public_transport=platform
+13236757159,node,126.6045564,45.7552579,安和街,bus=yes;highway=bus_stop;name=安和街;public_transport=platform
+13236757160,node,126.6044527,45.7581947,安广街,bus=yes;highway=bus_stop;name=安广街;public_transport=platform
+13236757161,node,126.6047889,45.7582065,安广街,bus=yes;highway=bus_stop;name=安广街;public_transport=platform
+13236757162,node,126.6025971,45.7600513,爱建新城公交首末站,bus=yes;highway=bus_stop;name=爱建新城公交首末站;public_transport=platform
+13236757163,node,126.6026865,45.7603832,爱建新城公交首末站,bus=yes;highway=bus_stop;name=爱建新城公交首末站;public_transport=platform
+13236757164,node,126.6036356,45.7602431,安升街,bus=yes;highway=bus_stop;name=安升街;public_transport=platform
+13236757165,node,126.6049306,45.7613491,安升街,bus=yes;highway=bus_stop;name=安升街;public_transport=platform
+13236757166,node,126.6068176,45.7612278,安丰街,bus=yes;highway=bus_stop;name=安丰街;public_transport=platform
+13236757167,node,126.606873,45.7616706,安丰街,bus=yes;highway=bus_stop;name=安丰街;public_transport=platform
+13236757168,node,126.6071099,45.7615858,安丰街,bus=yes;highway=bus_stop;name=安丰街;public_transport=platform
+13236757169,node,126.6070152,45.7618453,安丰街,bus=yes;highway=bus_stop;name=安丰街;public_transport=platform
+13238492893,node,126.5903758,45.74968,河鼓街,bus=yes;highway=bus_stop;name=河鼓街;public_transport=platform
+13238492894,node,126.5908202,45.7502328,河鼓街,bus=yes;highway=bus_stop;name=河鼓街;public_transport=platform
+13238492895,node,126.5908836,45.7496988,河鼓街,bus=yes;highway=bus_stop;name=河鼓街;public_transport=platform
+13238492896,node,126.591944,45.7517556,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238492897,node,126.5921568,45.7513115,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238492898,node,126.5924161,45.7528811,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238492899,node,126.5921631,45.7532285,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238492900,node,126.59094,45.754226,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238516401,node,126.5907755,45.7544463,前进路,bus=yes;highway=bus_stop;name=前进路;public_transport=platform
+13238516402,node,126.5896588,45.7549977,河梁街,bus=yes;highway=bus_stop;name=河梁街;public_transport=platform
+13238516403,node,126.5896686,45.7552073,河梁街,bus=yes;highway=bus_stop;name=河梁街;public_transport=platform
+13238516404,node,126.5889399,45.7576308,公路大桥,bus=yes;highway=bus_stop;name=公路大桥;public_transport=platform
+13238516405,node,126.5888443,45.7571286,公路大桥,bus=yes;highway=bus_stop;name=公路大桥;public_transport=platform
+13238516407,node,126.587353,45.7580693,公路大桥,bus=yes;highway=bus_stop;name=公路大桥;public_transport=platform
+13238516408,node,126.5935493,45.7531564,河润街,bus=yes;highway=bus_stop;name=河润街;public_transport=platform
+13238516409,node,126.591999,45.7579809,河洲街,bus=yes;highway=bus_stop;name=河洲街;old_name=河州街;public_transport=platform
+13238516410,node,126.5923316,45.7580782,河洲街,bus=yes;highway=bus_stop;name=河洲街;old_name=河州街;public_transport=platform
+13238516411,node,126.5929767,45.7580979,河洲街,bus=yes;highway=bus_stop;name=河洲街;old_name=河州街;public_transport=platform
+13238516412,node,126.5960384,45.7595516,爱建路,bus=yes;highway=bus_stop;name=爱建路;public_transport=platform
+13238516413,node,126.5958578,45.7591674,爱建路,bus=yes;highway=bus_stop;name=爱建路;public_transport=platform
+13238516414,node,126.5970129,45.7607517,爱建路,bus=yes;highway=bus_stop;name=爱建路;public_transport=platform
+13238516415,node,126.5958305,45.7608534,上海街（焦视眼科医院）,bus=yes;highway=bus_stop;name=上海街（焦视眼科医院）;public_transport=platform
+13238516416,node,126.5960567,45.7611622,上海街（焦视眼科医院）,bus=yes;highway=bus_stop;name=上海街（焦视眼科医院）;public_transport=platform
+13238516418,node,126.5922795,45.7634369,龙江银行总行,bus=yes;highway=bus_stop;name=龙江银行总行;old_name=社会科学院;public_transport=platform
+13238516419,node,126.5924824,45.7635885,龙江银行总行,bus=yes;highway=bus_stop;name=龙江银行总行;old_name=社会科学院;public_transport=platform
+13238516421,node,126.5914319,45.7644254,龙江银行总行,bus=yes;highway=bus_stop;name=龙江银行总行;old_name=社会科学院;public_transport=platform
+13238516422,node,126.5948276,45.7667562,报业大厦,bus=yes;highway=bus_stop;name=报业大厦;public_transport=platform
+13238516425,node,126.6007982,45.7691847,经纬十二道街,bus=yes;highway=bus_stop;name=经纬十二道街;public_transport=platform
+13238516426,node,126.6011842,45.7698531,工程街,bus=yes;highway=bus_stop;name=工程街;public_transport=platform
+13238516428,node,126.6004629,45.773011,市人大,"bus=yes;description=12, 24, 47, 128, 201, 3, 29;description:zh=12, 24, 47, 128, 201, 3, 29;highway=bus_stop;name=市人大;public_transport=platform"
+13238516429,node,126.6009332,45.7741148,九站公交首末站,bus=yes;highway=bus_stop;name=九站公交首末站;public_transport=platform
+13238516430,node,126.6022748,45.7731925,友谊宫,bus=yes;highway=bus_stop;name=友谊宫;public_transport=platform
+13238516431,node,126.6037969,45.7745149,友谊宫,bus=yes;highway=bus_stop;name=友谊宫;public_transport=platform
+13345634558,node,126.5388611,45.8054417,松北大道西,highway=bus_stop;name=松北大道西;public_transport=platform;shelter=yes;trolleybus=yes
+13345634559,node,126.521116,45.8063473,天翔街,highway=bus_stop;name=天翔街;public_transport=platform;shelter=yes;trolleybus=yes
+13345634560,node,126.6035205,45.8258118,东北亚大街,highway=bus_stop;name=东北亚大街;public_transport=platform;shelter=yes;trolleybus=yes
+13545179101,node,126.6039322,45.7231597,哈尔滨城市通客服中心(西大直街分中心),highway=bus_stop;name=哈尔滨城市通客服中心(西大直街分中心);name:ru=(оформление транспортных карт)
+13631148433,node,126.5350009,45.7452976,,bus=yes;highway=bus_stop;public_transport=platform
+13785247401,node,126.6263077,45.7532744,,highway=bus_stop;name:en=Airport Coach Huochezhan Line
+13785332801,node,126.6269958,45.7569772,,amenity=bus_station;name:en=Airport Coach Huochezhan Line
+13811144601,node,126.9984067,45.5500766,道北路口,bus=yes;highway=bus_stop;name=道北路口;public_transport=platform
+13811144602,node,126.9988061,45.5501242,道北路口,bus=yes;highway=bus_stop;name=道北路口;public_transport=platform
+13830511701,node,126.6196353,45.7676337,,amenity=bus_station
+13896220094,node,126.9406775,45.5535868,涤纶广场,bus=yes;highway=bus_stop;name=涤纶广场;public_transport=platform
+13896220095,node,126.9505148,45.5543839,老年大学,bus=yes;highway=bus_stop;name=老年大学;public_transport=platform
+13896220096,node,126.9506853,45.5545354,老年大学,bus=yes;highway=bus_stop;name=老年大学;public_transport=platform
+13896220097,node,126.9548674,45.5543005,第三幼儿园,bus=yes;highway=bus_stop;name=第三幼儿园;public_transport=platform
+13896220098,node,126.954449,45.554598,第三幼儿园,bus=yes;highway=bus_stop;name=第三幼儿园;public_transport=platform
+13896220099,node,126.9490245,45.5543084,纺织八号楼,bus=yes;highway=bus_stop;name=纺织八号楼;public_transport=platform
+13896220100,node,126.9491264,45.5541882,纺织八号楼,bus=yes;highway=bus_stop;name=纺织八号楼;public_transport=platform
+13896375001,node,126.9599603,45.5521349,变电所,bus=yes;highway=bus_stop;name=变电所;public_transport=platform
+13896375002,node,126.962171,45.5515639,玄武小区,bus=yes;highway=bus_stop;name=玄武小区;public_transport=platform
+13896375003,node,126.9618727,45.5513595,玄武小区,bus=yes;highway=bus_stop;name=玄武小区;public_transport=platform
+13896375016,node,126.9710564,45.5522291,公路总段,bus=yes;highway=bus_stop;name=公路总段;public_transport=platform
+13896375017,node,126.9708536,45.5525581,公路总段,bus=yes;highway=bus_stop;name=公路总段;public_transport=platform
+13896375018,node,126.9709994,45.5535691,北环路口,bus=yes;highway=bus_stop;name=北环路口;public_transport=platform
+13896375019,node,126.9711496,45.5533347,北环路口,bus=yes;highway=bus_stop;name=北环路口;public_transport=platform
+13896375020,node,126.9724238,45.5534894,牌路街口,bus=yes;highway=bus_stop;name=牌路街口;public_transport=platform
+13896375021,node,126.972295,45.5537734,牌路街口,bus=yes;highway=bus_stop;name=牌路街口;public_transport=platform
+13898877101,node,126.961063,45.5613834,腾辉汽配城,bus=yes;highway=bus_stop;name=腾辉汽配城;public_transport=platform
+13898877102,node,126.9607733,45.5610709,腾辉汽配城,bus=yes;highway=bus_stop;name=腾辉汽配城;public_transport=platform
+14114779713,node,126.658309,45.7527574,宣德街,bus=yes;highway=bus_stop;name=宣德街;public_transport=platform;shelter=no
+14114779714,node,126.6594888,45.7587255,新集商城,bus=yes;highway=bus_stop;name=新集商城;public_transport=platform;shelter=yes
+343166284,way,126.57322729047618,45.70241259047619,,amenity=bus_station;bus=yes;public_transport=station
+384800747,way,126.57218210370371,45.70042464814815,哈西公路客运枢纽,amenity=bus_station;building=yes;bus=yes;name=哈西公路客运枢纽;public_transport=station
+898218668,way,126.5953462,45.68625168,公交,amenity=bus_station;building=yes;bus=yes;name=公交;public_transport=station
+977450471,way,126.62152449999999,45.758757939999995,公交车站,amenity=bus_station;bus=yes;name=公交车站;public_transport=station
+1080514785,way,126.60131196,45.7742458,九站公交首末站,amenity=bus_station;bus=yes;name=九站公交首末站;public_transport=station
+1080800561,way,126.65430673750001,45.7786899375,滨江新城公交首末站,amenity=bus_station;building=yes;bus=yes;name=滨江新城公交首末站;public_transport=station
+1080800578,way,126.6246161,45.777281040000005,天邑澜湾公交首末站,amenity=bus_station;building=yes;bus=yes;name=天邑澜湾公交首末站;public_transport=station
+1113442141,way,126.58210171428571,45.68226308571428,哈尔滨市福通公交客运有限公司,amenity=bus_station;bus=yes;name=哈尔滨市福通公交客运有限公司;public_transport=station
+1120589430,way,126.6627141,45.725315800000004,哈尔滨交通集团,amenity=bus_station;name=哈尔滨交通集团;public_transport=station
+1136276681,way,126.5281784,45.718660625,朗江路公交始末站,amenity=bus_station;bus=yes;name=朗江路公交始末站;public_transport=station
+1136449365,way,126.5183582,45.720851555555555,哈尔滨交通集团,amenity=bus_station;bus=yes;name=哈尔滨交通集团;public_transport=station
+1172840396,way,126.6027548,45.7599761,爱建新城公交首末站,amenity=bus_station;bus=yes;name=爱建新城公交首末站;public_transport=station
+1172850836,way,126.6047391125,45.775677275,通江街公交首末站,amenity=bus_station;bus=yes;name=通江街公交首末站;public_transport=station
+1203910746,way,126.67977111666666,45.79789245,,amenity=bus_station;bus=yes;public_transport=station
+1297684816,way,126.62712034,45.67736294,,amenity=bus_station;bus=yes;public_transport=station
+1313317404,way,126.6555795142857,45.645238042857144,哈南综合枢纽场站,amenity=bus_station;bus=yes;name=哈南综合枢纽场站;public_transport=station
+1316627045,way,126.58415754,45.69147542,,amenity=bus_station;bus=yes;public_transport=station
+1427062906,way,126.5202972125,45.7331271,,amenity=bus_station;bus=yes;public_transport=station
+1437125694,way,126.58377884285714,45.704416200000004,,amenity=bus_station;bus=yes;public_transport=station
+1443429503,way,126.70142545,45.68717734999999,,amenity=bus_station;bus=yes;public_transport=station
+1446890038,way,126.54131205,45.7104152,龙章路公交首末站,amenity=bus_station;bus=yes;name=龙章路公交首末站;public_transport=station
