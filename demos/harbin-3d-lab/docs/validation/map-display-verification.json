@@ -1,0 +1,96 @@
+{
+  "scope": "Live UE map adapter vs source replays; includes snapshots, not a city validation or usability certification",
+  "passed": true,
+  "views": [
+    {
+      "view": "overview",
+      "slot": 18,
+      "routes": 23,
+      "displayed_requests_in_window": 1.2126539517194033,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\overview.png"
+    },
+    {
+      "view": "energy-site",
+      "slot": 67,
+      "routes": 23,
+      "displayed_requests_in_window": 1.2126539517194033,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\energy-site.png"
+    },
+    {
+      "view": "year-2026",
+      "slot": 18,
+      "routes": 24,
+      "displayed_requests_in_window": 0.5640250924043357,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\year-2026.png"
+    },
+    {
+      "view": "region",
+      "slot": 18,
+      "routes": 23,
+      "displayed_requests_in_window": 1.2126539517194033,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\region.png"
+    },
+    {
+      "view": "playing",
+      "slot": 35,
+      "routes": 22,
+      "displayed_requests_in_window": 0.49216708168387413,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\playing.png"
+    },
+    {
+      "view": "heat-hour",
+      "slot": 34,
+      "routes": 22,
+      "displayed_requests_in_window": 0.49216708168387413,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\heat-hour.png"
+    },
+    {
+      "view": "heat-day",
+      "slot": 34,
+      "routes": 72,
+      "displayed_requests_in_window": 15.319055069237947,
+      "window_minutes": 1440,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\heat-day.png"
+    },
+    {
+      "view": "heat-energy",
+      "slot": 34,
+      "routes": 72,
+      "displayed_requests_in_window": 15.319055069237947,
+      "window_minutes": 1440,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\heat-energy.png"
+    },
+    {
+      "view": "energy-chart",
+      "slot": 221,
+      "routes": 22,
+      "displayed_requests_in_window": 0.6578316641971469,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\energy-chart.png"
+    },
+    {
+      "view": "bus-model",
+      "slot": 14,
+      "routes": 21,
+      "displayed_requests_in_window": 0.8030314464122057,
+      "window_minutes": 60,
+      "passed": true,
+      "capture": "dist\\HarbinExhibitVisual\\Windows\\HarbinCharge\\Saved\\VisualQA\\bus-model.png"
+    }
+  ]
+}

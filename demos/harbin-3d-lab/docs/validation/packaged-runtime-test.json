@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "python_required_for_service": false,
+  "startup_seconds": 2.1557931000024837,
+  "job_wall_seconds": 9.93615409999984,
+  "compute_seconds": 7.306450000000041,
+  "request_service_rate": 0.9630940909954999,
+  "unreal_tested": false
+}

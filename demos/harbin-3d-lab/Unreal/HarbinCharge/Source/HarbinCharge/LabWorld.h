@@ -1,0 +1,133 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/GameModeBase.h"
+#include "GameFramework/HUD.h"
+#include "Dom/JsonObject.h"
+#include "HAL/PlatformProcess.h"
+#include "LabWorld.generated.h"
+
+class UInstancedStaticMeshComponent;
+class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
+class UCameraComponent;
+class UFont;
+class SWidget;
+
+struct FLabMapFlow {
+    FString Route, Site;
+    int32 Origin=0, Region=0;
+    float Amount=0;
+};
+
+UCLASS()
+class HARBINCHARGE_API ALabWorld : public AActor {
+    GENERATED_BODY()
+public:
+    ALabWorld();
+    virtual void BeginPlay() override;
+    virtual void Tick(float DeltaSeconds) override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+    void Action(const FString& Key);
+    void SelectSite(const FString& Id);
+    void RequestReplay();
+    void RequestExperiment();
+    void SetMinute(float Value);
+    float Sample(const FString& Site,const FString& Field) const;
+    FString Description() const;
+    FString SiteState(const FString& Id) const;
+    FLinearColor SiteColor(const FString& Id) const;
+    float FeederLoad(const FString& Id) const;
+    float FeederCapacity(const FString& Id) const;
+    FVector SitePosition(const FString& Id) const;
+    const TMap<FString,TArray<FVector>>& MapRoutes() const { return Routes; }
+    const TArray<FVector>& MapBusRoute() const { return BusRoute; }
+    const TArray<FLabMapFlow>& MapFlows() const { return VisibleFlows; }
+    const TMap<FString,FVector>& GridHubs() const { return FeederHubs; }
+    const TMap<FString,FString>& SiteFeeders() const { return FeederBySite; }
+    FVector BusPosition() const;
+    bool BusIsVisible() const;
+    float ViewDistance() const { return Distance; }
+    bool IsMapPointer() const;
+    float WindowSum(const FString& Site,const FString& Field) const;
+    float HeatValue(int32 Zone) const;
+    float HeatMaximum(bool RequestsOnly=false) const;
+    FString WindowLabel() const;
+    FString MapMode=TEXT("region"),DetailTab=TEXT("flow"),BusState=TEXT("停场");
+    bool HeatDaily=false,HeatEnergy=false,FollowBus=false;
+    TSharedPtr<FJsonObject> Scene, Result, Catalog;
+    FString Plan=TEXT("joint"),Node=TEXT("y28"),Selected=TEXT("s0"),Status,SelectionKind=TEXT("overview");
+    FString Closed,Job;
+    float Minute=9*60,Speed=12,Multiplier=1;
+    bool Playing=false,PV=true,ESS=true,Busy=false,GridVisible=true,Touring=false;
+    bool TrafficVisible=true,BoundariesVisible=true,ExperimentOpen=false;
+    int32 Region=-1,Cell=-1;
+    UPROPERTY() UCameraComponent* Camera;
+private:
+    FString DataDir,Token,Endpoint;
+    FProcHandle Backend;
+    int32 RequestSerial=0,JobSerial=0;
+    bool BackendReady=false;
+    int32 HealthAttempts=0;
+    float HealthTime=0;
+    float PollTime=0,TourTime=0,Yaw=90,Pitch=64,Distance=760000;
+    bool CaptureStarted=false;
+    float CaptureElapsed=0;
+    float VisualTestElapsed=0;
+    int32 VisualTestStage=0;
+    FVector Focus=FVector::ZeroVector;
+    FVector RenderFocus=FVector::ZeroVector;
+    float RenderDistance=760000,VisualClock=0;
+    TArray<FLabMapFlow> VisibleFlows;
+    TMap<FString,FVector> FeederHubs;
+    TMap<FString,FString> FeederBySite;
+    int32 FlowSlot=-1;
+    TMap<int32,UMaterialInstanceDynamic*> ZoneMaterials;
+    void UpdateZoneColors();
+    void BuildBus();
+    UPROPERTY() UInstancedStaticMeshComponent* Cars;
+    UPROPERTY() UStaticMeshComponent* Bus;
+    UPROPERTY() TArray<UStaticMeshComponent*> StationMarkers;
+    UPROPERTY() TArray<UMaterialInstanceDynamic*> StationMaterials;
+    UPROPERTY() TArray<UInstancedStaticMeshComponent*> FeederLines;
+    UPROPERTY() TArray<UMaterialInstanceDynamic*> FeederMaterials;
+    TMap<FString,FVector> SiteLocations;
+    TMap<FString,TArray<UStaticMeshComponent*>> Equipment;
+    TMap<FString,UStaticMeshComponent*> Canopies;
+    UPROPERTY() UStaticMeshComponent* SolarRoof;
+    UPROPERTY() UStaticMeshComponent* BatteryCabinet;
+    TMap<FString,TArray<FVector>> Routes;
+    TArray<FVector> BusRoute;
+    TArray<TSharedPtr<FJsonValue>> FlowRows;
+    void BuildScene();
+    void UpdateCamera();
+    void UpdateState();
+    void UpdateFlowWindow();
+    void SaveVisualEvidence(const FString& Name);
+    void AcceptResult(TSharedPtr<FJsonObject> Value);
+    void Http(const FString& Path,const FString& Verb,const FString& Body,TFunction<void(TSharedPtr<FJsonObject>)> Callback);
+    UMaterialInstanceDynamic* Mat(FLinearColor Color);
+    UInstancedStaticMeshComponent* Instances(const FString& Name,FLinearColor Color);
+    UStaticMeshComponent* Box(const FString& Name,FVector Position,FVector Size,FLinearColor Color);
+};
+
+UCLASS()
+class HARBINCHARGE_API ALabHUD : public AHUD {
+    GENERATED_BODY()
+public:
+    virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+    virtual void DrawHUD() override;
+    virtual void NotifyHitBoxClick(FName BoxName) override;
+    UPROPERTY() UFont* ChineseFont;
+private:
+    TSharedPtr<SWidget> Interface;
+};
+
+UCLASS()
+class HARBINCHARGE_API ALabGameMode : public AGameModeBase {
+    GENERATED_BODY()
+public:
+    ALabGameMode();
+    virtual void BeginPlay() override;
+};

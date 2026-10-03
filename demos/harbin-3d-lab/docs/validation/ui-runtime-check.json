@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-04",
+  "source": "Packaged UE interface click; accepted result in its computation job and visible UI",
+  "plan": "energy",
+  "node": "y28",
+  "mode": "experiment",
+  "parameters": {"multiplier": 1.0, "closed": null, "pv_on": true, "ess_on": true},
+  "compute_seconds_rounded": 1.59,
+  "request_service_rate": 1.0,
+  "schema_version": 2,
+  "result_accepted_in_ui": true,
+  "high_demand_in_ui_tested": false,
+  "concurrent_frozen_high_demand_tests_timed_out": 2,
+  "timeout_seconds": 15,
+  "offline_thirty_minute_tested": false
+}

@@ -1,0 +1,19 @@
+{
+  "source": "Profile(20261004_022441).csv",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "captured_frames": 1800,
+  "excluded_initial_frames": 2,
+  "analysed_frames": 1798,
+  "duration_seconds": 30.3872362,
+  "mean_fps": 59.16957989091486,
+  "median_frame_ms": 16.39275,
+  "p95_frame_ms": 17.13672,
+  "p99_frame_ms": 17.755173,
+  "max_frame_ms": 152.1619,
+  "frames_within_33_333ms_percent": 99.44382647385984,
+  "scope": "1080p QA camera and layer transitions; screenshot/readback and synchronous replay loading included; not all-camera or 30-minute acceptance",
+  "thirty_minute_offline_soak_passed": false
+}
