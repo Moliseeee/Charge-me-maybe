@@ -33,6 +33,7 @@ public:
     void RequestReplay();
     void RequestExperiment();
     void SetMinute(float Value);
+    void DragMap(FVector2D FromViewport,FVector2D ToViewport);
     float Sample(const FString& Site,const FString& Field) const;
     FString Description() const;
     FString SiteState(const FString& Id) const;
@@ -47,8 +48,16 @@ public:
     const TMap<FString,FString>& SiteFeeders() const { return FeederBySite; }
     FVector BusPosition() const;
     bool BusIsVisible() const;
+    bool SiteOperational(const FString& Id) const;
+    float SelectionPulse() const;
+    float SelectionPhase() const { return FMath::Fmod(VisualClock/3.f,1.f); }
+    float TrafficPulse() const { return .5f+.5f*FMath::Sin(VisualClock*(2.f*PI/3.f)); }
+    float FlowAnimationTime() const { return FlowClock; }
+    FString ConstructionSummary(const FString& Id) const;
     float ViewDistance() const { return Distance; }
     bool IsMapPointer() const;
+    FVector4 MapPointerNormalized=FVector4(0,0,0,0);
+    TSharedPtr<FJsonObject> LayoutEvidence;
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -72,12 +81,23 @@ private:
     float HealthTime=0;
     float PollTime=0,TourTime=0,Yaw=90,Pitch=64,Distance=760000;
     bool CaptureStarted=false;
+    bool StartupWindowApplied=false;
     float CaptureElapsed=0;
     float VisualTestElapsed=0;
     int32 VisualTestStage=0;
+    float LayoutTestElapsed=0;
+    int32 LayoutTestStage=0;
     FVector Focus=FVector::ZeroVector;
     FVector RenderFocus=FVector::ZeroVector;
-    float RenderDistance=760000,VisualClock=0;
+    float RenderDistance=760000,VisualClock=0,FlowClock=0,RenderYaw=90,RenderPitch=64;
+    TMap<FString,TSharedPtr<FJsonObject>> YearAssets;
+    FString AssetPlan;
+    TMap<FString,TArray<UStaticMeshComponent*>> SiteStructures;
+    TMap<FString,TArray<UMaterialInstanceDynamic*>> SiteAccentMaterials;
+    UPROPERTY() TArray<UStaticMeshComponent*> BusParts;
+    UPROPERTY() UStaticMeshComponent* BusSelectionFrame;
+    UPROPERTY() TArray<UStaticMeshComponent*> BusSelectionEdges;
+    void UpdateSelectionVisuals();
     TArray<FLabMapFlow> VisibleFlows;
     TMap<FString,FVector> FeederHubs;
     TMap<FString,FString> FeederBySite;
