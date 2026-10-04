@@ -2,6 +2,14 @@
 
 真实 OSM 地理、连续公共车流、公交班次与能源运行的本地三维演示工程。
 
+## 下载可直接运行的 Windows 版
+
+[**下载 Luminous 完整运行包（约 352 MB）**](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261004-luminous)
+
+在发布页 Assets 下载 `HarbinCharge-Luminous-20261004-Windows-x64.zip`，完整解压后双击 `Windows/HarbinCharge.exe`。包含三维程序、本地计算、地理及回放数据、可选微软运行库安装程序和许可声明；不需要安装 UE 或 Python。私有仓库需要访问权限。不要下载自动生成的 Source code 来代替运行包。
+
+[中文下载与操作说明](docs/下载与运行.md)。这是 Development 演示预发布版，不代表已完成异机兼容及长期稳定性验收。
+
 ## 当前状态
 
 ### 2026-10-04 强化呼吸与地图拖拽（当前版本）
@@ -45,7 +53,7 @@
 
 ### 从 GitHub 复现此版本
 
-这个目录包含源代码、许可和压缩结果包，不包含 UE 引擎、工具缓存或 Windows 二进制。结果包约 9.6 MB，内含 15 份带 SHA-256 校验的场景、算例、方案和回放；地理来自 OSM，运行条件为合成情景。
+这个 Git 目录包含源代码、许可和压缩结果包；完整 Windows 二进制在上方 Releases 单独发布，不写入 Git 历史。仓库不包含 UE 编辑器或工具缓存。源码内的结果包约 9.6 MB，内含 15 份带 SHA-256 校验的场景、算例、方案和回放；地理来自 OSM，运行条件为合成情景。
 
 ```powershell
 python -m venv .venv

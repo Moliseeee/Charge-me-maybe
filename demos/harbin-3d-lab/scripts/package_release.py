@@ -1,0 +1,105 @@
+"""Build and verify a clean portable ZIP; never copy live session keys or logs.
+
+Run with this project's build environment to collect the frozen runtime licenses.
+No source package or UE editor is distributed. Only staged game/runtime files.
+"""
+import argparse
+import hashlib
+import importlib.metadata as metadata
+import json
+from pathlib import Path
+import re
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = {'scene.json', 'case.json', 'planning_summary.json'} | {
+    f'plan_{p}.json' for p in ('existing', 'joint', 'energy')
+} | {f'replay_{p}_{y}.json' for p in ('existing', 'joint', 'energy')
+     for y in ('root', 'y27', 'y28')}
+SECRET = re.compile(rb'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
+
+
+def digest(path):
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--package', type=Path, required=True)
+    parser.add_argument('--engine', type=Path, required=True)
+    parser.add_argument('--repo', type=Path, required=True)
+    parser.add_argument('--source-commit', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit('Archive exists; use a new output path. No overwrite performed.')
+    source = args.package.resolve()
+    files = {}
+    excluded = []
+    for path in sorted(source.rglob('*')):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(source).as_posix()
+        if (any(p in ('Saved', 'Intermediate', '__pycache__') for p in path.relative_to(source).parts)
+                or path.suffix.lower() in ('.pdb', '.log') or rel.startswith('Manifest_')
+                or (rel.startswith('Computation/output/') and rel != 'Computation/output/' + path.name)
+                or (rel.startswith('Computation/output/') and path.name not in DATA)):
+            excluded.append(rel)
+            continue
+        files['Windows/' + rel] = path
+    required = ['HarbinCharge.exe', 'HarbinCharge/Binaries/Win64/HarbinCharge.exe',
+                'Computation/HarbinRuntime.exe', 'Computation/_internal/python313.dll',
+                'HarbinCharge/Content/Paks/HarbinCharge-Windows.ucas',
+                'HarbinCharge/Content/Paks/HarbinCharge-Windows.utoc',
+                'HarbinCharge/Content/Paks/HarbinCharge-Windows.pak']
+    for name in required + ['Computation/output/' + n for n in sorted(DATA)]:
+        if 'Windows/' + name not in files:
+            raise SystemExit('Required runtime file missing: ' + name)
+    files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'
+    files['Windows/Licenses/DATA_LICENSE.md'] = ROOT / 'docs/DATA_LICENSE.md'
+    files['Windows/Licenses/PROJECT_LICENSE'] = args.repo / 'LICENSE'
+    files['Windows/Licenses/Python/LICENSE.txt'] = Path(sys.base_prefix) / 'LICENSE_PYTHON.txt'
+    files['Windows/Prerequisites/vc_redist.x64.exe'] = args.engine / 'Engine/Extras/Redist/en-us/vc_redist.x64.exe'
+    for name in ('numpy', 'PyYAML', 'psutil', 'pywin32', 'pyinstaller', 'pyreadline3'):
+        for item in metadata.distribution(name).files or []:
+            if any(word in item.name.lower() for word in ('license', 'copying', 'notice')):
+                files[f'Windows/Licenses/Python/{name}/{str(item).replace("../", "")}'] = Path(item.locate())
+    # Preserve the engine distribution's third-party notices without shipping SDKs.
+    licenses = args.engine / 'Engine/Source/ThirdParty/Licenses'
+    for path in licenses.rglob('*'):
+        if path.is_file():
+            files['Windows/Licenses/UnrealThirdParty/' + path.relative_to(licenses).as_posix()] = path
+    manifest = {'release': 'harbin-demo-20261004-luminous', 'source_commit': args.source_commit,
+                'configuration': 'Win64 Development', 'model': 'aggregate public flow',
+                'excluded_runtime_state_count': len(excluded), 'files': []}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(args.output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as archive:
+        for index, (name, path) in enumerate(sorted(files.items())):
+            if path.suffix.lower() in ('.json', '.ini', '.txt', '.md', '.bat', '.ps1'):
+                if SECRET.search(path.read_bytes()):
+                    raise SystemExit('Credential-like content detected in ' + name)
+            sha = digest(path)
+            archive.write(path, name)
+            manifest['files'].append({'path': name, 'bytes': path.stat().st_size, 'sha256': sha})
+            if index % 100 == 0:
+                print(f'Archived {index + 1}/{len(files)} files', flush=True)
+        archive.writestr('Windows/release-manifest.json', json.dumps(manifest, ensure_ascii=False, indent=2))
+    print('Verifying every archived file against source hashes...', flush=True)
+    with zipfile.ZipFile(args.output) as archive:
+        for record in manifest['files']:
+            with archive.open(record['path']) as handle:
+                if hashlib.file_digest(handle, 'sha256').hexdigest() != record['sha256']:
+                    raise SystemExit('Archive integrity mismatch: ' + record['path'])
+    sha = digest(args.output)
+    (args.output.parent / 'SHA256SUMS.txt').write_text(f'{sha}  {args.output.name}\n', encoding='ascii')
+    report = {'archive': args.output.name, 'bytes': args.output.stat().st_size, 'sha256': sha,
+              'files': len(files) + 1, 'source_commit': args.source_commit,
+              'archive_hash_verification': 'passed', 'excluded': excluded}
+    (args.output.parent / 'package-verification.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+    print(json.dumps({k: v for k, v in report.items() if k != 'excluded'}), flush=True)
+
+
+if __name__ == '__main__':
+    main()
