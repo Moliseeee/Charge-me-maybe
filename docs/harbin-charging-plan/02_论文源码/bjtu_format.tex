@@ -1,0 +1,45 @@
+%% ===== 北交大学位论文格式设定 =====
+%% 依据《北京交通大学研究生学位论文撰写规范》
+%% 注：caption 的 font 选项只接受字号命令，字体族需用 \captionsetup 的 font+ 语法
+
+%% ---- 章节标题 ----
+\ctexset{
+  section={
+    format=\centering\heiti\zihao{3},
+    beforeskip=24pt, afterskip=24pt,
+    name={第,章}, number=\chinese{section}
+  },
+  subsection={format=\heiti\zihao{4}, beforeskip=12pt, afterskip=12pt},
+  subsubsection={format=\heiti\zihao{-4}, beforeskip=6pt, afterskip=6pt}
+}
+
+%% ---- 正文：宋体小四 / 行距 20pt ----
+\renewcommand{\normalsize}{\zihao{-4}}
+\setlength{\parindent}{2em}
+\setlength{\baselineskip}{20pt}
+
+%% ---- ★ 图题：五号宋体居中（图下方）----
+\DeclareCaptionFont{songtiwu}{\songti\zihao{5}}
+\captionsetup[figure]{
+  font=songtiwu,
+  labelsep=quad,
+  justification=centering,
+  position=below,
+  skip=6pt
+}
+%% ---- ★ 表题：五号宋体居中（表上方）----
+\captionsetup[table]{
+  font=songtiwu,
+  labelsep=quad,
+  justification=centering,
+  position=above,
+  skip=6pt
+}
+
+%% ---- 图表式编号按章：图1-1 / 表2-3 / 式(3-1) ----
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\renewcommand{\theequation}{\thesection-\arabic{equation}}

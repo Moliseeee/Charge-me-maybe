@@ -1,0 +1,85 @@
+{
+ "ev_total": 186000,
+ "ev_source": "哈尔滨市政府/统计公报 2025末",
+ "categories": {
+  "private": {
+   "name": "私人乘用车 (private EV owners)",
+   "share": 0.82,
+   "note": "全国私人新能源占比>80%；哈尔滨作为省会偏低取值",
+   "daily_km": 40,
+   "kwh_per_km": 0.15,
+   "public_share": 0.25,
+   "kwh_per_session": 18,
+   "arr_hours": [
+    18,
+    30
+   ],
+   "dwell_slots": 3,
+   "charger": "any",
+   "evidence": "D_假设（比例按全国口径）"
+  },
+  "taxi": {
+   "name": "出租车/网约 (taxi fleets)",
+   "share": 0.06,
+   "note": "哈尔滨巡游出租约1.5万辆量级，新能源化率按40%估",
+   "daily_km": 200,
+   "kwh_per_km": 0.14,
+   "public_share": 0.85,
+   "kwh_per_session": 12,
+   "arr_hours": [
+    10,
+    22
+   ],
+   "dwell_slots": 2,
+   "charger": "fast",
+   "evidence": "D_假设（高里程+快充刚需，赛题明确）"
+  },
+  "municipal": {
+   "name": "市政车辆 (municipal vehicles)",
+   "share": 0.04,
+   "note": "环卫/园林/城管等；夜间场站集中充",
+   "daily_km": 80,
+   "kwh_per_km": 0.3,
+   "public_share": 0.6,
+   "kwh_per_session": 40,
+   "arr_hours": [
+    40,
+    46
+   ],
+   "dwell_slots": 6,
+   "charger": "any",
+   "evidence": "D_假设（赛题单列，夜间集中补能）"
+  },
+  "corporate": {
+   "name": "企业运输车队 (corporate transport fleets)",
+   "share": 0.05,
+   "note": "物流/租赁/通勤班车；日间停放+夜间补",
+   "daily_km": 120,
+   "kwh_per_km": 0.25,
+   "public_share": 0.7,
+   "kwh_per_session": 30,
+   "arr_hours": [
+    36,
+    44
+   ],
+   "dwell_slots": 4,
+   "charger": "any",
+   "evidence": "D_假设（赛题单列，中高里程）"
+  },
+  "ebus": {
+   "name": "电动公交 (e-buses)",
+   "share": 0.03,
+   "note": "哈尔滨公交约6000辆量级，电动化率按较高估",
+   "daily_km": 180,
+   "kwh_per_km": 1.0,
+   "public_share": 1.0,
+   "kwh_per_session": null,
+   "arr_hours": null,
+   "dwell_slots": null,
+   "charger": "fast",
+   "evidence": "D_假设（班次链单独处理，见论文式29-31）"
+  }
+ },
+ "daily_public_kwh": 1801224.0,
+ "daily_public_sessions": 44032.4
+}

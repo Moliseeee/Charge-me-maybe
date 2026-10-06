@@ -1,0 +1,31 @@
+{
+ "note": "完整文件过大(35 MB)，此处仅存结构摘要；完整数据见 06_脚本 可复现生成流程",
+ "keys": [
+  "scale",
+  "demand",
+  "hour_profile",
+  "spatial_mode"
+ ],
+ "scale_preview": "{'private': 163735, 'taxi': 9000, 'municipal': 1765, 'corporate': 7000, 'ebus': 4500}",
+ "demand_preview": [
+  {
+   "taz_id": "1",
+   "g": "private",
+   "hour": 0,
+   "count": 0.007046219198070538,
+   "e": 18
+  },
+  {
+   "taz_id": "1",
+   "g": "private",
+   "hour": 1,
+   "count": 0.005284664398552904,
+   "e": 18
+  }
+ ],
+ "hour_profile_preview": [
+  0.00847457627118644,
+  0.006355932203389831
+ ],
+ "spatial_mode_preview": "{'private': 'pop_weight', 'taxi': 'road_density', 'municipal': 'pop_weight', 'corporate': 'pop_weight', 'ebus': 'pop_weight'}"
+}

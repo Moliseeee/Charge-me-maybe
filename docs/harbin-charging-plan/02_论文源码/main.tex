@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{ctexart}
+
+%% ===== 页面与字体 =====
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,unicode-math}
+\input{fontpatch}
+\usepackage{setspace,longtable,booktabs,array,graphicx,xcolor}
+\usepackage{enumitem,needspace,fancyhdr,etoolbox,xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{caption}
+\usepackage{float}
+
+%% ★ 北交大学位论文格式（章节标题/正文/图表题/编号）
+\input{bjtu_format}
+
+\setstretch{1.43}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlist{nosep,leftmargin=2em}
+\allowdisplaybreaks[1]
+
+%% ===== 页眉页脚 =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 特大城市公共充电基础设施战略规划}
+\fancyhead[R]{\small 北京交通大学}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\urlstyle{same}
+
+%% ===== 首页封皮专用 =====
+\newcommand{\makeprojectcover}{%
+\begin{titlepage}
+\centering
+\vspace*{0.6cm}
+
+%% ---- 校徽：把 logo 文件放在同目录，命名 bjtu-logo.png ----
+\IfFileExists{bjtu-logo.png}{%
+  \includegraphics[width=3.4cm]{bjtu-logo.png}\\[0.5cm]}{%
+  \fbox{\parbox[c][3.2cm][c]{3.2cm}{\centering\small （此处插入校徽\\bjtu-logo.png）}}\\[0.5cm]}
+
+{\zihao{2}\bfseries 供需耦合与模型驱动的\par}
+\vspace{0.25cm}
+{\zihao{2}\bfseries 特大城市公共充电基础设施\par}
+\vspace{0.25cm}
+{\zihao{2}\bfseries 战略规划及实践应用\par}
+
+\vspace{1.2cm}
+{\zihao{3}\bfseries ——以哈尔滨市为例\par}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\zihao{4}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{p{3.2cm}p{6.6cm}}
+\makebox[3.2cm][c]{\bfseries 指导教师} & \makebox[6.6cm][c]{王艳辉}\\[2pt]
+\makebox[3.2cm][c]{\bfseries 完\,成\,人} & \makebox[6.6cm][c]{黄迤川\quad 陈宗彝\quad 范滕}\\[2pt]
+\makebox[3.2cm][c]{\bfseries 单\qquad 位} & \makebox[6.6cm][c]{北京交通大学}\\
+\end{tabular}}
+\end{center}
+
+\vfill
+{\zihao{4} 2026 年 10 月}
+\vspace{0.6cm}
+\end{titlepage}
+\thispagestyle{empty}
+}
+
+\begin{document}
+
+%% =========================================================
+%% 封皮
+%% =========================================================
+\makeprojectcover
+
+%% =========================================================
+%% 摘要
+%% =========================================================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\begin{center}
+{\zihao{3}\bfseries 摘\qquad 要}
+\end{center}
+\vspace{0.3cm}
+
+\input{sections/00_abstract}
+
+\vspace{0.8cm}
+\noindent\textbf{关键词：}特大城市；公共充电基础设施；供需耦合；分期配置；\newline
+\hspace*{4.2em}空间优化；电网约束；投资回收期
+
+\clearpage
+
+%% =========================================================
+%% 目录（三级）
+%% =========================================================
+\renewcommand{\contentsname}{\centerline{\zihao{3}\bfseries 目\qquad 录}}
+\setcounter{tocdepth}{3}
+\tableofcontents
+\clearpage
+
+%% =========================================================
+%% 正文
+%% =========================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_intro}
+\input{sections/02_notation}
+\input{sections/03_model}
+\input{sections/04_power}
+\input{sections/05_planning}
+\input{sections/06_application}
+\input{sections/07_results}
+\input{sections/08_conclusion}
+
+\end{document}

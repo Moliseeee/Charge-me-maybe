@@ -1,0 +1,29 @@
+{
+ "mileage": {
+  "private": 40,
+  "taxi": 200,
+  "municipal": 80,
+  "corporate": 120,
+  "ebus": 180
+ },
+ "kwh_per_km": {
+  "private": 0.15,
+  "taxi": 0.14,
+  "municipal": 0.3,
+  "corporate": 0.25,
+  "ebus": 1.0
+ },
+ "public_share": {
+  "private": 0.25,
+  "taxi": 0.85,
+  "municipal": 0.6,
+  "corporate": 0.7,
+  "ebus": 1.0
+ },
+ "kwh_per_session": {
+  "private": 18,
+  "taxi": 12,
+  "municipal": 40,
+  "corporate": 30
+ }
+}

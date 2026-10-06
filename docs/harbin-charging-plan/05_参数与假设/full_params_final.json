@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "city": "哈尔滨",
+  "year_base": 2025,
+  "years": [
+   2025,
+   2026,
+   2027,
+   2028
+  ],
+  "authority": "用户授权自行判断；拿不准的按赛题处理"
+ },
+ "service_thresholds": {
+  "theta_N": 0.9,
+  "basis": "市政与整体同",
+  "theta_E": 0.9,
+  "theta_peak": 0.8,
+  "theta_taxi": 1.0,
+  "theta_corporate": 0.9,
+  "theta_municipal": 0.9
+ },
+ "gun_types": [
+  {
+   "id": "fast",
+   "label": "快充",
+   "p_eff": 60.0,
+   "eta": 0.95,
+   "cost": 500.0,
+   "basis": "国标直流快充下限；哈尔滨算例取值"
+  },
+  {
+   "id": "slow",
+   "label": "慢充",
+   "p_eff": 7.0,
+   "eta": 0.9,
+   "cost": 150.0,
+   "basis": "交流慢充常规值"
+  }
+ ],
+ "p_min_taxi": 60.0,
+ "p_min_note": "出租车准入功率下限=60kW（国标快充下限）",
+ "app_field_150kw": "150kW 归入应用场（莫斯科）参数，不进哈尔滨算例",
+ "high_power_share_min": 0.6,
+ "high_power_share_basis": "★ 赛题要求 fast charging 存在且缩短等待 → 规定全城快充枪承担的「服务能力（枪数×功率）」不低于 60%。理由：仅靠出租车准入无法让快充出现（实测两次均 0 快充），因为目标函数只有投资、无服务惩罚；该约束把'高功率设施'从'可选项'变为'必须项'，符合赛题三目标。",
+ "user_categories": {
+  "private": {
+   "share": null,
+   "daily_km": 40,
+   "kwh_km": 0.15,
+   "pub": 0.25,
+   "kwh_sess": 18,
+   "hours": [
+    18,
+    30
+   ],
+   "charger": "any"
+  },
+  "taxi": {
+   "share": null,
+   "daily_km": 200,
+   "kwh_km": 0.14,
+   "pub": 0.85,
+   "kwh_sess": 12,
+   "hours": [
+    10,
+    22
+   ],
+   "charger": "fast"
+  },
+  "municipal": {
+   "share": null,
+   "daily_km": 80,
+   "kwh_km": 0.3,
+   "pub": 0.6,
+   "kwh_sess": 40,
+   "hours": [
+    40,
+    46
+   ],
+   "charger": "any"
+  },
+  "corporate": {
+   "share": null,
+   "daily_km": 120,
+   "kwh_km": 0.25,
+   "pub": 0.7,
+   "kwh_sess": 30,
+   "hours": [
+    36,
+    44
+   ],
+   "charger": "any"
+  },
+  "ebus": {
+   "share": null,
+   "daily_km": 180,
+   "kwh_km": 1.0,
+   "pub": 1.0,
+   "kwh_sess": null,
+   "charger": "fast",
+   "note": "班次链"
+  }
+ },
+ "economics": {
+  "discount_rate": 0.06,
+  "basis": "目标利用率 15%（论文式7 的 ū）",
+  "elec_price": 0.85,
+  "service_price": 1.6,
+  "om_rate": 0.03,
+  "site_cost": 200.0,
+  "gun_cost": {
+   "fast": 500.0,
+   "slow": 150.0
+  },
+  "grid_gain_cost": 300.0,
+  "utilization_target": 0.15
+ },
+ "growth": {
+  "basis": "2025 实增 +85.3%（官方）→ 递减",
+  "factors": {
+   "2025": 1.0,
+   "2026": 1.5,
+   "2027": 2.025,
+   "2028": 2.53
+  },
+  "note": "相对 2025 的倍数；年增 +50%/+35%/+25%"
+ }
+}

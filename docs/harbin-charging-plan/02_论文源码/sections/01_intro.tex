@@ -1,0 +1,180 @@
+\section{引言}\label{sec:intro}
+
+\subsection{问题背景}\label{subsec:background}
+
+特大城市是人口、产业与机动化出行高度聚集的空间形态。
+当电动汽车在私人出行、出租运营、市政作业与企业运输中同步渗透时，
+城市公共充电基础设施所承担的补能任务不再是若干孤立站点的简单累加，
+而成为一个牵动交通系统与电力系统两侧的规划问题。
+
+这一问题的复杂性来自三个层面的耦合。
+
+\paragraph{其一是时空尺度的错配。}
+充电需求在空间上向居住密集区、商务区与交通走廊集聚，
+在时间上呈现明显的峰谷差，夜间与傍晚的集中补能显著抬高局部负荷；
+而充电设施属于长寿命固定资产，一经建成便在数年内固定于原地。
+需求是流动且波动的，供给是静止且刚性的，
+两者的错配直接表现为部分站点长期闲置、另一些站点排队等候。
+
+\paragraph{其二是交通与电力的耦合。}
+站点选址的传统依据是交通可达性，即有多少潜在用户在可接受的时间内能到达站点。
+然而在特大城市，即使某一位置在交通上极具吸引力，
+其所在位置的变电站容量可能已经饱和、馈线已接近限额，
+接入大功率充电设施需要付出高昂的增容改造代价，甚至不具备可行性。
+若规划只依据交通需求而不核算电力条件，
+得到的方案将在落地阶段受阻。
+
+\paragraph{其三是建设节奏的权衡。}
+特大城市电动汽车保有量正处于高速增长阶段。
+若按远期需求一次性建成，则建成初期利用率极低，资本被长期闲置；
+若完全按当期需求零散扩建，则单位造价偏高，且后期难以形成网络效应。
+建设时机与建设规模因此成为与选址同等重要的决策变量。
+
+上述三重耦合在特大城市被同时放大：其用地紧张使候选场地更为稀缺，
+其电网密度虽高但改造代价更大，其保有量增速更快使远期不确定性更强。
+因此，依赖专家经验判断、或依赖静态的多因素叠加评价地图，
+都难以同时处理这三个层面的相互制约。
+
+\subsection{研究内容}\label{subsec:content}
+
+本文围绕一个核心问题展开：
+\textbf{在给定服务水平要求下，如何确定特大城市公共充电基础设施的规模、
+空间布局与建设时序，并使新增建设投资最低。}
+
+围绕该问题，本文的研究内容分为四个相互衔接的部分。
+
+\paragraph{第一，需求测算。}
+以官方统计公报的汽车保有量为基础数据，
+按赛题所列的五类用户分别刻画其出行与补能特征，
+测算各年在时间与空间上分布的充电请求数量与电量需求。
+在此基础上，建立保有量预测模型，以历史数据回测校验后外推至规划年。
+
+\paragraph{第二，空间分区与区域配置。}
+以新能源汽车保有量的空间分布为分区依据，
+按“区域内需求差异最小、区域间规模相对均衡”的准则将全城划分为若干功能大区，
+确定各区应配置的设施规模，并允许需求在区域之间跨区由邻区设施服务。
+
+\paragraph{第三，场地与供电校核。}
+将区域层面的配置结果映射到具体候选场地，
+检验每一场地在空间、接入容量与共享馈线三个方面是否可行，
+不可行的配置返回区域层面调整。
+
+\paragraph{第四，分期建设与经济评价。}
+在建设工期与年度预算约束下形成分年投运方案，
+并以现金流模型计算投资回收期，与服务水平形成对照。
+
+% =====================================================================
+% 技术路线（博士学位论文范式）
+% 参考：北交大博士论文 图1-23 风格
+%   左侧：阶段标签 + 向下箭头
+%   中部：分层方框（大框内含并列子项）
+%   右侧：对应章节
+%   底部：评价/反馈
+% =====================================================================
+% =====================================================================
+% 技术路线（按北交大学位论文范式重做）
+% 结构：顶部问题 → 四阶段研究内容（层次化罗列）→ 对应章节 → 底部收口
+% 特点：字少、层级清晰、左栏阶段标签 + 向下箭头 + 右侧章节
+% =====================================================================
+\subsection{技术路线}\label{subsec:route}
+
+本文围绕特大城市公共充电设施规划中的三重耦合矛盾展开研究，
+按四项相互衔接的研究内容推进，其逻辑关系见图\ref{fig:route}。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\songti\zihao{5},
+  node distance=11mm and 2.8mm,
+  head/.style={draw=black!75,line width=.7pt,fill=black!9,
+    text width=14.85cm,minimum height=1.15cm,align=center,inner sep=4pt},
+  stage/.style={draw=black!75,line width=.7pt,fill=black!14,
+    text width=1.72cm,minimum height=2.30cm,align=center,inner sep=3pt,
+    font=\heiti\zihao{5}},
+  body/.style={draw=black!60,line width=.55pt,fill=white,
+    text width=10.25cm,minimum height=2.30cm,align=left,inner sep=5pt},
+  chap/.style={draw=black!70,line width=.65pt,fill=black!7,
+    text width=1.55cm,minimum height=2.30cm,align=center,inner sep=2pt,
+    font=\heiti\zihao{5}},
+  foot/.style={draw=black!75,line width=.7pt,fill=black!9,
+    text width=14.85cm,minimum height=.92cm,align=center,inner sep=4pt},
+  flow/.style={-{Stealth[length=2.3mm,width=1.5mm]},line width=.85pt,draw=black!75},
+  transfer/.style={fill=white,inner xsep=3pt,inner ysep=2pt,
+    font=\heiti\zihao{6},text=black!80},
+  feedback/.style={-{Stealth[length=2mm,width=1.35mm]},line width=.65pt,
+    densely dashed,draw=black!65}
+]
+
+\node[head] (top) {\heiti 特大城市公共充电设施规划的三重耦合矛盾\\[-1pt]
+  \songti\zihao{5} 时空尺度错配\quad·\quad 交通与电力耦合\quad·\quad 建设节奏权衡};
+
+\node[stage,below=of top.south west,anchor=north west] (s1)
+  {研究一\\[2pt]需求生成\\与预测};
+\node[body,right=of s1] (b1) {\raggedright
+  \textbf{保有量预测：}Logistic 曲线、递减增长率外推（历史数据回测校验）\\[2pt]
+  \textbf{需求测算：}按五类用户刻画出行与补能特征，测算分年、分时、
+  分功能大区的请求与电量};
+\node[chap,right=of b1] (c1) {第三章};
+
+\node[stage,below=of s1] (s2) {研究二\\[2pt]功能分区\\与区域配置};
+\node[body,right=of s2] (b2) {\raggedright
+  \textbf{功能分区：}以新能源汽车保有量空间分布为依据，区域内差异最小
+  ＋区域间规模均衡\\[2pt]
+  \textbf{区域配置：}以区为单元确定各年设施规模，计算跨区服务量};
+\node[chap,right=of b2] (c2) {第五章};
+
+\node[stage,below=of s2] (s3) {研究三\\[2pt]设施配置\\与电网耦合};
+\node[body,right=of s3] (b3) {\raggedright
+  \textbf{交通侧：}连续占枪约束、车型准入、分类服务率下限\\[2pt]
+  \textbf{电力侧：}场地可得容量、共享馈线限额};
+\node[chap,right=of b3] (c3) {第四、六章};
+
+\node[stage,below=of s3] (s4) {研究四\\[2pt]分期建设\\与经济评价};
+\node[body,right=of s4] (b4) {\raggedright
+  \textbf{分期安排：}工期与年度预算约束下分年投运\\[2pt]
+  \textbf{经济评价：}现金流模型、投资回收期、盈亏平衡利用率};
+\node[chap,right=of b4] (c4) {第七章};
+
+\node[foot,below=of s4.south west,anchor=north west] (bot)
+  {方法可迁移性（城市差异收敛为可替换输入层）\quad·\quad
+   算例：哈尔滨市（3{,}450 小区）};
+
+% 左栏形成贯穿四阶段的递进主轴；中栏箭头明确写出前后项的依赖关系。
+\draw[flow] (top.south -| s1.center) -- (s1.north);
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4}
+  \draw[flow] (\a.south) -- (\b.north);
+\draw[flow] (s4.south) -- (bot.north -| s4.center);
+
+\draw[flow] (b1.south) -- (b2.north)
+  node[midway,transfer] {需求规模与时空分布作为分区、配置输入};
+\draw[flow] (b2.south) -- (b3.north)
+  node[midway,transfer] {区域配置作为场地落位与供电校验对象};
+\draw[flow] (b3.south) -- (b4.north)
+  node[midway,transfer] {可实施的设施方案作为分期排期依据};
+\draw[flow] (b4.south) -- (bot.north -| b4.center);
+
+% 章节栏只承担映射功能，避免三列平行箭头造成“四项研究并列”的误读。
+\draw[flow] (top.south -| c1.center) -- (c1.north);
+\draw[flow] (c4.south) -- (bot.north -| c4.center);
+
+\draw[feedback] (b3.east) -- ++(1.6mm,0) |- (b2.east);
+\node[anchor=east,fill=none,inner sep=1pt,font=\songti\zihao{6}]
+  at ($(b2.south east)!.80!(b3.north east)+(-2mm,0)$)
+  {场地或供电受限 $\Rightarrow$ 调整区域配置};
+\draw[feedback] (s4.west) -- ++(-3.5mm,0) |- (s1.west)
+  node[pos=.46,above=1pt,sloped,fill=none,inner sep=1pt,font=\songti\zihao{6}]
+  {服务或投资不符预期 $\Rightarrow$ 重新校核需求};
+
+\end{tikzpicture}
+\caption{公共充电基础设施战略规划技术路线}
+\label{fig:route}
+\end{figure}
+
+图\ref{fig:route}中四项研究内容之间存在两类逻辑联系。
+其一是\emph{顺序承接}：前一项研究的产出构成后一项研究的输入，
+需求生成给出总量与分布，区域配置把总量落到空间，
+设施配置把空间安排落到具体场地，分期评价把方案落到时间与效益。
+其二是\emph{反馈修正}：当场地或供电条件无法支撑区域配置时，
+由研究三返回研究二调整配置；当分期方案的服务表现或投资回报不符预期时，
+由研究四返回研究一重新校核需求参数。
+两类联系使方案在服务水平要求不变的前提下反复校核、逐步收敛。

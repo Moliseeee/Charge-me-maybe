@@ -1,0 +1,1376 @@
+{
+ "status": 1,
+ "objective": 186350.0,
+ "seconds": 901.6181443000096,
+ "n_var": 162602,
+ "n_row": 38471,
+ "fast_guns": 77.0,
+ "slow_guns": 439.0,
+ "n_built": 164,
+ "capacity": 10257.333333333332,
+ "feasible": true,
+ "violations": 0,
+ "phase": "new_regions",
+ "per_region": {
+  "2": {
+   "fast": 15.0,
+   "slow": 136.0,
+   "sites": 46
+  },
+  "1": {
+   "fast": 16.0,
+   "slow": 96.0,
+   "sites": 31
+  },
+  "0": {
+   "fast": 28.0,
+   "slow": 111.0,
+   "sites": 54
+  },
+  "4": {
+   "fast": 13.0,
+   "slow": 35.0,
+   "sites": 15
+  },
+  "3": {
+   "fast": 5.0,
+   "slow": 61.0,
+   "sites": 18
+  }
+ },
+ "cross_region": {
+  "1->0": 38.58586136199009,
+  "0->1": 239.79386519149773,
+  "1->2": 613.396912894995,
+  "2->1": 99.6516905071856,
+  "0->2": 18.323503315455984,
+  "3->2": 209.5710873080193,
+  "2->3": 280.26151416643876,
+  "0->3": 21.865405456015182,
+  "2->4": 18.259263606636654,
+  "3->4": 100.4863289279538,
+  "4->2": 166.41424798429722,
+  "4->3": 59.21200821704303
+ },
+ "regions_meta": [
+  45884.46559894342,
+  45309.5505612895,
+  45204.56151056403,
+  24626.767016642538,
+  24323.74230721473
+ ],
+ "built_sites": [
+  {
+   "osm_id": 0,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 1,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 9,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 13,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 14,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 6.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 15,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 17,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 18,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 19,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 21,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 22,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 23,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 5.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 26,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 33,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 36,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 6.0
+  },
+  {
+   "osm_id": 37,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 38,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 41,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 6.0
+  },
+  {
+   "osm_id": 43,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 44,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 7.0
+  },
+  {
+   "osm_id": 46,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 6.0
+  },
+  {
+   "osm_id": 66,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 67,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 75,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 76,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 77,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 78,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 81,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 83,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 94,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 97,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 98,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 102,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 103,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 104,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 105,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 107,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 109,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 114,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 4.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 115,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 117,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 123,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 124,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 126,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 128,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 130,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 136,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 137,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 138,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 140,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 144,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 149,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 155,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 160,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 170,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 3.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 173,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 175,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 3.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 176,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 180,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 190,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 194,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 198,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 199,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 202,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 13.0
+  },
+  {
+   "osm_id": 203,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 212,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 8.0
+  },
+  {
+   "osm_id": 213,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 214,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 215,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 217,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 219,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 222,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 226,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 230,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 231,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 237,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 4.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 238,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 240,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 243,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 247,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 7.0
+  },
+  {
+   "osm_id": 248,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 2.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 254,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 256,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 266,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 268,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 273,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 276,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 278,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 280,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 282,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 284,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 7.0
+  },
+  {
+   "osm_id": 285,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 289,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 1.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 293,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 295,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 297,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 298,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 300,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 301,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 304,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 305,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 309,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 317,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 318,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 336,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 339,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 10.0
+  },
+  {
+   "osm_id": 340,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 341,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 342,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 344,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 348,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 349,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 350,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 354,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 355,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 6.0
+  },
+  {
+   "osm_id": 358,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 359,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 6.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 360,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 363,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 366,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 367,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 368,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 370,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 371,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 374,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 380,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 6.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 381,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 10.0
+  },
+  {
+   "osm_id": 384,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 385,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 8.0
+  },
+  {
+   "osm_id": 386,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 387,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 16.0
+  },
+  {
+   "osm_id": 388,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 389,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 390,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 391,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 395,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 396,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 398,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 5.0
+  },
+  {
+   "osm_id": 404,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 408,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 411,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 414,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 418,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 419,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 421,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 422,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 4.0
+  },
+  {
+   "osm_id": 424,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 425,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 426,
+   "lon": null,
+   "lat": null,
+   "region": 1,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 428,
+   "lon": null,
+   "lat": null,
+   "region": 3,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 432,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 435,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 436,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 3.0
+  },
+  {
+   "osm_id": 438,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 2.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 440,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 4.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 442,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 443,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 3.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 449,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 455,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 0.0,
+   "slow": 2.0
+  },
+  {
+   "osm_id": 458,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 463,
+   "lon": null,
+   "lat": null,
+   "region": 0,
+   "fast": 1.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 471,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 2.0,
+   "slow": 0.0
+  },
+  {
+   "osm_id": 475,
+   "lon": null,
+   "lat": null,
+   "region": 4,
+   "fast": 6.0,
+   "slow": 1.0
+  },
+  {
+   "osm_id": 476,
+   "lon": null,
+   "lat": null,
+   "region": 2,
+   "fast": 0.0,
+   "slow": 4.0
+  }
+ ]
+}

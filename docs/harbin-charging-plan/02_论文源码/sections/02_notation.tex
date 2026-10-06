@@ -1,0 +1,79 @@
+\section{参数定义与符号体系}\label{sec:notation}
+
+本节给出全文使用的集合、参数与变量。
+各层输入之间除时空索引外无结构耦合，
+更换城市时只替换输入层，模型主体不变。
+主要集合与索引、参数及决策变量分别见表\ref{tab:sets}、
+表\ref{tab:params}和表\ref{tab:vars}。
+
+\subsection{集合与索引}
+
+\begin{longtable}{@{}p{.20\linewidth}p{.72\linewidth}@{}}
+\caption{主要集合与索引}\label{tab:sets}\\
+\toprule 符号 & 含义 \\\midrule\endfirsthead
+\toprule 符号 & 含义 \\\midrule\endhead
+$I$ & 基础需求单元（交通小区）集合，$|I|$ 为小区数 \\
+$a,a'$ & 需求发生大区与服务大区（功能分区结果） \\
+$J=J^{E}\cup J^{N}\cup J^{F}$ & 候选场地集合：可扩建既有站 / 新建场地 / 第三方固定站 \\
+$k\in K$ & 充电枪型（本文取快充与慢充两类） \\
+$g$ & 用户类别：私人车主、出租车队、市政车辆、企业运输车队、电动公交 \\
+$t\in T$ & 规划年份 \\
+$h$ & 时间槽（日内离散时段） \\
+$\omega\in\Omega$ & 情景路径，概率 $p_\omega$ \\
+$b,c$ & 馈线、接电工程 \\
+\bottomrule
+\end{longtable}
+
+\subsection{主要参数}
+
+\begin{longtable}{@{}p{.20\linewidth}p{.72\linewidth}@{}}
+\caption{主要参数}\label{tab:params}\\
+\toprule 符号 & 含义 \\\midrule\endfirsthead
+\toprule 符号 & 含义 \\\midrule\endhead
+$N_{g0},\ \kappa_{gt\omega}$ & 类别 $g$ 的基年保有量与增长系数 \\
+$l_g,\ \epsilon_g,\ a_g^{aux}$ & 类别 $g$ 的日均行驶里程、单位里程电耗、辅助日耗电 \\
+$\phi^{E}_{g}$ & 由公共设施承担的能量比例 \\
+$e_r,\ D_r$ & 批次 $r$ 的单次补能电量与请求次数 \\
+$p^{eff}_{rk}$ & 枪型 $k$ 对批次 $r$ 的有效输出功率 \\
+$\eta_k$ & 电网输入至枪输出的转换效率 \\
+$\tau_{rj}$ & 由路网计算的自需求发生单元至场地入口的车行时间 \\
+$\bar\tau_g$ & 类别 $g$ 允许的最大车行时间 \\
+$F_{j\nu},\ c^{gun}_{jk\nu},\ c^{grid}_{c\nu}$ & 新址固定建设费、增枪单价、接电工程费 \\
+$G^{0}_{j},\ \Delta G_{jc}$ & 场地初始可得容量、接电工程带来的容量增量 \\
+$\bar C_{b}$ & 馈线 $b$ 的容量限额 \\
+$\Theta=(\theta,\theta^{E},\theta^{peak})$ & 请求次数、交付电量与峰日服务率要求 \\
+$\rho$ & 折现率 \\
+\bottomrule
+\end{longtable}
+
+\subsection{决策变量}
+
+\begin{longtable}{@{}p{.20\linewidth}p{.72\linewidth}@{}}
+\caption{主要决策变量}\label{tab:vars}\\
+\toprule 符号 & 含义 \\\midrule\endfirsthead
+\toprule 符号 & 含义 \\\midrule\endhead
+$y_{j\nu}\in\{0,1\}$ & 新址 $j$ 于节点 $\nu$ 的开工决策 \\
+$n_{jk\nu}\in\mathbb{Z}_+$ & 场地 $j$ 的 $k$ 型枪新增数量 \\
+$z_{c\nu}\in\{0,1\}$ & 接电工程 $c$ 的开工决策 \\
+$x_{rjk\ell}$ & 批次 $r$ 在场地 $j$ 以 $k$ 型枪于槽 $\ell$ 开始服务的流量 \\
+$u_{r}$ & 批次 $r$ 未被服务的请求量 \\
+$Q_{a\nu},\ Q_{ak\nu}$ & 大区 $a$ 的新址数与增枪数（区域聚合变量） \\
+$F_{aa'}$ & 来源大区 $a$ 由大区 $a'$ 设施服务的年请求量 \\
+\bottomrule
+\end{longtable}
+
+\subsection{输入层结构}
+
+模型的城市差异全部收敛为五层可替换输入，各层之间独立：
+
+\begin{center}
+\begin{tabular}{@{}p{.16\linewidth}p{.74\linewidth}@{}}
+\toprule 层次 & 内容 \\\midrule
+需求层 & 小区几何与邻接、分车型保有量与增长率、里程与电耗、公共补能比例、分时到达分布 \\
+供给层 & 既有站位置与枪型、候选新址用地条件、第三方站可用容量 \\
+电网层 & 各站点可得接入容量、所属馈线及限额、接电工程的容量增量与造价 \\
+工程层 & 设备与接电单价、建设与订货工期、场地空间与许可状态 \\
+经济层 & 电价与购电成本、服务收费、运维费率、折现率 \\
+\bottomrule
+\end{tabular}
+\end{center}

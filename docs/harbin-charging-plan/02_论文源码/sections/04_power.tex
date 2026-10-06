@@ -1,0 +1,76 @@
+\section{供电需求与电网校核模型}\label{sec:power}
+
+充电设施不是孤立的用电设备，其可用规模由接入点的供电能力决定。
+本节建立从枪型功率到场地接入容量、再到馈线限额的逐级校核模型。
+
+\subsection{枪型功率与电网需求}
+
+设枪型 $k$ 的额定功率为 $p_k$，电网输入至枪输出的转换效率为 $\eta_k$，
+则单把 $k$ 型枪占用的电网容量为
+\begin{equation}
+p^{grid}_k=\frac{p_k}{\eta_k}.
+\label{eq:gridpower}
+\end{equation}
+场地 $j$ 由全部枪型构成的总接入需求为
+\begin{equation}
+P_j=\sum_{k} n_{jk}\,p^{grid}_k .
+\label{eq:sitedemand}
+\end{equation}
+式\eqref{eq:sitedemand}表明，场地接入需求是\textbf{枪型组合的函数}：
+同样的枪数，若快慢充比例不同，接入容量差异显著。
+这构成后文将高功率设施占比写入约束的直接理由。
+
+\subsection{场地接入容量约束}
+
+每个场地存在初始可得接入容量 $G^0_j$，可通过接电工程提升。
+设接电工程 $c$ 可提供的容量增量为 $\Delta G_{jc}$，其开工决策为 $z_{jc}$，则
+\begin{equation}
+P_j\le G^0_j+\sum_{c}\Delta G_{jc}\, z_{jc}.
+\label{eq:sitepower}
+\end{equation}
+该约束说明：场地能装多少枪，不由场地面积单独决定，
+而由“面积允许”与“电力可供”两个条件的交集决定。
+在特大城市中心区，后者往往成为更紧的约束。
+
+\subsection{共享馈线容量约束}
+
+同一馈线 $b$ 上的多个场地共享该馈线的容量限额 $\bar C_b$：
+\begin{equation}
+\sum_{j\in \mathcal{J}(b)} P_j \le \bar C_b ,
+\label{eq:feeder}
+\end{equation}
+$\mathcal{J}(b)$ 为接入馈线 $b$ 的场地集合。
+式\eqref{eq:feeder}是\textbf{跨场地耦合}约束：
+单个场地各自不超容量，但若同馈线上的多个场地同时扩建，
+合计仍可能超过馈线限额。
+这一约束使“各场地独立最优”不等于“全局最优”，
+也是本文在求解中必须整体处理耦合项的原因。
+
+\subsection{分层校核结构}
+
+实际电网为变电—馈线—配电多层级结构。
+完整展开需三层的容量与拓扑数据，
+本文在正文采用\textbf{场地可得容量与共享馈线两层}处理，
+变电层级以可展开形式记录于附录：若获得分层数据，
+只需在式\eqref{eq:sitepower}之上再增一层汇总上限即可。
+
+需说明的是，本文以哈尔滨为方法验证场，
+其变电站容量数据未公开，
+因此电网校核采用了两层近似。
+这属于\textbf{数据可得性限制而非模型结构缺失}：
+接口已给出，获得数据后即可展开。
+
+\subsection{电网约束对选址的影响}
+
+综合式\eqref{eq:sitepower}与式\eqref{eq:feeder}，
+选址决策的可行域由交通条件与电力条件的交集确定：
+\begin{equation}
+\mathcal{F}_j=\underbrace{\{\tau_{ij}\le \bar\tau_g,\ \forall i\in I\}}_{\text{交通可达}}
+\ \cap\ \underbrace{\{P_j\le G_j^{\max}\}}_{\text{电力可接}} .
+\label{eq:feasible}
+\end{equation}
+式\eqref{eq:feasible}给出了对“仅依赖交通需求数据选址”这一做法的
+直接回应：从出行角度看极具吸引力的位置，
+若其接入容量不足或所在馈线已近限额，
+则不在可行域内。规划因此必须在两个条件的交集中进行，
+而非在任一条件的单独最优处。

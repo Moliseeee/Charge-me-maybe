@@ -1,0 +1,115 @@
+% =====================================================================
+% 技术路线（重做版）
+% 要求：① 不出现"起承转合"这类比喻
+%       ② 四步"做什么"与其"逻辑联系"尽量放进图里
+%       ③ 正文只作必要说明
+% =====================================================================
+\subsection{技术路线}\label{subsec:route}
+
+本文的技术路线由四个环节组成，依次为：
+需求测算、功能分区与区域配置、场地与供电校核、分期建设与经济评价。
+四个环节之间不是单向传递，而是以服务水平要求与投资目标为共同约束、
+通过方案修正反馈相互衔接。技术路线的整体结构见图\ref{fig:route}。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=4.2mm,
+  box/.style={draw=black!65,rounded corners=2pt,line width=.65pt,fill=black!2,
+    text width=12.4cm,align=left,inner sep=5.5pt,font=\small},
+  key/.style={draw=black!80,rounded corners=2pt,line width=.9pt,fill=blue!5,
+    text width=12.4cm,align=left,inner sep=5.5pt,font=\small},
+  io/.style={align=left,font=\scriptsize,text width=12.4cm},
+  arr/.style={-{Stealth[length=2.6mm]},line width=.95pt},
+  fb/.style={-{Stealth[length=2.2mm]},dashed,line width=.75pt,draw=black!55},
+  lbl/.style={font=\scriptsize,fill=white,inner sep=1.5pt}
+]
+
+%% 输入
+\node[box,fill=black!7] (in) {\textbf{输入层}\quad
+保有量与增长系数 · 出行与补能特征 · 候选场地条件 · 电网容量与馈线限额 ·
+服务水平要求 $\Theta$ · 年度预算 · 设备与接电单价};
+
+%% ①
+\node[key,below=5mm of in] (t1) {%
+\textbf{① 需求测算}\hfill\small[确定需求的量与分布]\\[2pt]
+\textbf{做什么：}由保有量、行驶里程、单位电耗与公共补能比例，
+测算各年、各功能大区、各类用户在各时段的补能请求次数与电量需求；
+并建立保有量预测模型，经历史数据回测后外推至规划年。\\[2pt]
+\textbf{产出：}分年分类分时的需求矩阵，以及由需求折算的能力参考规模。\\[2pt]
+\textbf{与下一步的联系：}给出后续配置的总量与空间分布依据；
+若总投资回报或服务表现不符预期，本环节的参数需重新校核。};
+
+%% ②
+\node[key,below=4.5mm of t1] (t2) {%
+\textbf{② 功能分区与区域配置}\hfill\small[把需求组织成可配置单元]\\[2pt]
+\textbf{做什么：}以新能源汽车保有量的空间分布为依据，
+按“区域内需求差异最小、区域间规模均衡”的准则将全城划分为若干功能大区；
+以区为单元确定各年应配置的设施规模，并计算区域之间的跨区服务量。\\[2pt]
+\textbf{产出：}各区的分年配置方案与跨区分担关系。\\[2pt]
+\textbf{与下一步的联系：}区域配置只是数量安排，
+其能否成立取决于具体场地是否可用、是否具备接入条件，故须交由下一环节校验。};
+
+%% ③
+\node[key,below=4.5mm of t2] (t3) {%
+\textbf{③ 场地与供电校核}\hfill\small[检验配置能否落地]\\[2pt]
+\textbf{做什么：}将区域配置映射到具体候选场地，
+逐场地检验三项条件：是否在允许行车时间内可达、
+枪位占用是否超过场地可提供的枪时、
+接入功率是否超过场地可得容量与所在馈线限额。\\[2pt]
+\textbf{产出：}可实施的场地级方案，以及受限场地与瓶颈环节的识别结果。\\[2pt]
+\textbf{与下一步的联系：}只有通过本环节的方案才进入分年安排；
+未通过者返回上一环节调整配置规模或改换场地。};
+
+%% ④
+\node[key,below=4.5mm of t3] (t4) {%
+\textbf{④ 分期建设与经济评价}\hfill\small[确定何时建、是否划算]\\[2pt]
+\textbf{做什么：}在设备订货与接电工程工期、年度预算约束下，
+将可行的场地级方案排成逐年投运计划；
+并以现金流模型计算单站投资回收期与盈亏平衡利用率。\\[2pt]
+\textbf{产出：}分年建设方案与服务—投资对照结果。\\[2pt]
+\textbf{与下一步的联系：}若服务表现或投资回报不满足要求，
+反馈至需求测算环节重新校核输入参数，形成迭代。};
+
+%% 主干
+\draw[arr] (in)--(t1);
+\draw[arr] (t1)--(t2);
+\draw[arr] (t2)--(t3);
+\draw[arr] (t3)--(t4);
+\node[lbl,right=1mm of t1.east,anchor=west,text width=1.5cm] {需要\\多少};
+\node[lbl,right=1mm of t2.east,anchor=west,text width=1.5cm] {配到\\哪里};
+\node[lbl,right=1mm of t3.east,anchor=west,text width=1.5cm] {能否\\落地};
+\node[lbl,right=1mm of t4.east,anchor=west,text width=1.5cm] {何时建\\是否划算};
+
+%% 两条反馈
+\draw[fb] (t3.west) -- ++(-1.05,0) |- (t2.west)
+   node[lbl,pos=.28,left,align=right,text width=2.3cm]
+   {场地或供电受限\\$\Rightarrow$调整区域配置};
+\draw[fb] (t4.west) -- ++(-1.05,0) |- (t1.west)
+   node[lbl,pos=.26,left,align=right,text width=2.3cm]
+   {服务或投资不符预期\\$\Rightarrow$重新校核需求};
+
+%% 共同约束
+\node[draw=black!40,dashed,rounded corners,fit=(t1)(t4),inner sep=7pt,
+      label={[font=\scriptsize,yshift=-3pt]below:
+      \textbf{贯穿四环节的共同约束}：服务水平要求 $\Theta$ · 投资目标 $I^\ast(\Theta)$ · 资源与预算限额}] {};
+\end{tikzpicture}
+\caption{公共充电基础设施战略规划的技术路线。
+四个环节依次回答“需要多少”“配到哪里”“能否落地”“何时建与是否划算”；
+实线为顺序传递，虚线为方案修正反馈；
+四环节共享同一服务水平要求与投资目标，不按单向流程依次锁定。}
+\label{fig:route}
+\end{figure}
+
+由图\ref{fig:route}可见，四个环节之间存在两类逻辑联系：
+其一是\emph{顺序传递}，
+前一步的产出构成后一步的输入，
+每一步都为下一步缩小待决策的范围；
+其二是\emph{反馈修正}，
+当场地或供电条件无法支撑区域配置时，
+由第三环节返回第二环节调整配置，
+当分期方案的服务表现或投资回报不符预期时，
+由第四环节返回第一环节重新校核需求参数。
+
+两类联系的共同作用，使方案在服务水平要求不变的前提下反复校核、逐步收敛，
+而不是沿单向流程一次性锁定。

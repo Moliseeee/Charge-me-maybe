@@ -1,0 +1,207 @@
+\section{结果}\label{sec:results}
+
+本节回答三个问题：车辆分布在哪些区域、
+充电桩应布设在何处各建多少、以及车辆增长之后能力如何跟进。
+
+\subsection{现有车辆的分布}
+
+基准年新能源汽车保有量在全城的分布呈现\textbf{显著的中心集聚}（图\ref{fig:evheat}）。
+按功能大区汇总，区 0、区 1、区 2 三个大区合计承载约 $73\%$ 的保有量，
+但其小区数仅占全城的 $62\%$，说明这三个区域的车辆密度明显高于其余区域。
+这一分布特征决定了设施配置的重点区域。
+
+\subsection{设施布设方案}
+
+以功能大区为配置单元，按第\ref{sec:planning}节的模型求解，
+基准年建设方案的总量与分区分布见表\ref{tab:plan}与表\ref{tab:planreg}。
+
+\begin{table}[!ht]
+\centering
+\caption{基准年设施配置方案}
+\label{tab:plan}
+\begin{tabular}{@{}lrl@{}}
+\toprule 项目 & 数值 & 说明 \\\midrule
+快充枪（60 kW） & 77 把 & 服务出租车队及企业车队 \\
+慢充枪（7 kW） & 439 把 & 服务私人车主夜间补能 \\
+合计 & 516 把 & 分布于 164 个候选场地 \\
+高功率能力占比 & 60.0\% & 满足约束下限 60\% \\
+出租车队服务率 & 100\% & 按式\eqref{eq:gunaccess}与分类底线 \\
+其余类别服务率 & 90\% & 按整体服务率要求 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{各功能大区的设施配置与跨区服务}
+\label{tab:planreg}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule 大区 & 快充（把） & 慢充（把） & 场地数 & 主要跨区流向 \\\midrule
+区 0 & 28 & 111 & 54 & $\rightarrow$ 区 1（240） \\
+区 1 & 16 & 96 & 31 & $\rightarrow$ 区 2（613） \\
+区 2 & 15 & 136 & 46 & $\rightarrow$ 区 3（280） \\
+区 3 & 5 & 61 & 18 & $\rightarrow$ 区 2（210） \\
+区 4 & 13 & 35 & 15 & $\rightarrow$ 区 2（166） \\
+\midrule
+合计 & 77 & 439 & 164 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表\ref{tab:planreg}可见，区 0 配置的快充枪数最多，
+与该区保有量最高、且处于中心城区的特征一致；
+区 2 配置的慢充枪数最多，反映其居住功能为主、
+夜间补能需求集中的特征。主要跨区流向为区 1 至区 2，
+说明两区之间存在明显的补能联系，
+这一联系正是式\eqref{eq:crossservice}所描述、
+并在分区阶段预留的跨区分担关系。
+
+方案的空间分布见图\ref{fig:deploy}。
+图中符号面积与该场地配置的枪数成正比，
+红色标记为配备快充的场地，蓝色标记为配置慢充的场地。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figs/deployment.pdf}
+\caption{哈尔滨市公共充电设施布设方案与功能大区配置。
+符号面积与该场地配置的枪数成正比；黑色实线为功能大区边界；
+底图为真实路网与水系；背景热力为新能源汽车保有量密度。}
+\label{fig:deploy}
+\end{figure}
+
+\paragraph{方案可行性校验。}
+为避免出现“数学上成立、物理上不可行”的解，
+本文对求解结果执行了约束回代校验：
+将解代回全部 $38{,}471$ 条约束逐条检查。
+结果为\textbf{违例为零}，变量边界与整数性亦均满足。
+据此可确认该方案为可行方案，
+其目标值可作为投资的上界。
+
+\subsection{车辆增长后的能力跟进}
+
+按第\ref{subsec:forecast}节的预测与式\eqref{eq:objective}的建设工期约束，
+分年能力需求见表\ref{tab:staging}与图\ref{fig:staging}。
+
+\begin{table}[!ht]
+\centering
+\caption{分期建设节奏}
+\label{tab:staging}
+\begin{tabular}{@{}lrrr@{}}
+\toprule 年份 & 公共补能电量（kWh/日） & 需快充枪（把） & 当年新增 \\\midrule
+2025 & 478{,}662 & 665 & --- \\
+2026 & 717{,}993 & 997 & $+$332 \\
+2027 & 969{,}290 & 1{,}346 & $+$349 \\
+2028 & 1{,}211{,}014 & 1{,}682 & $+$336 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figs/staging.pdf}
+\caption{需求增长与分期建设节奏。柱状为公共补能电量需求，
+折线为相应所需快充枪数。设施建设需较需求增长提前一年启动，
+以覆盖设备订货与接电工程工期。}
+\label{fig:staging}
+\end{figure}
+
+结果表明，在保有量持续增长的基准情景下，
+三年内需累计新增逾一千把快充枪。
+由于建设工期与接电周期较长，
+\textbf{能力投放必须领先于需求增长}，
+否则将在增长最快的年度出现服务缺口。
+
+\subsection{经济性评价}
+
+按式\eqref{eq:payback}计算，单站按 10 把 60 kW 快充配置，
+投资构成约为设备 45 万元、场地与土建 30 万元、
+按容量计价的接电工程约 25 万元，合计约 100 万元。
+在综合充电价格 1.30 元/kWh、购电成本 0.65 元/kWh 的假设下，
+回收期与利用率的关系见表\ref{tab:payback}与图\ref{fig:payback}。
+
+\begin{table}[!ht]
+\centering
+\caption{投资回收期与利用率}
+\label{tab:payback}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule 利用率 & 10\% & 15\% & 20\% & 25\% \\\midrule
+回收期（年） & 7.1 & \textbf{4.4} & 3.2 & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.88\linewidth]{figs/payback.pdf}
+\caption{单站投资回收期曲线。目标利用率 15\% 对应回收期约 4.4 年，
+处于城市充电设施的常见区间；盈亏平衡利用率约 1.8\%。}
+\label{fig:payback}
+\end{figure}
+
+\subsection{可达性与候选场地规模}
+
+规划中发现，制约服务覆盖的首要因素并非行车时间上限，
+而是\textbf{候选场地的数量}。表\ref{tab:coverage}给出对照。
+
+\begin{table}[!ht]
+\centering
+\caption{候选场地规模对可达性的影响}
+\label{tab:coverage}
+\begin{tabular}{@{}lrrl@{}}
+\toprule 候选池 & 可达小区 & 覆盖率 & 平均可达站数 \\\midrule
+仅停车设施（478 处） & 1{,}471 / 3{,}450 & 42.6\% & 3 \\
+增补商业与交通设施（1{,}335 处） & 2{,}930 / 3{,}450 & 84.9\% & 123 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+候选池由 478 处扩充至 1{,}335 处后，
+可在规定行车时间内到达站点的交通小区由 1{,}471 个增至 2{,}930 个，
+覆盖率由 42.6\% 提升至 84.9\%。
+该结果的政策含义是明确的：
+\textbf{提升公共充电可达性的首要手段是扩大可用场地的范围}，
+即将商业用地、加油站与交通枢纽等非专用停车空间纳入候选，
+而非单纯延长可接受的行车时间。
+
+\subsection{最优性说明}
+
+求解在设定时限内终止，所得为可行解而非已证明的最优解。
+线性松弛下界与可行解目标值之间存在约 $34.8\%$ 的间隙。
+该间隙说明方案与下界之间仍有优化空间，
+其来源包括整数枪数与新址开工决策的组合性质。
+本文按第\ref{sec:planning}节的停止准则报告\textbf{可行上界与有效下界}，
+不声称全局最优；
+后续可通过缩小规划单元粒度或实现完整的分层求解收窄间隙。
+
+\subsection{实现中发现的模型口径问题}
+
+在真实规模上实现模型时，发现三处口径须在方法中明确，
+否则会得到与题面要求相悖的结论。
+
+\paragraph{其一，占枪须按充电时长而非占位数目。}
+若按占位数目等权计数，由于高功率设备单价较高，
+求解结果将全部收敛至低功率枪型，
+与赛题对高功率充电及出租车快速补能的要求相悖。
+须按式\eqref{eq:occupy}以充电时长计。
+
+\paragraph{其二，车型准入与分类服务率必须同时生效。}
+仅施加式\eqref{eq:gunaccess}的准入条件，
+或仅施加式\eqref{eq:service}的分类下限，
+均不足以使高功率设施进入最优解：
+在目标函数只含建设投资的条件下，
+求解器可通过提高未服务量回避高功率投资。
+算例中须使准入条件、分类服务率下限与占枪口径三者同时成立，
+并在式\eqref{eq:service}中取 $\theta^{taxi}=1$，
+方得到出租车全服务且高功率设施被实际建设的方案。
+
+\paragraph{其三，索引类型须严格统一。}
+各层输入在连接时须保证标识符类型一致。
+类型不一致会导致需求与分区无法对应，
+而\textbf{此类错误不产生任何报错}，
+会给出“无需建设”的合法却错误的结果。
+
+\paragraph{求解结果必须回代校验。}
+上述问题表明，优化模型的输出不能仅凭求解状态判定其有效性。
+本文确立的做法是：任何求解结果在用于结论之前，
+必须将解代回全部约束逐条校验，并核对能量与能力的基本守恒关系。
+本文算例在完成该校验后，确认方案的约束违例为零。

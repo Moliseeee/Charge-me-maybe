@@ -1,0 +1,201 @@
+{
+ "city": "哈尔滨",
+ "purpose": "method-validation case (real parameters where public evidence exists)",
+ "generated": "2026-10-06",
+ "evidence_levels": {
+  "A_官方公报": "哈尔滨市政府/统计公报原文",
+  "B_媒体引公报": "权威媒体转引政府统计公报",
+  "C_行业/公开报道": "行业媒体、公开报道（量级参考）",
+  "D_无权威源": "公开渠道查不到，必须用假设/情景值"
+ },
+ "ev_stock": {
+  "note": "★ 私家车中的新能源汽车保有量（哈尔滨）",
+  "series": [
+   {
+    "year": 2022,
+    "ev": null,
+    "total_private": null,
+    "evidence": "D",
+    "note": "公开渠道未查到权威值（2022-05 曾报机动车224万辆）"
+   },
+   {
+    "year": 2023,
+    "ev": 34500,
+    "unit": "辆",
+    "total_private": null,
+    "evidence": "A",
+    "source": "哈尔滨市人民政府 www.harbin.gov.cn/haerbin/c104696/202609/c01_1147996.shtml（2026-09-27，来源哈尔滨日报）",
+    "quote": "政府部门统计数据显示，2023年末，哈市私家新能源汽车保有量约3.45万辆"
+   },
+   {
+    "year": 2024,
+    "ev": 101000,
+    "unit": "辆",
+    "growth": 1.694,
+    "total_private": 2370000,
+    "total_growth": 0.086,
+    "evidence": "A",
+    "source": "哈尔滨市国民经济和社会发展统计公报（同上文引用）",
+    "quote": "2024年末，哈市私家车保有量237.0万辆，增长8.6%，其中新能源车保有量10.1万辆，增长169.4%"
+   },
+   {
+    "year": 2025,
+    "ev": 186000,
+    "unit": "辆",
+    "growth": 0.853,
+    "total_private": 2417000,
+    "total_growth": 0.02,
+    "evidence": "A",
+    "source": "哈尔滨市国民经济和社会发展统计公报（同上文引用）",
+    "quote": "2025年末，哈市私家车保有量241.7万辆，比上年增长2.0%，其中新能源车保有量18.6万辆，增长85.3%"
+   }
+  ],
+  "cross_verified_by": [
+   "www.harbin.gov.cn 官网（哈尔滨日报）",
+   "i.ifeng.com/c/8weuvriYSAU 凤凰网黑龙江（转引同一公报，数字逐字一致）",
+   "harbin.joyhua.cn/hebrb/20260927 哈尔滨日报电子版（逐字一致）"
+  ],
+  "derived_growth_path": {
+   "note": "★ 供模型 growth 参数使用（基年=2025）",
+   "2026": "待情景设定（2024→2025 实增 85.3%，趋势递减）",
+   "2027": "待情景设定",
+   "2028": "待情景设定",
+   "observed_cagr_2023_2025": "两年 3.45→18.6 万辆，约 2.32 倍/年"
+  }
+ },
+ "charging_piles": {
+  "status": "★ 无权威公开数据（公开渠道实测查无）",
+  "evidence": "D",
+  "searched": [
+   "哈尔滨市公共数据开放网 1684 条目录（本地全量 CSV 已筛）→ 无充电话题数据集（仅『电动自行车带牌销售网点』）",
+   "哈尔滨市政府网 / 统计局 / 发改委 公开页 → 无充电桩保有量数字",
+   "国家统计局 easyquery API → 403 WAF 拦截",
+   "搜索引擎（百度/360）→ 无哈尔滨充电桩保有量权威值"
+  ],
+  "partial_evidence": [
+   {
+    "value": "2024年新增建成投运公共充电桩 1807 个",
+    "year": 2024,
+    "evidence": "C",
+    "source": "腾讯新闻转引（2025-02-14），非官方公报",
+    "note": "★『新增』口径，不是保有量"
+   },
+   {
+    "value": "2021年底目标『汽车充电设施数量达到5300个以上』",
+    "year": 2021,
+    "evidence": "C",
+    "source": "国际充换电网 2021-07-24",
+    "note": "规划目标值，非实际保有量"
+   },
+   {
+    "value": "地铁8站新建80个公共充电桩（2024年计划）",
+    "year": 2024,
+    "evidence": "C",
+    "source": "易车/IT之家 2024-09-17"
+   },
+   {
+    "value": "2025年全市新装居民充电桩报装6000余户，+43.35%",
+    "year": 2025,
+    "evidence": "C",
+    "source": "嘉兴台/地方融媒",
+    "note": "★ 需核实是否为哈尔滨（该域名 jrntv 疑为嘉兴）"
+   },
+   {
+    "value": "哈尔滨交通集团：既有16座充电站、862个充电终端",
+    "year": 2020,
+    "evidence": "C",
+    "source": "搜狐 2020-06-29"
+   }
+  ],
+  "contamination_warning": {
+   "坑": "北方网『我市2023年末新能源汽车以及充电桩保有量』是★天津市★政府回复（公共桩6.7万台/个人12万台/新能源车48万辆），不是哈尔滨。",
+   "source": "ms.enorth.com.cn/system/2024/08/07/057606940.shtml（天津市发改委 2024-08-15 回复）",
+   "教训": "多源抄录时，凡『我市』字样必须确认发布主体城市，否则会把天津数据当哈尔滨用。"
+  },
+  "workaround": "论文中按官方模板允许的『合理假设』处理：以『新增1807个/年』为增量锚点，或用规划目标值作情景区间，并明确标注为假设。"
+ },
+ "osm_poi_available": {
+  "充电站": 1,
+  "note": "★ OSM 里哈尔滨只有 1 条换电站记录，不能当现状站网基线",
+  "parking": 488,
+  "substation": 66
+ },
+ "national_benchmark_charging": {
+  "evidence": "A_官方",
+  "source": "国家能源局 https://www.nea.gov.cn/20260923/e63286a4c4174cf69bc13a772ae72d5f/c.html（2026-09-23 发布）",
+  "quote": "截至2026年8月底，我国电动汽车充电基础设施（枪）总数达到2422.3万个，同比增长39.6%。其中，公共充电设施（枪）516.0万个，同比增长19.5%，额定总功率2.62亿千瓦，单枪平均功率约50.69千瓦；私人充电设施（枪）1906.3万个，同比增长46.3%。",
+  "data_platform": "国家充电设施监测服务平台",
+  "use": "★ 用于构造哈尔滨充电桩的情景区间（因为市级数据查不到）"
+ },
+ "harbin_charging_pile_scenarios": {
+  "problem": "哈尔滨充电桩保有量：公开渠道查无权威数字（见 charging_piles 节搜索记录）",
+  "solution": "官方模板允许『合理假设』→ 用可辩护的口径构造低/中/高三个情景",
+  "scenarios": [
+   {
+    "id": "低",
+    "basis": "2021年规划目标『充电设施5300个以上』",
+    "guns": 5300,
+    "evidence": "C_规划目标值",
+    "note": "低于实际可能值的保守下限"
+   },
+   {
+    "id": "中",
+    "basis": "2024年新增公共桩1807个 × 累计估算（5年）",
+    "guns": 9035,
+    "evidence": "C_行业报道『新增』口径外推",
+    "note": "★ 推荐用于论文基准情景"
+   },
+   {
+    "id": "高",
+    "basis": "全国平均车桩比反推：EV保有量 ÷ 车桩比",
+    "guns": null,
+    "evidence": "A_用官方车桩比推",
+    "formula": "18.6万辆 ÷ 车桩比",
+    "note": "车桩比取值需另定（全国公共桩口径≈ 1:4.8）"
+   }
+  ],
+  "recommended": "中情景（≈9,000 把）作基准；低/高作敏感性区间"
+ },
+ "load_factor_verification": {
+  "note": "★ 我实测计算：真实EV需求 vs 供给能力（详见 verify_full.py）",
+  "demand_side": {
+   "ev_stock_2025": 186000,
+   "assumptions": {
+    "daily_km": 40,
+    "kwh_per_km": 0.15,
+    "public_share": 0.25,
+    "kwh_per_session": 18
+   },
+   "daily_total_kwh": 1116000,
+   "daily_public_kwh": 279000,
+   "daily_sessions": 15500
+  },
+  "supply_side_gun_capacity": {
+   "fast_kw": 30,
+   "hours_per_day": 12,
+   "utilization": 0.5,
+   "per_gun_daily_kwh": 180
+  },
+  "results": [
+   {
+    "scenario": "demo(12小区/合成)",
+    "guns": 5,
+    "daily_kwh": 900,
+    "load_factor": 0.034
+   },
+   {
+    "scenario": "全量-低(5300枪)",
+    "guns": 5300,
+    "daily_kwh": 954000,
+    "load_factor": 0.292
+   },
+   {
+    "scenario": "全量-中(9035枪)",
+    "guns": 9035,
+    "daily_kwh": 1626300,
+    "load_factor": 0.172
+   }
+  ],
+  "conclusion": "★ demo 需求仅为供给 3.4% → 投资=0 是必然；全量真实EV下需求=279,000 kWh/日，放大 2266 倍，需约 1550 把快枪，『最优投资=0』必然不再成立"
+ }
+}

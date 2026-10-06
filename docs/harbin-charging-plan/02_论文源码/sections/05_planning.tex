@@ -1,0 +1,137 @@
+\section{规划方法与经济评价}\label{sec:planning}
+
+\subsection{优化模型}
+
+\paragraph{目标函数。}
+规划目标是规划期新增建设的投资期望现值最小：
+\begin{equation}
+\min\ \mathbb{E}\Big[\sum_{\nu}\rho^{\nu}\Big(
+\sum_{j\in J^{N}}\!\!F_{j\nu}y_{j\nu}
++\sum_{j}\sum_{k}c^{gun}_{jk\nu}n_{jk\nu}
++\sum_{c}c^{grid}_{c\nu}z_{c\nu}\Big)\Big],
+\label{eq:objective}
+\end{equation}
+含三项：新址固定建设费、增枪费与接电工程费。
+其中新址固定费是\textbf{不可分成本}——只有开工才发生，
+这是模型求解难度的主要来源。
+
+\paragraph{服务要求。}
+\begin{equation}
+\sum_{j,k,\ell}x_{rjk\ell}+u_r=D_r ,
+\label{eq:conservation}
+\end{equation}
+式\eqref{eq:conservation}为\textbf{需求守恒}：
+每个批次的请求或被服务、或计入未服务量，不可重复计入。
+
+按类别汇总的服务率底线为
+\begin{equation}
+\sum_{r\in g}\sum_{j,k,\ell}x_{rjk\ell}\ \ge\ \theta_g \sum_{r\in g}D_r ,
+\label{eq:service}
+\end{equation}
+其中出租车类的 $\theta_{taxi}$ 单独取更高值。
+本文的设定依据是：出租车以运营时间为收入来源，
+补能等待直接转化为营收损失，其服务率不应被其他类别的平均水平掩盖。
+
+\paragraph{连续占枪约束。}
+枪位是连续时间资源，故服务容量按\textbf{充电时长}而非占位数目计：
+\begin{equation}
+\sum_{r} x_{rjk\ell}\,\frac{e_r}{p^{eff}_{rk}}\ \le\ n_{jk}\, H_\ell ,
+\label{eq:occupy}
+\end{equation}
+$H_\ell$ 为槽 $\ell$ 的长度。
+式\eqref{eq:occupy}的量纲为“枪·小时”：
+左侧为服务全部请求所需的充电时长，
+右侧为全部枪在此时段内可提供的时长。
+\emph{该口径不可简化为占位数目}——
+高功率枪单次充电耗时更短，占用的枪位时间更少，
+若按占位数目等权计数，将系统性地排斥高功率设施。
+
+\paragraph{车型准入。}
+\begin{equation}
+x_{rjk\ell}=0,\qquad \forall\, r\in \mathcal{R}^{taxi}\cup\mathcal{R}^{corp},\ p^{eff}_{rk}<p^{\min},
+\label{eq:gunaccess}
+\end{equation}
+即出租车与企业车队的请求只能由有效功率不低于 $p^{\min}$ 的枪型服务。
+本文取 $p^{\min}=60$ kW，对应直流快充下限。
+
+\paragraph{高功率设施占比。}
+\begin{equation}
+\sum_{j} n_{j,\text{fast}}\, p_{\text{fast}}\ \ge\ \alpha\,
+\sum_{j}\sum_{k} n_{jk}\,p_k ,
+\label{eq:hpshare}
+\end{equation}
+即高功率枪承担的能力占比不低于 $\alpha$。
+该约束的作用是把高功率设施从“优化结果中的可选项”
+变为“必须出现的结构性要求”。
+
+\subsection{功能分区}
+
+功能分区以大区数 $K$ 为目标，准则为“区域内需求差异最小、区域间规模均衡”。
+以小区邻接图为基础，以相邻小区的保有量对数差为边权：
+\begin{equation}
+w_{ii'}=\big|\ln(1+N_i)-\ln(1+N_{i'})\big|+\varepsilon ,
+\label{eq:edgeweight}
+\end{equation}
+并施加区域最小规模 $q_{\min}$ 以避免出现孤立单元。
+本文采用\textbf{递归二分}：每次在当前规模最大的区域内，
+选择使切分后两侧保有量最接近均衡的边进行切分，
+直至得到 $K$ 个连通区域。
+
+选此方法而非“最小生成树删最重边”的原因：
+后者在真实路网中会因边缘稀疏单元而产生严重失衡。
+第\ref{sec:results}节给出两种方法的实际对比——
+在同一算例上，删边法得到 $98.4\%:1.3\%$ 的失衡划分，
+而递归二分法将最大最小比降至 $1.89$。
+
+\subsection{跨区服务与区域配置}
+
+分区不是把城市割裂，而是把需求组织成可配置的单元。
+区域 $a$ 的需求既可由本区设施满足，也可由邻区设施承担，
+由此定义跨区服务量
+\begin{equation}
+F_{aa'}=\sum_{i\in a}\sum_{j\in a'}\sum_{k,\ell} x_{ijk\ell}\cdot e_i ,
+\qquad a\neq a',
+\label{eq:crossservice}
+\end{equation}
+即来源大区 $a$ 的请求由服务大区 $a'$ 设施承担的年电量。
+式\eqref{eq:crossservice}决定了区域之间需要何种规模的联络设施，
+也是判断分区是否合理的依据：
+若某区对外流的比例过高，说明该区的设施配置与其需求不匹配，
+应在下一轮调整中修正。
+
+\subsection{求解方法}
+
+模型含大量 $0$--$1$ 变量与整数枪数，直接建模的规模超出可解范围。
+本文采用两级降维：
+\begin{enumerate}
+\item \textbf{可达边预筛}——超出最大车行时间的“批次—场地”组合不生成变量；
+\item \textbf{时段聚合}——日内离散时段适度合并，在保留峰谷结构的前提下压缩规模。
+\end{enumerate}
+降维后模型规模由 $2.1\times10^{8}$ 量级降至 $1.6\times10^{5}$ 量级。
+
+求解采用分层框架：以区域聚合变量构成主问题，
+固定区域配置后求解场地级子问题，
+子问题将场地与供电瓶颈信息回传主问题，
+按停止准则 $\mathrm{UB}-\mathrm{LB}\le \varepsilon$ 迭代。
+需要如实说明的是，本文算例在设定时限内取得\textbf{可行解}，
+并对返回解执行了约束回代校验（详见第\ref{sec:results}节），
+但未证明其全局最优。
+
+\subsection{经济评价}
+
+投资回收期由现金流模型给出。单站年毛利为
+\begin{equation}
+M=\sum_{k} n_{k}\,p_k\, h_{k}\cdot 365\cdot \mu\cdot (c^{sell}-c^{buy}),
+\label{eq:grossprofit}
+\end{equation}
+$\mu$ 为站点利用率，$h_k$ 为日等效满功率小时数。
+年净现金流为毛利扣除运维费用，
+回收期 $T$ 满足
+\begin{equation}
+\sum_{t=1}^{T}\frac{M\,(1-\gamma)-C^{fix}}{(1+\rho)^{t}}=C^{cap},
+\label{eq:payback}
+\end{equation}
+$C^{cap}$ 为站点建设投资，$\gamma$ 为运维费率，$\rho$ 为折现率。
+
+盈亏平衡利用率由 $M(\mu^\ast)(1-\gamma)=C^{fix}$ 解出，
+用于判断方案在何种利用率下才开始产生净收益。

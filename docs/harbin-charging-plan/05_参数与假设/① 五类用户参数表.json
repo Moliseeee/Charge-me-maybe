@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "city": "哈尔滨",
+  "ev_total": 186000,
+  "ev_total_source": "A_哈尔滨市政府/统计公报（2025末，18.6万辆）",
+  "contest_categories": "赛题原文五类：private EV owners / taxi fleets / municipal vehicles / corporate transport fleets / e-buses"
+ },
+ "scale": {
+  "private": {
+   "name": "私人乘用车",
+   "ev_share_of_total": 0.82,
+   "basis": "D_假设：全国私人新能源占比>80%，哈尔滨取82%",
+   "total_vehicles": "由 EV 总量反推（不需要该类总车数）"
+  },
+  "taxi": {
+   "name": "出租车/网约",
+   "ev_share_of_total": 0.06,
+   "basis": "D_假设：哈尔滨巡游出租约1.5万辆量级×新能源化率",
+   "dataset": "B_巡游出租汽车车辆信息（含『燃料类型』字段→可识别新能源）",
+   "dataset_source": "哈尔滨市交通局，有条件开放，每半年更新"
+  },
+  "municipal": {
+   "name": "市政车辆",
+   "ev_share_of_total": 0.04,
+   "basis": "D_假设：环卫/园林/城管等，电动化受政策推动",
+   "dataset": "B_环卫车辆基本信息（含『车辆类型/用途/工作辖区』）",
+   "dataset_source": "哈尔滨市城管局，有条件开放，每年更新"
+  },
+  "corporate": {
+   "name": "企业运输车队",
+   "ev_share_of_total": 0.05,
+   "basis": "D_假设：物流/租赁/通勤班车",
+   "dataset": "B_公交车辆/客运企业等可作参照",
+   "dataset_source": "哈尔滨市交通局，有条件开放"
+  },
+  "ebus": {
+   "name": "电动公交",
+   "ev_share_of_total": 0.03,
+   "basis": "D_假设：哈尔滨公交约6000辆量级×电动化率",
+   "dataset": "B_公交车辆基础信息（厂牌/车辆类别/更新年份）+ 公交线路 + 公交场站",
+   "dataset_source": "哈尔滨市交通局，有条件开放，每半年更新"
+  }
+ },
+ "driving": {
+  "private": {
+   "daily_km": 40,
+   "kwh_per_km": 0.15,
+   "public_share": 0.25,
+   "basis_km": "D_假设：城市私家车日均40km",
+   "basis_kwh": "D_假设：乘用车电耗 0.15 kWh/km（全国口径）",
+   "basis_share": "D_假设：家充为主，公共补能占25%"
+  },
+  "taxi": {
+   "daily_km": 200,
+   "kwh_per_km": 0.14,
+   "public_share": 0.85,
+   "basis_km": "D_假设：出租车两班制，日均200km（待查哈尔滨实际）",
+   "basis_kwh": "D_假设：与乘用车接近",
+   "basis_share": "D_假设：几无家充条件，公充85%"
+  },
+  "municipal": {
+   "daily_km": 80,
+   "kwh_per_km": 0.3,
+   "public_share": 0.6,
+   "basis_km": "D_假设：环卫/市政作业车日行80km",
+   "basis_kwh": "D_假设：商用车电耗高（含作业工况）",
+   "basis_share": "D_假设：场站集中充+部分公共"
+  },
+  "corporate": {
+   "daily_km": 120,
+   "kwh_per_km": 0.25,
+   "public_share": 0.7,
+   "basis_km": "D_假设：物流/通勤日均120km",
+   "basis_kwh": "D_假设：轻中型商用车电耗",
+   "basis_share": "D_假设：场站为主+途中补"
+  },
+  "ebus": {
+   "daily_km": 180,
+   "kwh_per_km": 1.0,
+   "public_share": 1.0,
+   "basis_km": "D_假设：公交日运营180km",
+   "basis_kwh": "D_假设：12m 纯电公交电耗 ~1.0 kWh/km",
+   "basis_share": "★ 100%：公交不进公共请求分母（论文式3）"
+  }
+ },
+ "session": {
+  "private": {
+   "kwh_per_session": 18,
+   "charger": "any",
+   "n_sessions_day": "1"
+  },
+  "taxi": {
+   "kwh_per_session": 12,
+   "charger": "fast",
+   "n_sessions_day": "2~3",
+   "note": "★ 赛题明确：出租车对充电速度最敏感，强制快充"
+  },
+  "municipal": {
+   "kwh_per_session": 40,
+   "charger": "any",
+   "n_sessions_day": "1",
+   "note": "夜间场站集中补能"
+  },
+  "corporate": {
+   "kwh_per_session": 30,
+   "charger": "any",
+   "n_sessions_day": "1"
+  },
+  "ebus": {
+   "kwh_per_session": null,
+   "charger": "fast",
+   "n_sessions_day": "班次链",
+   "note": "按论文式(29)-(31) 班次衔接+SOC 递推，不做固定次数"
+  }
+ },
+ "open_questions": [
+  "出租车日均里程 200km：需查哈尔滨实际（D级假设）",
+  "公交电耗 1.0 kWh/km：需按哈尔滨车型核实（冬季低温会更高）",
+  "市政/企业电耗 0.30/0.25：商用车口径，需依据",
+  "各行业 EV 占比：全部 D 级假设，可用官方数据集『燃料类型』字段替换"
+ ]
+}

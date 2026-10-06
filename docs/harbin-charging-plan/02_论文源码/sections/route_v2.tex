@@ -1,0 +1,150 @@
+% =====================================================================
+% 技术路线（博士学位论文范式）
+% 参考：北交大博士论文 图1-23 风格
+%   左侧：阶段标签 + 向下箭头
+%   中部：分层方框（大框内含并列子项）
+%   右侧：对应章节
+%   底部：评价/反馈
+% =====================================================================
+\subsection{技术路线}\label{subsec:route}
+
+本文的技术路线按四个环节依次展开，
+以服务水平要求与投资目标为贯穿约束，
+通过方案修正反馈形成迭代，整体结构见图\ref{fig:route}。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={draw=black!70,fill=black!12,rounded corners=1.5pt,
+    minimum width=1.75cm,minimum height=2.3cm,align=center,
+    font=\small\bfseries,inner sep=3pt},
+  arrow/.style={-{Stealth[length=3.2mm,width=2mm]},line width=1.6pt,
+    draw=black!75},
+  outer/.style={draw=black!65,rounded corners=2.5pt,line width=.8pt,
+    fill=black!2},
+  inner/.style={draw=black!45,rounded corners=1.5pt,line width=.5pt,
+    fill=white,align=center,font=\scriptsize,inner sep=3.5pt},
+  chap/.style={draw=black!70,fill=black!8,rounded corners=1.5pt,
+    minimum width=1.5cm,minimum height=.72cm,align=center,
+    font=\scriptsize\bfseries,inner sep=2pt},
+  conn/.style={-{Stealth[length=2.2mm,width=1.5mm]},line width=.7pt,draw=black!60},
+  fb/.style={-{Stealth[length=2.2mm,width=1.5mm]},line width=.75pt,
+    dashed,draw=black!70}
+]
+
+%% ===== 顶部：输入层 =====
+\node[outer,minimum width=15.6cm,minimum height=1.0cm,align=center,
+      font=\small] (top) at (4.6,0) {%
+\textbf{输入层}\quad
+新能源汽车保有量与增长 · 各类用户出行与补能特征 · 候选场地条件 ·
+电网容量与馈线限额 · 服务水平要求 $\Theta$ · 年度预算};
+
+%% ===== ① 需求测算 =====
+\node[stage] (s1) at (0,-3.05) {①\\[2pt]需求\\测算};
+\node[outer,minimum width=11.6cm,minimum height=3.5cm] (b1) at (4.8,-3.05) {};
+\node[font=\scriptsize\bfseries,anchor=north] at (4.8,-1.42)
+  {确定公共补能需求的规模与分布};
+\node[inner,anchor=north west] (i11) at (0.6,-1.78)
+  {保有量预测：\\Logistic 曲线 · 递减增长率外推\\（历史数据回测校验）};
+\node[inner,anchor=north west] (i12) at (4.62,-1.78)
+  {需求测算：\\五类用户 × 里程 × 电耗 × 公充比例\\分年、分时、分大区};
+\node[inner,anchor=north west] (i13) at (8.64,-1.78)
+  {产出：\\分年分类分时需求矩阵\\能力参考规模};
+\node[chap] (c1) at (13.5,-3.05) {第 3 章};
+
+%% ===== ② 功能分区与区域配置 =====
+\node[stage] (s2) at (0,-7.15) {②\\[2pt]功能分区\\与区域\\配置};
+\node[outer,minimum width=11.6cm,minimum height=3.5cm] (b2) at (4.8,-7.15) {};
+\node[font=\scriptsize\bfseries,anchor=north] at (4.8,-5.52)
+  {将需求组织为可配置单元并确定各区规模};
+\node[inner,anchor=north west] (i21) at (0.6,-5.88)
+  {功能分区：\\以保有量空间热力为依据\\区域内差异最小 + 区域间规模均衡};
+\node[inner,anchor=north west] (i22) at (4.62,-5.88)
+  {区域配置：\\各年各区设施规模\\跨区服务量 $F_{aa'}$};
+\node[inner,anchor=north west] (i23) at (8.64,-5.88)
+  {产出：\\分年分区配置方案\\区域间分担关系};
+\node[chap] (c2) at (13.5,-7.15) {第 5 章};
+
+%% ===== ③ 场地与供电校核 =====
+\node[stage] (s3) at (0,-11.25) {③\\[2pt]场地与\\供电\\校核};
+\node[outer,minimum width=11.6cm,minimum height=3.5cm] (b3) at (4.8,-11.25) {};
+\node[font=\scriptsize\bfseries,anchor=north] at (4.8,-9.62)
+  {检验区域配置能否落到具体场地};
+\node[inner,anchor=north west] (i31) at (0.6,-9.98)
+  {可达性检验：\\车行时间 $\le$ 类别允许上限};
+\node[inner,anchor=north west] (i32) at (4.62,-9.98)
+  {枪位检验：\\连续占枪 $\sum x\cdot e/p \le n\cdot H$\\车型准入与分类服务率};
+\node[inner,anchor=north west] (i33) at (8.64,-9.98)
+  {供电检验：\\场地可得容量\\共享馈线限额};
+\node[chap] (c3) at (13.5,-11.25) {第 4、6 章};
+
+%% ===== ④ 分期建设与经济评价 =====
+\node[stage] (s4) at (0,-15.35) {④\\[2pt]分期建设\\与经济\\评价};
+\node[outer,minimum width=11.6cm,minimum height=3.5cm] (b4) at (4.8,-15.35) {};
+\node[font=\scriptsize\bfseries,anchor=north] at (4.8,-13.72)
+  {确定建设时序并评价经济性};
+\node[inner,anchor=north west] (i41) at (0.6,-14.08)
+  {分期安排：\\设备订货与接电工期\\年度预算约束下分年投运};
+\node[inner,anchor=north west] (i42) at (4.62,-14.08)
+  {经济评价：\\现金流模型\\投资回收期与盈亏平衡利用率};
+\node[inner,anchor=north west] (i43) at (8.64,-14.08)
+  {产出：\\分年建设方案\\服务—投资对照};
+\node[chap] (c4) at (13.5,-15.35) {第 7 章};
+
+%% ===== 主干箭头 =====
+\draw[arrow] (top.south) -- (b1.north);
+\draw[arrow] (b1.south) -- (b2.north);
+\draw[arrow] (b2.south) -- (b3.north);
+\draw[arrow] (b3.south) -- (b4.north);
+
+%% 阶段间问句
+\node[font=\scriptsize\itshape,fill=white,inner sep=1.5pt] at (4.8,-4.42)
+  {需要多少？};
+\node[font=\scriptsize\itshape,fill=white,inner sep=1.5pt] at (4.8,-8.52)
+  {配到哪里？};
+\node[font=\scriptsize\itshape,fill=white,inner sep=1.5pt] at (4.8,-12.62)
+  {能否落地？};
+\node[font=\scriptsize\itshape,fill=white,inner sep=1.5pt] at (4.8,-16.72)
+  {何时建、是否划算？};
+
+%% ===== 反馈回路（右侧绕行） =====
+\draw[fb] (b3.east) -- ++(0.62,0) |- (b2.east)
+  node[pos=.75,right,font=\scriptsize,align=left,text width=2.6cm]
+  {场地或供电受限\\$\Rightarrow$ 调整区域配置};
+\draw[fb] (b4.east) -- ++(0.62,0) |- (b1.east)
+  node[pos=.30,right,font=\scriptsize,align=left,text width=2.6cm]
+  {服务或投资不符预期\\$\Rightarrow$ 重新校核需求};
+
+%% ===== 底部：贯穿约束 =====
+\node[outer,minimum width=15.6cm,minimum height=.92cm,align=center,
+      font=\small] (bot) at (4.6,-18.4) {%
+\textbf{贯穿四环节的共同约束}\quad
+服务水平要求 $\Theta$（次数 · 电量 · 峰日 · 分类下限）$\cdot$
+投资目标 $I^\ast(\Theta)$ $\cdot$ 资源与预算限额};
+
+%% 章节竖线
+\draw[black!35,dashed,line width=.5pt] (12.6,-1.2) -- (12.6,-17.4);
+
+\end{tikzpicture}}
+\caption{特大城市公共充电基础设施战略规划技术路线。
+四个环节依次回答“需要多少”“配到哪里”“能否落地”“何时建与是否划算”；
+实线为顺序传递，虚线为方案修正反馈；
+四环节共享同一服务水平要求与投资目标，不按单向流程依次锁定。}
+\label{fig:route}
+\end{figure}
+
+图\ref{fig:route}中，四个环节之间存在两类逻辑联系。
+其一是\emph{顺序传递}：前一步的产出构成后一步的输入，
+每一步都为下一步缩小待决策的范围——
+需求测算给出总量与分布，区域配置把总量落到空间，
+场地与供电校核把空间安排落到可实施的场地，
+分期建设则把可实施方案落到时间。
+其二是\emph{反馈修正}：当场地空间或供电条件无法支撑区域配置时，
+由第三环节返回第二环节调整配置规模或改换场地；
+当分期方案的服务表现或投资回报与预期不符时，
+由第四环节返回第一环节重新校核需求参数。
+
+两类联系的共同作用，使方案在服务水平要求不变的前提下反复校核、逐步收敛，
+而非沿单向流程一次性锁定。
