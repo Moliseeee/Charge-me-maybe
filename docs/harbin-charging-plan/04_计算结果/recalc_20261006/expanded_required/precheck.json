@@ -1,0 +1,30 @@
+{
+  "requests_by_class": {
+    "private": 13644.583333333334,
+    "taxi": 17850.000000000044,
+    "municipal": 635.3999999999995,
+    "corporate": 4899.999999999995
+  },
+  "unreachable_requests_by_class": {
+    "private": 136.63707376964447,
+    "taxi": 406.5852471492484,
+    "municipal": 6.36290567122964,
+    "corporate": 49.06867766607685
+  },
+  "infeasibility_certificates": [
+    {
+      "constraint": "unreachable_demand_exceeds_allowed_unserved",
+      "group": "taxi",
+      "demand": 17850.000000000044,
+      "unreachable": 406.5852471492484,
+      "allowed_unserved": 0.0,
+      "shortfall_requests": 406.5852471492484
+    },
+    {
+      "constraint": "daily_energy_exceeds_optimistic_feeder_output",
+      "required_kwh": 590416.65,
+      "upper_bound_kwh": 547200.0
+    }
+  ],
+  "reachable_request_fraction": 0.983833265630522
+}

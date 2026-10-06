@@ -6,6 +6,13 @@
   · 跨区服务量 F_aa' 记录（论文式17）
   · 回代校验（铁律）
 """
+if __name__ == "__main__":
+    raise SystemExit(
+        "历史入口已停用：旧算例存在混用快慢枪容量、需求分母或道路方向问题。"
+        "请运行 recalc_solve.py；道路预处理使用 recalc_prepare.py --pbf <文件>，"
+        "检查已保存的新结果使用 verify_recalc.py。旧源码仅保留供审查，不生成新结果。"
+    )
+
 import sys, io, json, time
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import numpy as np

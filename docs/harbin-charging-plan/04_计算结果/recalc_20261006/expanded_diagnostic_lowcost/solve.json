@@ -1,0 +1,15 @@
+{
+  "status": 1,
+  "message": "Wall-clock watchdog expired after 140s; no incumbent returned by worker",
+  "seconds": 141.62713380000787,
+  "n_var": 202592,
+  "n_row": 39489,
+  "objective_name": "investment_CNY",
+  "has_incumbent": false,
+  "solver_time_limit_s": 120.0,
+  "wall_watchdog_s": 140.0,
+  "fun": null,
+  "mip_gap": null,
+  "mip_dual_bound": null,
+  "mip_node_count": null
+}

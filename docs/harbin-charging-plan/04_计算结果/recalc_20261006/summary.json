@@ -1,0 +1,401 @@
+{
+  "input_sha256": "f1d6abe1199324b49022a30ff79bbc129a747e71b0b9252dde978250dd2580d4",
+  "solver_source_sha256": "3b6a4a8446618ef9af2ced663bb7123c60ae2f1978ecbd44da4c57b26388ae3a",
+  "scipy_version": "1.15.3",
+  "numpy_version": "2.1.3",
+  "nearest_candidate_limit": 5,
+  "parameters": {
+    "powers_output_kw": {
+      "fast": 60.0,
+      "slow": 7.0
+    },
+    "efficiency": {
+      "fast": 0.95,
+      "slow": 0.9
+    },
+    "equipment_CNY": {
+      "fast": 45000.0,
+      "slow": 6000.0
+    },
+    "site_CNY": 300000.0,
+    "connection_CNY_per_input_kw": 400.0,
+    "max_site_input_kw": 400,
+    "synthetic_feeder_kw": [
+      6000,
+      6000,
+      6000,
+      6000
+    ]
+  },
+  "scope": {
+    "schema": "harbin-capacity-recalc-v1",
+    "base_year": 2025,
+    "source_commit": "aae289a5adbffbfa509c5584f9bf61ffe81c0cf0",
+    "demand_status": "reconstructed_scenario_NOT_original_missing_full_demand",
+    "road_time_status": "OSM_estimated_free_flow_NOT_observed_travel_time",
+    "scope": "single_year_4h_fluid_workload_no_queue_or_dwell_guarantee",
+    "pbf_file": "heilongjiang-261002.osm.pbf",
+    "pbf_sha256": "23f038b8a2ccb1c9530d4491c9588f9a11b9611a58cde31cce0204ef96e0f361",
+    "sources": {
+      "07_数据\\scene_full.json": "855fca825338275dc9ecd098d22483ce60ae0d3b1385d7f9aab8aa263ad9eeb6",
+      "07_数据\\reach_expanded.json": "0dd53238d1c00dd47880e401e8650c78830691217ec627b382d7c74b3018958c",
+      "04_计算结果\\params_final.json": "94b6a7f1215cb3f4d4c3a7ea312fbc89db852ae001f4a37158eaea1ab35f25f6",
+      "07_数据\\demand_5cat_摘要.json": "319b6395ac4b9235133e5c15f2aad3aa76afd99ca150d4cd370f9cb7b0b23804",
+      "04_计算结果\\city_case.json": "50bde0df7b4caaf3dfbbce6133cc13438316ba2bc076fc6d53b530089c84c50d",
+      "04_计算结果\\ev_regions_v2.json": "9a6fb86f8fc3f1076fd05f84390569c725f5c80b2363bf6013a0ec5018e63e65"
+    },
+    "graph_nodes": 189944,
+    "graph_edges": 358785,
+    "graph_buffer_m": 30000,
+    "road_projection": {
+      "lon0": 126.68774218205796,
+      "lat0": 45.775274085014495,
+      "method": "local_equirectangular"
+    },
+    "turn_restrictions": "not_modelled",
+    "connector_status": "straight_snap_proxy_NOT_verified_entrance",
+    "max_minutes": 18.0,
+    "max_connector_m": 300.0,
+    "bin_hours": 4,
+    "profiles_source": "class-normalized_4h_profiles_from_published_filtered_city_case",
+    "unassigned_zone_ids": [
+      11,
+      12,
+      17,
+      38,
+      39,
+      49,
+      50,
+      82,
+      83,
+      118,
+      143,
+      151,
+      304,
+      342,
+      420,
+      783,
+      834,
+      2236,
+      2237,
+      2326,
+      2327,
+      2370,
+      2371,
+      2725,
+      3433
+    ],
+    "bus": "4500 vehicles listed separately; no bus requests or scheduling in this model",
+    "existing_station_capacity": "none provided; greenfield scenario only",
+    "grid": "4 synthetic feeders, stable CRC32(OSM ID) modulo 4, 6000 kW each; not actual wiring",
+    "osm_attribution": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
+  },
+  "runs": {
+    "parking_required": {
+      "solve": {
+        "status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "seconds": 1.1629175000125542,
+        "n_var": 123030,
+        "n_row": 21343,
+        "objective_name": "investment_CNY",
+        "has_incumbent": false,
+        "solver_time_limit_s": 120.0,
+        "wall_watchdog_s": 140.0,
+        "fun": null,
+        "mip_gap": null,
+        "mip_dual_bound": null,
+        "mip_node_count": null
+      },
+      "precheck": {
+        "requests_by_class": {
+          "private": 13644.583333333343,
+          "taxi": 17849.999999999964,
+          "municipal": 635.399999999998,
+          "corporate": 4900.000000000004
+        },
+        "unreachable_requests_by_class": {
+          "private": 415.3348366454757,
+          "taxi": 1483.4843126616622,
+          "municipal": 19.34128355241349,
+          "corporate": 149.1537447384736
+        },
+        "infeasibility_certificates": [
+          {
+            "constraint": "unreachable_demand_exceeds_allowed_unserved",
+            "group": "taxi",
+            "demand": 17849.999999999964,
+            "unreachable": 1483.4843126616622,
+            "allowed_unserved": 0.0,
+            "shortfall_requests": 1483.4843126616622
+          },
+          {
+            "constraint": "daily_energy_exceeds_optimistic_feeder_output",
+            "required_kwh": 590416.65,
+            "upper_bound_kwh": 547200.0
+          }
+        ],
+        "reachable_request_fraction": 0.9441718847403021
+      },
+      "check": {
+        "passed": null,
+        "status": "not_applicable_no_incumbent",
+        "reason": "infeasible"
+      },
+      "plan_summary": {}
+    },
+    "expanded_required": {
+      "solve": {
+        "status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "seconds": 1.1499062999791931,
+        "n_var": 202592,
+        "n_row": 39496,
+        "objective_name": "investment_CNY",
+        "has_incumbent": false,
+        "solver_time_limit_s": 120.0,
+        "wall_watchdog_s": 140.0,
+        "fun": null,
+        "mip_gap": null,
+        "mip_dual_bound": null,
+        "mip_node_count": null
+      },
+      "precheck": {
+        "requests_by_class": {
+          "private": 13644.583333333334,
+          "taxi": 17850.000000000044,
+          "municipal": 635.3999999999995,
+          "corporate": 4899.999999999995
+        },
+        "unreachable_requests_by_class": {
+          "private": 136.63707376964447,
+          "taxi": 406.5852471492484,
+          "municipal": 6.36290567122964,
+          "corporate": 49.06867766607685
+        },
+        "infeasibility_certificates": [
+          {
+            "constraint": "unreachable_demand_exceeds_allowed_unserved",
+            "group": "taxi",
+            "demand": 17850.000000000044,
+            "unreachable": 406.5852471492484,
+            "allowed_unserved": 0.0,
+            "shortfall_requests": 406.5852471492484
+          },
+          {
+            "constraint": "daily_energy_exceeds_optimistic_feeder_output",
+            "required_kwh": 590416.65,
+            "upper_bound_kwh": 547200.0
+          }
+        ],
+        "reachable_request_fraction": 0.983833265630522
+      },
+      "check": {
+        "passed": null,
+        "status": "not_applicable_no_incumbent",
+        "reason": "infeasible"
+      },
+      "plan_summary": {}
+    },
+    "expanded_diagnostic": {
+      "solve": {
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "seconds": 121.34748749999562,
+        "n_var": 202592,
+        "n_row": 39488,
+        "objective_name": "unserved_requests_per_day",
+        "has_incumbent": true,
+        "solver_time_limit_s": 120.0,
+        "wall_watchdog_s": 140.0,
+        "fun": 9563.050900174227,
+        "mip_gap": 0.13973457941985182,
+        "mip_dual_bound": 8226.762004667746,
+        "mip_node_count": 0.0
+      },
+      "check": {
+        "passed": true,
+        "errors": [],
+        "max_demand_residual": 7.105427357601002e-15,
+        "max_matrix_violation": 7.105427357601002e-15,
+        "max_bound_error": 3.552713678800501e-15,
+        "tolerance": 1e-06,
+        "scope": "fluid_workload_capacity_only_not_queue_validation"
+      },
+      "plan_summary": {
+        "guns": {
+          "fast": 365.0,
+          "slow": 20.0
+        },
+        "capex_CNY": 336928274.85379946,
+        "served_requests_per_day": 27466.932433159112,
+        "requests_per_day": 37029.98333333337,
+        "request_service_rate": 0.7417484416860143,
+        "delivered_kwh_per_day": 413394.7316284061,
+        "requested_kwh_per_day": 632218.5000000005,
+        "energy_service_rate": 0.6538795236589973,
+        "class_request_service_rates": {
+          "private": 0.6967824471661934,
+          "taxi": 0.9264449710779846,
+          "municipal": 0.17960368708617538,
+          "corporate": 0.26703333695499004
+        },
+        "class_energy_service_rates": {
+          "private": 0.6967824471661943,
+          "taxi": 0.9264449710779866,
+          "municipal": 0.17960368708617616,
+          "corporate": 0.2670333369549892
+        },
+        "meets_original_service_targets": false,
+        "opened_sites": 1037,
+        "sites_with_guns": 326,
+        "installed_feeder_input_kw": {
+          "3": 5975.730994152054,
+          "1": 5636.60818713451,
+          "0": 5943.684210526325,
+          "2": 5652.163742690064
+        },
+        "cross_region_requests_per_day": {
+          "1->1": 5715.251485887681,
+          "-1->1": 36.72470524674036,
+          "0->0": 7235.488042190859,
+          "-1->0": 38.84540320259192,
+          "1->0": 274.9823737819222,
+          "0->1": 73.50783644181308,
+          "1->2": 753.3840242531687,
+          "0->2": 9.4293629886397,
+          "2->2": 4709.6041067730985,
+          "2->1": 183.08795278312604,
+          "2->0": 39.74804010012343,
+          "3->3": 2517.389751613315,
+          "3->2": 284.2298853524996,
+          "2->3": 347.4808334175867,
+          "0->4": 0.6539360062676278,
+          "0->3": 27.39792023228782,
+          "1->4": 72.19122364719253,
+          "2->4": 235.66956249778394,
+          "3->0": 149.020102919175,
+          "4->4": 4221.129355004285,
+          "4->2": 101.28395658239529,
+          "4->3": 201.85199143838972,
+          "3->4": 236.81721438793744,
+          "4->0": 1.7633664102456934,
+          "4->1": 0.0,
+          "-1->-1": 0.0
+        },
+        "fast_output_power_share": 0.9936479128856625
+      }
+    },
+    "expanded_diagnostic_lowcost": {
+      "solve": {
+        "status": 1,
+        "message": "Wall-clock watchdog expired after 140s; no incumbent returned by worker",
+        "seconds": 141.62713380000787,
+        "n_var": 202592,
+        "n_row": 39489,
+        "objective_name": "investment_CNY",
+        "has_incumbent": false,
+        "solver_time_limit_s": 120.0,
+        "wall_watchdog_s": 140.0,
+        "fun": null,
+        "mip_gap": null,
+        "mip_dual_bound": null,
+        "mip_node_count": null
+      },
+      "retained": "expanded_diagnostic"
+    },
+    "expanded_diagnostic_clean": {
+      "solve": {
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "seconds": 121.34748749999562,
+        "n_var": 202592,
+        "n_row": 39488,
+        "objective_name": "unserved_requests_per_day",
+        "has_incumbent": true,
+        "solver_time_limit_s": 120.0,
+        "wall_watchdog_s": 140.0,
+        "fun": 9563.050900174227,
+        "mip_gap": 0.13973457941985182,
+        "mip_dual_bound": 8226.762004667746,
+        "mip_node_count": 0.0,
+        "postprocessing": "remove_empty_site_open_flags_no_new_solve",
+        "removed_empty_site_count": 711,
+        "source_run": "expanded_diagnostic",
+        "cost_optimality": "NOT_established; service-objective bound only"
+      },
+      "check": {
+        "passed": true,
+        "errors": [],
+        "max_demand_residual": 7.105427357601002e-15,
+        "max_matrix_violation": 7.105427357601002e-15,
+        "max_bound_error": 3.552713678800501e-15,
+        "tolerance": 1e-06,
+        "scope": "fluid_workload_capacity_only_not_queue_validation"
+      },
+      "plan_summary": {
+        "guns": {
+          "fast": 365.0,
+          "slow": 20.0
+        },
+        "capex_CNY": 123628274.85380058,
+        "served_requests_per_day": 27466.932433159112,
+        "requests_per_day": 37029.98333333337,
+        "request_service_rate": 0.7417484416860143,
+        "delivered_kwh_per_day": 413394.7316284061,
+        "requested_kwh_per_day": 632218.5000000005,
+        "energy_service_rate": 0.6538795236589973,
+        "class_request_service_rates": {
+          "private": 0.6967824471661934,
+          "taxi": 0.9264449710779846,
+          "municipal": 0.17960368708617538,
+          "corporate": 0.26703333695499004
+        },
+        "class_energy_service_rates": {
+          "private": 0.6967824471661943,
+          "taxi": 0.9264449710779866,
+          "municipal": 0.17960368708617616,
+          "corporate": 0.2670333369549892
+        },
+        "meets_original_service_targets": false,
+        "opened_sites": 326,
+        "sites_with_guns": 326,
+        "installed_feeder_input_kw": {
+          "3": 5975.730994152054,
+          "1": 5636.60818713451,
+          "0": 5943.684210526325,
+          "2": 5652.163742690064
+        },
+        "cross_region_requests_per_day": {
+          "1->1": 5715.251485887681,
+          "-1->1": 36.72470524674036,
+          "0->0": 7235.488042190859,
+          "-1->0": 38.84540320259192,
+          "1->0": 274.9823737819222,
+          "0->1": 73.50783644181308,
+          "1->2": 753.3840242531687,
+          "0->2": 9.4293629886397,
+          "2->2": 4709.6041067730985,
+          "2->1": 183.08795278312604,
+          "2->0": 39.74804010012343,
+          "3->3": 2517.389751613315,
+          "3->2": 284.2298853524996,
+          "2->3": 347.4808334175867,
+          "0->4": 0.6539360062676278,
+          "0->3": 27.39792023228782,
+          "1->4": 72.19122364719253,
+          "2->4": 235.66956249778394,
+          "3->0": 149.020102919175,
+          "4->4": 4221.129355004285,
+          "4->2": 101.28395658239529,
+          "4->3": 201.85199143838972,
+          "3->4": 236.81721438793744,
+          "4->0": 1.7633664102456934,
+          "4->1": 0.0,
+          "-1->-1": 0.0
+        },
+        "fast_output_power_share": 0.9936479128856625
+      }
+    }
+  }
+}

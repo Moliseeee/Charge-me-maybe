@@ -20,9 +20,13 @@ import numpy as np
 
 
 def audit_solution(A, x, rlo, rup, rnames, lo, up, integ,
-                   keys=None, used_sites=None, params=None, tol=1e-6):
+                   keys=None, used_sites=None, params=None, tol=1e-6,
+                   physical_check=None):
     """返回结构化校验报告"""
     x = np.asarray(x, dtype=float)
+    if x.ndim != 1 or not np.isfinite(x).all():
+        return {"feasible": False, "matrix_feasible": False,
+                "physical_checked": False, "reason": "missing_or_nonfinite_solution"}
     Ax = A @ x
     rlo = np.asarray(rlo, dtype=float)
     rup = np.asarray(rup, dtype=float)
@@ -82,12 +86,22 @@ def audit_solution(A, x, rlo, rup, rnames, lo, up, integ,
         rep["guns"] = {"fast": float(fa), "slow": float(sl), "total": float(fa+sl)}
         rep["capacity_sessions"] = float(cap)
 
-    rep["feasible"] = (rep["n_viol"] == 0 and rep["n_bound_viol"] == 0
+    rep["matrix_feasible"] = (rep["n_viol"] == 0 and rep["n_bound_viol"] == 0
                        and rep["n_nonint"] == 0)
+    # Passing a possibly incorrect matrix is not a physical model validation.
+    # Legacy capacity_sessions above is only a uniform-energy quantity estimate.
+    rep["physical_checked"] = physical_check is not None
+    rep["physical_check"] = physical_check
+    rep["feasible"] = bool(rep["matrix_feasible"] and physical_check
+                           and physical_check.get("passed", False))
+    rep["scope"] = "matrix_only_unless_external_independent_physical_check_supplied"
     return rep
 
 
 def print_audit(rep, title="解校验"):
+    if rep.get("reason"):
+        print("解校验失败：", rep["reason"])
+        return False
     print("=" * 74)
     print("★ %s" % title)
     print("=" * 74)
@@ -106,5 +120,6 @@ def print_audit(rep, title="解校验"):
         print("  ④ 建设    : 快充 %.0f | 慢充 %.0f | 共 %.0f 把"
               % (rep['guns']['fast'], rep['guns']['slow'], rep['guns']['total']))
         print("     能力    : %.0f 次/日" % rep['capacity_sessions'])
-    print("  ★ 结论: %s" % ("✅ 可行解" if rep['feasible'] else "❌ 不可行"))
+    print("  ★ 矩阵校验: %s" % ("通过" if rep.get("matrix_feasible") else "未通过"))
+    print("  ★ 独立物理检查: %s" % ("通过" if rep['feasible'] else "未提供或未通过，不能判定物理可行"))
     return rep['feasible']

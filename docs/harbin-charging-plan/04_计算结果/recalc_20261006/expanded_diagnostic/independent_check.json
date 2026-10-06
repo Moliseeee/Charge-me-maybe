@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "errors": [],
+  "max_demand_residual": 7.105427357601002e-15,
+  "max_matrix_violation": 7.105427357601002e-15,
+  "max_bound_error": 3.552713678800501e-15,
+  "tolerance": 1e-06,
+  "scope": "fluid_workload_capacity_only_not_queue_validation"
+}

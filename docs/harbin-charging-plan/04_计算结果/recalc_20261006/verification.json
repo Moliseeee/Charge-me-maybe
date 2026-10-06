@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "failures": [],
+  "checks": {
+    "parking_required": {
+      "returned_solution": false,
+      "infeasible_certificate": true,
+      "certificates": [
+        {
+          "constraint": "unreachable_demand_exceeds_allowed_unserved",
+          "group": "taxi",
+          "demand": 17849.999999999964,
+          "unreachable": 1483.4843126616622,
+          "allowed_unserved": 0.0,
+          "shortfall_requests": 1483.4843126616622
+        },
+        {
+          "constraint": "daily_energy_exceeds_optimistic_feeder_output",
+          "required_kwh": 590416.65,
+          "upper_bound_kwh": 547200.0
+        }
+      ],
+      "retained": null
+    },
+    "expanded_required": {
+      "returned_solution": false,
+      "infeasible_certificate": true,
+      "certificates": [
+        {
+          "constraint": "unreachable_demand_exceeds_allowed_unserved",
+          "group": "taxi",
+          "demand": 17850.000000000044,
+          "unreachable": 406.5852471492484,
+          "allowed_unserved": 0.0,
+          "shortfall_requests": 406.5852471492484
+        },
+        {
+          "constraint": "daily_energy_exceeds_optimistic_feeder_output",
+          "required_kwh": 590416.65,
+          "upper_bound_kwh": 547200.0
+        }
+      ],
+      "retained": null
+    },
+    "expanded_diagnostic": {
+      "passed": true,
+      "errors": [],
+      "max_demand_residual": 7.105427357601002e-15,
+      "max_matrix_violation": 7.105427357601002e-15,
+      "max_bound_error": 3.552713678800501e-15,
+      "tolerance": 1e-06,
+      "scope": "fluid_workload_capacity_only_not_queue_validation"
+    },
+    "expanded_diagnostic_lowcost": {
+      "returned_solution": false,
+      "infeasible_certificate": false,
+      "certificates": [],
+      "retained": "expanded_diagnostic"
+    },
+    "expanded_diagnostic_clean": {
+      "passed": true,
+      "errors": [],
+      "max_demand_residual": 7.105427357601002e-15,
+      "max_matrix_violation": 7.105427357601002e-15,
+      "max_bound_error": 3.552713678800501e-15,
+      "tolerance": 1e-06,
+      "scope": "fluid_workload_capacity_only_not_queue_validation"
+    }
+  },
+  "regression_tests_run": 20,
+  "regression_failures": 0,
+  "regression_errors": 0,
+  "input_sha256": "f1d6abe1199324b49022a30ff79bbc129a747e71b0b9252dde978250dd2580d4",
+  "validator_sha256": "8bb78c921616d0d2e8780ef18d4c14629b2f2ffad236457fa14d682e542037cb",
+  "solver_source_hash_policy": "byte hash; allow equivalent LF/CRLF checkout",
+  "scope": "single_year_fluid_capacity; not a queue, bus, storage or real-city validation"
+}

@@ -1,0 +1,15 @@
+{
+  "status": 2,
+  "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+  "seconds": 1.1499062999791931,
+  "n_var": 202592,
+  "n_row": 39496,
+  "objective_name": "investment_CNY",
+  "has_incumbent": false,
+  "solver_time_limit_s": 120.0,
+  "wall_watchdog_s": 140.0,
+  "fun": null,
+  "mip_gap": null,
+  "mip_dual_bound": null,
+  "mip_node_count": null
+}

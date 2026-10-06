@@ -1,0 +1,15 @@
+{
+  "status": 1,
+  "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "seconds": 121.34748749999562,
+  "n_var": 202592,
+  "n_row": 39488,
+  "objective_name": "unserved_requests_per_day",
+  "has_incumbent": true,
+  "solver_time_limit_s": 120.0,
+  "wall_watchdog_s": 140.0,
+  "fun": 9563.050900174227,
+  "mip_gap": 0.13973457941985182,
+  "mip_dual_bound": 8226.762004667746,
+  "mip_node_count": 0.0
+}

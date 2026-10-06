@@ -3,6 +3,13 @@
 ★ 全城 MILP 求解（哈尔滨 1471 小区 / 413 站）
 实现论文式(1)(3)(4)(5)(16)(25)(27)(33)(34) + 修订：占枪按时间 + 车型准入 + 分类门槛 + 快充承载
 """
+if __name__ == "__main__":
+    raise SystemExit(
+        "历史入口已停用：旧算例存在混用快慢枪容量、需求分母或道路方向问题。"
+        "请运行 recalc_solve.py；道路预处理使用 recalc_prepare.py --pbf <文件>，"
+        "检查已保存的新结果使用 verify_recalc.py。旧源码仅保留供审查，不生成新结果。"
+    )
+
 import sys, io, json, math, time
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import numpy as np

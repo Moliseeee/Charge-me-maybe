@@ -6,6 +6,13 @@
 策略：多源 Dijkstra。对每个候选站跑一次单源，取全部小区的到达时间。
      478 次 Dijkstra，用 early-exit（只保留 3000m 内小区的目标节点）
 """
+if __name__ == "__main__":
+    raise SystemExit(
+        "历史入口已停用：旧算例存在混用快慢枪容量、需求分母或道路方向问题。"
+        "请运行 recalc_solve.py；道路预处理使用 recalc_prepare.py --pbf <文件>，"
+        "检查已保存的新结果使用 verify_recalc.py。旧源码仅保留供审查，不生成新结果。"
+    )
+
 import sys, io, json, math, time, pickle, os
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import networkx as nx
@@ -38,7 +45,8 @@ for zi, js in enumerate(pairs):
 print("待算 (小区,站) 对:", sum(len(v) for v in targets.values()))
 
 # ── 对每个站做一次 Dijkstra（多源反向：从站出发到所有小区）──
-# 直接对站节点跑单源最短路，取到各小区 road_node 的时间
+# 历史代码修正：反向图从站出发，才等于原图“小区到站”。
+incoming_graph = G.reverse(copy=False) if G.is_directed() else G
 t0 = time.perf_counter()
 result = {}          # (taz_id, park_index) -> minutes
 done = 0
@@ -54,16 +62,15 @@ for zi, js in targets.items():
 for j in needed_sites:
     snode = parks[j]['road_node']
     try:
-        dist = nx.single_source_dijkstra_path_length(G, snode, weight='minutes')
+        dist = nx.single_source_dijkstra_path_length(incoming_graph, snode, weight='minutes')
     except Exception:
         continue
     for zi in site_users[j]:
         z = zones[zi]
         t = dist.get(z['road_node'])
         if t is None:
-            # 路网不连通 → 退化为代理时间（并标记）
-            t = math.dist(zc[zi], pc[j]) / 1000 / 25.0 * 60
-            src = 'proxy_fallback'
+            # 不可达不能用直线时间冒充道路可达；需求本身须在求解端保留。
+            continue
         else:
             t = t + z['connector_m'] / 1000 / 10 * 60 + parks[j]['connector_m'] / 1000 / 10 * 60
             src = 'real_network'
