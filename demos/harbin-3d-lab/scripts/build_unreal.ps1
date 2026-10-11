@@ -25,8 +25,12 @@ if ($EditorOnly) {
     Write-Output 'Editor target compiled successfully. Content bootstrap, packaging and runtime acceptance were not performed.'
     return
 }
-& $editor "$project" "-ExecutePythonScript=$labRoot\Unreal\bootstrap_editor.py" -unattended -nullrhi -nosplash -stdout -FullStdOutLogOutput
-if ($LASTEXITCODE -ne 0) { throw 'Editor content bootstrap failed.' }
+$bootstrapLog=Join-Path $labRoot 'output\build\ue-content-bootstrap.log'
+New-Item -ItemType Directory -Path (Split-Path -Parent $bootstrapLog) -Force | Out-Null
+& $editor "$project" "-ExecutePythonScript=$labRoot\Unreal\bootstrap_editor.py" -unattended -nullrhi -nosplash -stdout -FullStdOutLogOutput 2>&1 | Tee-Object -FilePath $bootstrapLog
+# Editor Python errors can still produce exit code 0. Require its completion
+# marker before cooking, so a failed material update cannot appear successful.
+if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $bootstrapLog -Pattern 'Harbin content bootstrap complete. Runtime does not use editor Python.' -SimpleMatch -Quiet)) { throw 'Editor content bootstrap failed. Inspect output/build/ue-content-bootstrap.log.' }
 & $uat BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$labRoot\dist\$PackageName" "-ubtargs=-MaxParallelActions=$MaxParallelActions" -unattended -utf8output
 if ($LASTEXITCODE -ne 0) { throw 'Unreal package failed.' }
 & (Join-Path $PSScriptRoot 'stage_exhibit.ps1') -PackageRoot "$labRoot\dist\$PackageName\Windows"

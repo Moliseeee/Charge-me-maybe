@@ -24,11 +24,28 @@ def verify(path: Path):
     layout = data["layout"]
     width, height = layout["design_width"], layout["design_height"]
     screen = [0, 0, width, height]
-    assert width >= 1919 and height >= 999, (path.name, "minimum canvas", width, height)
-    for name in ("map", "left", "right", "timeline"):
-        assert contained(layout[name], screen), (path.name, name, layout[name], screen)
-    assert layout["left"][2] < layout["map"][0], "left panel overlaps map"
-    assert layout["right"][0] > layout["map"][2], "right panel overlaps map"
+    if "ui_module" in layout:
+        assert width >= 1279 and height >= 719, (path.name, "minimum canvas", width, height)
+        assert layout["ui_module"] in {"scene", "analysis", "experiment"}, (path.name, "unknown module")
+        for name in ("map", "rail", "timeline"):
+            assert contained(layout[name], screen), (path.name, name, layout[name], screen)
+        assert layout["rail"][2] < layout["map"][0], "navigation rail overlaps map"
+        for name, flag in (("directory", "directory_open"), ("inspector", "inspector_visible")):
+            bounds = layout[name]
+            active = bounds[0] < bounds[2] and bounds[1] < bounds[3]
+            assert isinstance(layout[flag], bool) and active is layout[flag], (path.name, name, "visibility mismatch")
+            if active:
+                assert contained(bounds, screen), (path.name, name, bounds, screen)
+                assert bounds[2] < layout["map"][0] if name == "directory" else bounds[0] > layout["map"][2], (path.name, name, "panel overlaps map")
+            else:
+                assert bounds[0] <= bounds[2] and bounds[1] <= bounds[3], (path.name, name, "inverted collapsed panel")
+    else:
+        # Historical captures retain their original canvas and always-on panels.
+        assert width >= 1919 and height >= 999, (path.name, "minimum canvas", width, height)
+        for name in ("map", "left", "right", "timeline"):
+            assert contained(layout[name], screen), (path.name, name, layout[name], screen)
+        assert layout["left"][2] < layout["map"][0], "left panel overlaps map"
+        assert layout["right"][0] > layout["map"][2], "right panel overlaps map"
     assert layout["map"][3] < layout["timeline"][1], "timeline overlaps map"
     stations = {k: v for k, v in layout.items() if k in {f"s{i}" for i in range(6)}}
     for name, rect in stations.items():

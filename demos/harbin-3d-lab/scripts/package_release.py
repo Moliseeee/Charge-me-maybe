@@ -17,6 +17,9 @@ DATA = {'scene.json', 'case.json', 'planning_summary.json'} | {
     f'plan_{p}.json' for p in ('existing', 'joint', 'energy')
 } | {f'replay_{p}_{y}.json' for p in ('existing', 'joint', 'energy')
      for y in ('root', 'y27', 'y28')}
+DATA |= {'station_placements.json'} | {
+    f'station_demo_{p}_{n}.json' for p in ('existing', 'joint', 'energy')
+    for n in ('root', 'y27', 'y28')}
 SECRET = re.compile(rb'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')
 
 
@@ -31,6 +34,7 @@ def main():
     parser.add_argument('--engine', type=Path, required=True)
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--source-commit', required=True)
+    parser.add_argument('--release', required=True, help='GitHub release tag for this build')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -58,6 +62,9 @@ def main():
         if 'Windows/' + name not in files:
             raise SystemExit('Required runtime file missing: ' + name)
     files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'
+    files['Windows/20261012_按需侧栏与目录重排验收.md'] = ROOT / 'docs/20261012_按需侧栏与目录重排验收.md'
+    for name in ('sidebar-overview.png', 'sidebar-directory.png', 'sidebar-charger.png', 'sidebar-vehicle.png'):
+        files['Windows/images/' + name] = ROOT / 'docs/images' / name
     files['Windows/Licenses/DATA_LICENSE.md'] = ROOT / 'docs/DATA_LICENSE.md'
     files['Windows/Licenses/PROJECT_LICENSE'] = args.repo / 'LICENSE'
     files['Windows/Licenses/Python/LICENSE.txt'] = Path(sys.base_prefix) / 'LICENSE_PYTHON.txt'
@@ -71,7 +78,7 @@ def main():
     for path in licenses.rglob('*'):
         if path.is_file():
             files['Windows/Licenses/UnrealThirdParty/' + path.relative_to(licenses).as_posix()] = path
-    manifest = {'release': 'harbin-demo-20261004-luminous', 'source_commit': args.source_commit,
+    manifest = {'release': args.release, 'source_commit': args.source_commit,
                 'configuration': 'Win64 Development', 'model': 'aggregate public flow',
                 'excluded_runtime_state_count': len(excluded), 'files': []}
     args.output.parent.mkdir(parents=True, exist_ok=True)
