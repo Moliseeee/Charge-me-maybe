@@ -6,7 +6,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Runtime packaging failed.' }
 $runtimeOutput = Join-Path $labRoot 'dist\HarbinRuntime\output'
 New-Item -ItemType Directory -Force -Path $runtimeOutput | Out-Null
 foreach ($labData in Get-ChildItem -LiteralPath "$labRoot\output" -Filter '*.json') {
-    if ($labData.Name -match '^(scene|case|plan_|replay_|planning_summary)') {
+    if ($labData.Name -match '^(scene|case|plan_|replay_|planning_summary|station_demo_)') {
         Copy-Item -LiteralPath $labData.FullName -Destination (Join-Path $runtimeOutput $labData.Name) -Force
     }
 }

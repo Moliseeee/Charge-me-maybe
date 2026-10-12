@@ -18,7 +18,7 @@ Copy-Item -LiteralPath (Join-Path $runtime 'HarbinRuntime.exe') -Destination $de
 Copy-Item -LiteralPath (Join-Path $runtime '_internal') -Destination $dest -Recurse -Force
 # Only immutable model inputs/replays are distributed. Never copy local session keys or jobs.
 foreach ($data in Get-ChildItem -LiteralPath (Join-Path $labRoot 'output') -Filter '*.json') {
-    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary)') {
+    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|station_demo_|station_placements\.json$)') {
         Copy-Item -LiteralPath $data.FullName -Destination (Join-Path $dest ('output\' + $data.Name)) -Force
     }
 }

@@ -11,8 +11,13 @@ class UInstancedStaticMeshComponent;
 class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UCameraComponent;
+class UDirectionalLightComponent;
+class USkyLightComponent;
+class UPrimitiveComponent;
 class UFont;
 class SWidget;
+class ALabStationInterior;
+struct FLabInteriorMarker;
 
 struct FLabMapFlow {
     FString Route, Site;
@@ -30,6 +35,16 @@ public:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     void Action(const FString& Key);
     void SelectSite(const FString& Id);
+    void OpenStation(const FString& Id);
+    void EnterStation();
+    void ExitStation();
+    FString PlacementLabel() const;
+    FVector DisplaySitePosition() const;
+    FString InteriorBayState(const FString& Id) const;
+    FString InteriorVehicleState(const FString& Id) const;
+    float InteriorMetric(const FString& Field) const;
+    TArray<FLabInteriorMarker> InteriorObjectMarkers() const;
+    void PickStationDetailAt(FVector2D ViewportPosition);
     void RequestReplay();
     void RequestExperiment();
     void SetMinute(float Value);
@@ -54,10 +69,16 @@ public:
     float TrafficPulse() const { return .5f+.5f*FMath::Sin(VisualClock*(2.f*PI/3.f)); }
     float FlowAnimationTime() const { return FlowClock; }
     FString ConstructionSummary(const FString& Id) const;
-    float ViewDistance() const { return Distance; }
+    float ViewDistance() const { return RenderDistance; }
     bool IsMapPointer() const;
     FVector4 MapPointerNormalized=FVector4(0,0,0,0);
     TSharedPtr<FJsonObject> LayoutEvidence;
+    TSharedPtr<FJsonObject> UIClickEvidence;
+    TSharedPtr<FJsonObject> UIHoverEvidence;
+    TSharedPtr<FJsonObject> UIDragEvidence;
+    TSharedPtr<FJsonObject> PickEvidence;
+    FString LastAction,LastStationOpen;
+    const TCHAR* BuildId() const { return TEXT("dark-refined-20261012"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -67,12 +88,57 @@ public:
     TSharedPtr<FJsonObject> Scene, Result, Catalog;
     FString Plan=TEXT("joint"),Node=TEXT("y28"),Selected=TEXT("s0"),Status,SelectionKind=TEXT("overview");
     FString Closed,Job;
-    float Minute=9*60,Speed=12,Multiplier=1;
+    float Minute=9*60+43,Speed=12,Multiplier=1;
     bool Playing=false,PV=true,ESS=true,Busy=false,GridVisible=true,Touring=false;
     bool TrafficVisible=true,BoundariesVisible=true,ExperimentOpen=false;
+    bool StationInterior=false,InteriorCanopy=false;
+    FString InteriorSelection;
+    TSharedPtr<FJsonObject> StationDetail;
     int32 Region=-1,Cell=-1;
     UPROPERTY() UCameraComponent* Camera;
 private:
+    UPROPERTY() ALabStationInterior* InteriorActor;
+    UPROPERTY() UDirectionalLightComponent* InteriorFill;
+    UPROPERTY() USkyLightComponent* AmbientSky;
+    TSharedPtr<FJsonObject> StationPack;
+    TSharedPtr<FJsonObject> StationPlacements,StationPlacement;
+    FString StationPackKey;
+    FString DetailedSite;
+    TMap<FString,TArray<UStaticMeshComponent*>> CitySiteProxies;
+    UPROPERTY() UInstancedStaticMeshComponent* CityRoads;
+    UPROPERTY() UPrimitiveComponent* CityBuildings;
+    bool CameraMoving=false;
+    bool HasCityReturnPose=false;
+    FString CameraMoveKind;
+    float CameraMoveElapsed=0,CameraMoveDuration=1.8f;
+    FVector MoveFromFocus;
+    float MoveFromDistance=760000,MoveFromYaw=90,MoveFromPitch=64;
+    void BeginCameraMove(const FString& Kind);
+    void TakeCameraControl();
+    void RestoreCitySite();
+    void HideCitySite(const FString& Id);
+    bool ConfigureInterior();
+    bool InteriorFollowVehicle=false;
+    FVector CityFocus=FVector::ZeroVector;
+    float CityDistance=760000,CityYaw=90,CityPitch=64;
+    void LoadStationDetail();
+    void RebuildInteriorMetrics();
+    TMap<FString,FString> InteriorBayStates,InteriorVehicleStates;
+    TMap<FString,float> InteriorMetrics;
+    void PickStationDetail();
+    void SaveStationEvidence(const FString& Name);
+    float StationTestElapsed=0;
+    int32 StationTestStage=0;
+    float StationClickTestElapsed=0;
+    int32 StationClickTestStage=0;
+    float StationZoomTestElapsed=0;
+    int32 StationZoomTestStage=0;
+    float StationObjectTestElapsed=0;
+    int32 StationObjectTestStage=0;
+    float SidebarTestElapsed=0;
+    int32 SidebarTestStage=0;
+    float RefinedTestElapsed=0;
+    int32 RefinedTestStage=0;
     FString DataDir,Token,Endpoint;
     FProcHandle Backend;
     int32 RequestSerial=0,JobSerial=0;
