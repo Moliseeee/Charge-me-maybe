@@ -20,6 +20,7 @@ from lab.common import OUT, read, sha256
 from lab.station_detail import validate_demo
 
 BUILD_ID = "station-objects-20261009"
+REFINED_BUILD_ID = "dark-refined-20261012"
 # Names and fixtures are fixed so an incomplete or accidentally stale native
 # run cannot pass by presenting only its successful captures.
 VIEWS = (
@@ -58,7 +59,7 @@ def rect(value, name, field):
     return result
 
 
-def active_reserved(layout, name):
+def active_reserved(layout, name, refined=False):
     """Only painted panels reserve space; collapsed panels have empty rectangles.
 
     Older packages always paint left/right. Scheme 1 exports additional drawer
@@ -67,7 +68,8 @@ def active_reserved(layout, name):
     """
     result = {}
     for field in ("left", "right", "rail", "directory", "inspector",
-                  "timeline", "mini_map"):
+                  "timeline", "mini_map", "topbar", "player", "player_menu",
+                  "copyright_rect"):
         if field not in layout:
             continue
         bounds = vector(layout[field], name, f"layout.{field}", 4)
@@ -75,6 +77,12 @@ def active_reserved(layout, name):
                 f"layout.{field} has inverted bounds")
         if bounds[0] < bounds[2] and bounds[1] < bounds[3]:
             result[field] = bounds
+    if refined:
+        occlusions = layout.get("occlusions")
+        require(isinstance(occlusions, list) and occlusions, name,
+                "refined native build lacks floating occlusion bounds")
+        for index, bounds in enumerate(occlusions):
+            result[f"occlusions[{index}]"] = rect(bounds, name, f"layout.occlusions[{index}]")
     return result
 
 
@@ -172,6 +180,90 @@ def label_reference(row, station, minute):
             "wait_min": waiting, "power_kw": power}
 
 
+def check_refined_label(row, marker, reference, name, field):
+    """Keep source metrics strict while testing the actual compact painted text."""
+    require(isinstance(row.get("hovered"), bool), name,
+            f"{field}.hovered native pointer state is absent")
+    hovered, selected = row["hovered"], row["selected"]
+    tier = "selected" if selected else "hover" if hovered else "compact"
+    require(row.get("tier") == tier, name,
+            f"{field}.tier differs from real hover/selection state")
+    require(row.get("label_variant") == "status-dot-short-id", name,
+            f"{field} is not the refined status-dot label")
+    short_id = f"V{int(marker['label']):02d}" if row["vehicle"] else marker["label"]
+    short_state = {"排队等待": "排队", "正在充电": "充电", "充毕占位": "占位",
+                   "驶入车位": "入位", "正在离场": "离场"}.get(reference["state"], reference["state"])
+    require(row.get("short_id") == short_id, name,
+            f"{field}.short_id differs from its source actor identifier")
+    require(row["caption"] == short_id, name,
+            f"{field} compact painted caption does not retain its fixed short identifier")
+    show_tooltip = hovered and not selected
+    require(row.get("painted_state") == (short_state if show_tooltip else ""), name,
+            f"{field}.painted_state is stale or exposes a non-hover status")
+    require(row.get("painted_value") == "", name,
+            f"{field} still paints full power/SOC values on the map label")
+    box = row["rect"]
+    require(box[3] - box[1] <= 30.1 and box[2] - box[0] <= 64.1,
+            name, f"{field} refined label is not compact")
+    hover_rect = vector(row.get("hover_rect"), name, f"{field}.hover_rect", 4)
+    hover_caption = f"{'车' if row['vehicle'] else '桩'} {short_id} · {short_state}" if show_tooltip else ""
+    require(row.get("hover_caption") == hover_caption, name,
+            f"{field} actual hover tooltip text differs from its source status")
+    if show_tooltip:
+        rect(hover_rect, name, f"{field}.hover_rect")
+        require(hover_rect[2] - hover_rect[0] <= 240.1 and hover_rect[3] - hover_rect[1] <= 36.1,
+                name, f"{field} hover tooltip is not a short status chip")
+        return {"key": row["key"], "rect": hover_rect, "caption": hover_caption}
+    require(hover_rect == [0., 0., 0., 0.], name,
+            f"{field} retains a hover tooltip without an unselected pointer hover")
+    return None
+
+
+def check_refined_inspector(view, station):
+    name, layout = view["view"], view["layout"]
+    selected = view.get("interior_selection", "")
+    require(layout.get("inspector_selection") == selected, name,
+            "painted inspector object identity differs from actual selection")
+    text = layout.get("inspector_readout")
+    require(isinstance(text, str), name, "actual painted inspector text is absent")
+    if not layout.get("inspector_visible"):
+        require(text == "", name, "closed inspector still exports visible object details")
+        return
+    item = next((row for row in station["bays"] if row["id"] == selected), None)
+    vehicle = item is None
+    if vehicle:
+        item = next((row for row in station["vehicles"] if row["id"] == selected), None)
+    if item is None:
+        return
+    reference = label_reference({"id": selected, "vehicle": vehicle}, station, view["minute"])
+    require(reference["state"] in text, name,
+            "visible inspector text lacks the selected source state")
+    require(layout.get("inspector_id_readout") == "编号 " + selected.upper(), name,
+            "visible small inspector ID differs from the selected original source object")
+    if vehicle:
+        display_id = selected.rsplit("_", 1)[-1].lstrip("vV")
+        title = "车辆" + display_id
+    else:
+        ordinal = next(index for index, row in enumerate(station["bays"]) if row["id"] == selected) + 1
+        short_id = item.get("label") or f"{ordinal:02d}"
+        title = ("快充" if item["kind"] == "fast" else "慢充") + short_id
+    require(layout.get("inspector_object_title") == title, name,
+            "actual inspector title differs from the source's human-readable object name")
+    if vehicle:
+        energy = reference["soc_pct"] * item["battery_kwh"] / 100.
+        bay_ordinal, bay = next((index + 1, row) for index, row in enumerate(station["bays"])
+                                if row["id"] == item["bay_id"])
+        bay_name = ("快充" if bay["kind"] == "fast" else "慢充") + (bay.get("label") or f"{bay_ordinal:02d}")
+        chunks = [f"桩位：{bay_name}",
+                  f"电量：{energy:.1f} / {item['battery_kwh']:.0f} kWh  ({reference['soc_pct']:.0f}%)",
+                  f"会话功率：{item['power_kw']:.0f} kW"]
+    else:
+        chunks = [f"实际功率  {reference['power_kw']:.0f} kW",
+                  f"额定功率  {reference['nominal_power_kw']:.0f} kW"]
+    require(all(chunk in text for chunk in chunks), name,
+            "visible inspector detailed power/SOC text differs from independent station source")
+
+
 def check_model_hit_regions(view, map_box, markers=None):
     """Labels must leave a real, visible model click area unobstructed.
 
@@ -182,7 +274,8 @@ def check_model_hit_regions(view, map_box, markers=None):
     name, layout = view["view"], view["layout"]
     near_view = (view.get("station_interior") is True
                  or view.get("camera", {}).get("distance_cm", math.inf) < 20000)
-    required = view.get("build_id") == "dark-directory-20261012" and near_view
+    refined = view.get("build_id") == REFINED_BUILD_ID
+    required = view.get("build_id") in ("dark-directory-20261012", REFINED_BUILD_ID) and near_view
     regions = layout.get("object_hit_regions")
     require(regions is not None or not required, name,
             "new native build lacks projected model click regions")
@@ -209,6 +302,10 @@ def check_model_hit_regions(view, map_box, markers=None):
                 f"{field} projected model point is covered by the mini map")
         require(contains(bounds, point), name,
                 f"{field} click reserve does not contain its model point")
+        if refined:
+            for reserved, obstacle in active_reserved(layout, name, True).items():
+                require(not overlaps(bounds, obstacle), name,
+                        f"{field} physical model click area is covered by {reserved}")
         seen.add(key)
         result.append({"key": key, "point": point, "rect": bounds})
     return result
@@ -227,7 +324,8 @@ def check_bus_label(view, map_box, object_boxes=(), model_regions=()):
     require(contains(map_box, bus_box[:2]) and contains(map_box, bus_box[2:])
             and contains(map_box, bus_anchor), name,
             "nearby H01 label leaves the map/viewport")
-    for reserved, bounds in active_reserved(layout, name).items():
+    for reserved, bounds in active_reserved(layout, name,
+                                           view.get("build_id") == REFINED_BUILD_ID).items():
         require(not overlaps(bus_box, bounds), name,
                 f"nearby H01 label overlaps {reserved}")
     for other_key, bounds in object_boxes:
@@ -244,6 +342,41 @@ def check_bus_label(view, map_box, object_boxes=(), model_regions=()):
     if "bus_state" in view:
         require(bus["state"] == view["bus_state"], name,
                 "nearby H01 label state differs from the actual city bus state")
+    if view.get("build_id") == REFINED_BUILD_ID:
+        require(isinstance(bus.get("hovered"), bool) and isinstance(bus.get("selected"), bool),
+                name, "refined original H01 hover/selection flags are absent")
+        hovered, selected = bus["hovered"], bus["selected"]
+        require(bus.get("short_id") == "H01" and bus.get("label_variant") == "status-dot-short-id",
+                name, "original H01 does not use the compact status-dot identifier")
+        require(bus.get("tier") == ("selected" if selected else "hover" if hovered else "compact"),
+                name, "original H01 label tier differs from actual native state")
+        show_tooltip = hovered and not selected
+        require(bus["caption"] == "H01" and
+                bus.get("painted_state") == (bus["state"] if show_tooltip else ""), name,
+                "original H01 painted text does not follow compact/hover tiers")
+        require(hovered is (layout.get("hovered_label_key") == "bus"), name,
+                "original H01 label hover differs from native mouse state")
+        require(selected is (view.get("selection_kind") == "bus"), name,
+                "original H01 selected label differs from actual city selection")
+        require(bus_box[3] - bus_box[1] <= 30.1 and bus_box[2] - bus_box[0] <= 64.1, name,
+                "original H01 label is not compact")
+        hover_rect = vector(bus.get("hover_rect"), name, "layout.bus_label.hover_rect", 4)
+        if show_tooltip:
+            rect(hover_rect, name, "layout.bus_label.hover_rect")
+            require(bus.get("hover_caption") == f"公交 H01 · {bus['state']}", name,
+                    "original H01 tooltip differs from actual bus status")
+            require(contains(map_box, hover_rect[:2]) and contains(map_box, hover_rect[2:]), name,
+                    "original H01 tooltip leaves the map")
+            for reserved, bounds in active_reserved(layout, name, True).items():
+                require(not overlaps(hover_rect, bounds), name, f"H01 tooltip overlaps {reserved}")
+            for other_key, bounds in [*object_boxes, ("bus", bus_box)]:
+                require(not overlaps(hover_rect, bounds), name, f"H01 tooltip overlaps {other_key}")
+            for model in model_regions:
+                require(not overlaps(hover_rect, model["rect"]), name,
+                        f"H01 tooltip covers model click area for {model['key']}")
+        else:
+            require(hover_rect == [0., 0., 0., 0.] and bus.get("hover_caption") == "", name,
+                    "original H01 retains a duplicate or stale hover tooltip")
     return {"key": "bus", "rect": bus_box, "anchor": bus_anchor,
             "caption": bus["caption"], "state": bus["state"]}
 
@@ -264,6 +397,9 @@ def check_layout(view, station, markers, capture):
             and contains([0, 0, design_width, design_height], map_box[2:]), name,
             "map rectangle leaves the allocated Slate surface")
     labels, candidates = layout.get("object_labels", []), layout.get("object_candidates", [])
+    if view.get("build_id") == REFINED_BUILD_ID:
+        require(isinstance(layout.get("hovered_label_key"), str), name,
+                "refined painter did not export its real hovered label identity")
     model_regions = check_model_hit_regions(view, map_box, markers)
     if not view["station_interior"]:
         require(isinstance(labels, list) and isinstance(candidates, list), name,
@@ -276,7 +412,10 @@ def check_layout(view, station, markers, capture):
     require(isinstance(labels, list) and isinstance(candidates, list), name,
             "painted label/candidate records absent")
     require(station is not None and markers is not None, name, "station layout lacks source markers")
-    protected = active_reserved(layout, name)
+    refined = view.get("build_id") == REFINED_BUILD_ID
+    protected = active_reserved(layout, name, refined)
+    if refined:
+        check_refined_inspector(view, station)
     require("timeline" in protected and "mini_map" in protected, name,
             "station view lacks its painted timeline or mini map")
     candidates_by_key = {}
@@ -288,8 +427,12 @@ def check_layout(view, station, markers, capture):
         anchor = vector(row.get("anchor"), name, f"{field}.anchor", 2)
         require(contains(map_box, anchor), name,
                 "an offscreen/panel-covered object was treated as an onscreen label candidate")
+        if refined:
+            for reserved, bounds in protected.items():
+                require(not contains(bounds, anchor), name,
+                        f"label candidate's projected object is covered by {reserved}")
         candidates_by_key[key] = row
-    labels_by_key, painted_boxes, results = {}, [], []
+    labels_by_key, painted_boxes, results, tooltips = {}, [], [], []
     for index, row in enumerate(labels):
         field = f"layout.object_labels[{index}]"
         key = object_identity(row, name, field)
@@ -319,8 +462,9 @@ def check_layout(view, station, markers, capture):
         short_state = {"排队等待": "排队", "正在充电": "充电", "充毕占位": "占位",
                        "驶入车位": "入位", "正在离场": "离场"}.get(reference["state"], reference["state"])
         caption = f"{'车' if row['vehicle'] else '桩'} {markers[key]['label']} · {short_state}"
-        require(row["caption"] == caption, name,
-                f"{key} painted caption does not identify its current model/state")
+        if not refined:
+            require(row["caption"] == caption, name,
+                    f"{key} painted caption does not identify its current model/state")
         value = (f"电量 {reference['soc_pct']:.0f}%" if row["vehicle"]
                  else f"{reference['power_kw']:.0f} / {reference['nominal_power_kw']:.0f} kW")
         require(row["value"] == value, name,
@@ -333,16 +477,42 @@ def check_layout(view, station, markers, capture):
         require(isinstance(row.get("selected"), bool), name, "label selection flag absent")
         require(row["selected"] is (row["id"] == view.get("interior_selection")), name,
                 "painted label selection does not match the actual selected object")
+        if refined:
+            tooltip = check_refined_label(row, markers[key], reference, name, field)
+            if tooltip is not None:
+                tooltips.append(tooltip)
+            require(row["hovered"] is (layout["hovered_label_key"] == key), name,
+                    f"{field} hover flag differs from the native map pointer state")
         painted_boxes.append((key, box))
         labels_by_key[key] = row
         results.append({"key": key, "rect": box, "anchor": anchor, **reference,
                         "caption": row["caption"], "value": row["value"],
                         "selected": row["selected"]})
+        if refined:
+            results[-1].update({field: row[field] for field in
+                               ("tier", "hovered", "short_id", "painted_state", "painted_value",
+                                "hover_rect", "hover_caption")})
     require(set(labels_by_key) == set(candidates_by_key), name,
             "one or more onscreen objects has no painted/clickable small label")
     require(labels, name, "station view has no visible object labels")
+    for tooltip in tooltips:
+        box = tooltip["rect"]
+        require(contains(map_box, box[:2]) and contains(map_box, box[2:]), name,
+                "actual hover tooltip leaves the usable map")
+        for reserved, bounds in protected.items():
+            require(not overlaps(box, bounds), name, f"hover tooltip overlaps {reserved}")
+        for other_key, bounds in painted_boxes:
+            require(not overlaps(box, bounds), name, f"hover tooltip overlaps compact label {other_key}")
+        for model in model_regions:
+            require(not overlaps(box, model["rect"]), name,
+                    f"hover tooltip covers physical model click area for {model['key']}")
+        bus = layout.get("bus_label")
+        if isinstance(bus, dict):
+            require(not overlaps(box, rect(bus.get("rect"), name, "layout.bus_label.rect")), name,
+                    "hover tooltip covers the original H01 compact label")
     return {"label_count": len(labels), "candidate_count": len(candidates),
             "model_hit_region_count": len(model_regions), "labels": results,
+            "hover_tooltips": tooltips,
             "bus_label": check_bus_label(view, map_box, painted_boxes, model_regions)}
 
 
@@ -379,6 +549,10 @@ def check_click(view, key, action):
         require(isinstance(hit.get("component"), str) and hit["component"], name,
                 "native raytrace component identity absent")
         vector(hit.get("location_cm"), name, "pick_evidence.location_cm")
+        if view.get("build_id") == REFINED_BUILD_ID:
+            regions = view.get("layout", {}).get("object_hit_regions", [])
+            require(any(row.get("key") == action for row in regions), name,
+                    "refined focused model has no painted, unobstructed native hit reserve")
     else:
         require(click["up_handled"] is True, name, "native control mouse-up was not handled")
     if action == "bus":

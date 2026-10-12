@@ -6,19 +6,39 @@
 
 2026年10月8日已录入 [演示内容与界面改进计划](docs/20261008_演示内容与界面改进计划.md)，覆盖14项内容补充、数据接收要求和界面验收。已按选定的深色方向完成界面与站内模拟首版；其余条目继续推进。[UI 模板与布局参考](docs/20261008_UI模板与布局参考.md)保留设计依据。
 
-当前本机入口：`dist/HarbinExhibitSidebar/Windows/HarbinCharge.exe`，也可运行 `scripts/launch_demo.ps1`，脚本优先选择按需侧栏版，缺少该包时依次回退至历史包。左上角显示“按需侧栏版 · 2026-10-12”。保留整个 Windows 目录。
+本轮完成**精简浮动界面版 Refined**：进一步压缩常驻栏、对象标签和时间控制，采用底部悬浮播放条。入口为 `dist/HarbinExhibitRefined/Windows/HarbinCharge.exe`，BuildId 为 `dark-refined-20261012`。最终v2构建、打包和八套114个原生视图独立核验通过，改动和验证范围见[精简浮动界面验收](docs/20261012_精简浮动界面验收.md)。
+
+已发布的按需侧栏版为历史 Sidebar，入口仍为 `dist/HarbinExhibitSidebar/Windows/HarbinCharge.exe`。保留整个 Windows 目录，不要同时启动多个默认计算端口实例。
 
 ## 下载 Windows 版
 
-[**下载按需侧栏版完整运行包**](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261012-sidebar)
+[精简浮动界面版完整运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261012-refined)
 
-在发布页 Assets 下载 `HarbinCharge-Sidebar-20261012-Windows-x64.zip`，完整解压后双击 `Windows/HarbinCharge.exe`。包含三维程序、本地计算、地理及回放、九套站内会话与布局数据、可选微软运行库安装程序和许可声明；不需要安装 UE 或 Python。私有仓库需要访问权限。不要下载自动生成的 Source code 来代替运行包。[历史 Luminous 版](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261004-luminous)保留。
+在发布页 Assets 下载 `HarbinCharge-Refined-20261012-Windows-x64.zip`，完整解压后双击 `Windows/HarbinCharge.exe`。包含三维程序、本地计算、地理及回放、九套站内会话与布局数据、可选微软运行库安装程序和许可声明；不需要安装 UE 或 Python。私有仓库需要访问权限。不要下载自动生成的 Source code 来代替运行包。[历史 Sidebar 版](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261012-sidebar)和[历史 Luminous 版](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/harbin-demo-20261004-luminous)保留。
 
 [中文下载与操作说明](docs/下载与运行.md)。这是 Development 演示预发布版，不代表已完成异机兼容及长期稳定性验收。
 
 ## 当前状态
 
-### 2026-10-12 按需侧栏与目录重排（当前版本 Sidebar）
+### 2026-10-12 精简浮动界面（Refined）
+
+继续保留深色，源码采用50px薄顶栏、状态点与编号的小标签、按需目录和264px详情，以及496×40px悬浮播放条。主导航使用“场景 / 分析 / 实验”短入口，星期、倍速、时间输入与跳转进入“回放设置”。悬停使用独立短状态提示，不扩大或移动标签；中性炭灰、细框和紧凑文字让原地图获得更多空间。
+
+原地图、站内模型、数据和计算路径保留。最终v2的Editor/Game构建与Windows打包成功；720p/1080p新界面、目录与模块、桩车、连续缩放、站点真实点击八套共114视图独立核验通过。12张实际原生PNG完成视觉检查；所有运行使用同一内部EXE SHA-256，原15份网络输入及原计算源码、数据ZIP保护检查通过。运行ZIP、解压后的计算/启动器与GitHub附件须经外部报告和包内清单逐项核验后才能发布。
+
+初轮 Refined 曾在 Intel Arc 130T、驱动32.0.101.6554上出现一次画面启动前的 UE 5.7 D3D11 时间戳校准断言。随后同包重试完成初轮序列；版权对比度调整后，最终v2又完成完整114视图核验。根因未确定，复测不能证明全部硬件或长期稳定。手动HH:MM输入及菜单上的右键/滚轮负向路径仅审查源码，未纳入固定原生序列。
+
+以下是最终v2的1920×1080原生运行图，未美化；来源与SHA-256记录于发布目录的 `screenshot-source-v2.json`。
+
+![精简浮动界面：原城市地图、薄顶栏和悬浮播放条](docs/images/refined-overview.png)
+
+![站内全景：设施、车辆、简短标签和片区定位](docs/images/refined-station.png)
+
+![快充01特写：实际功率、额定功率和关联车辆](docs/images/refined-charger.png)
+
+![回放设置：星期、倍速与时间跳转](docs/images/refined-player-settings.png)
+
+### 2026-10-12 按需侧栏与目录重排（历史版本 Sidebar）
 
 采用方案1：保留深色，将原左右长面板重排为窄主导航、默认收起的对象目录和按选择展开的右侧详情。一级入口为场景仿真、运行分析、方案实验；方案与年份放顶部，回放时间放底部，图层与镜头使用独立菜单。
 
@@ -44,7 +64,7 @@
 
 ### 2026-10-09 原地图连续缩放（历史版本 StationZoom）
 
-历史入口：`dist/HarbinExhibitStationZoom/Windows/HarbinCharge.exe`。以下验证与截图属于 StationZoom 版，当前启动首选为上方 Sidebar。
+历史入口：`dist/HarbinExhibitStationZoom/Windows/HarbinCharge.exe`。以下验证与截图属于 StationZoom 版；本轮入口和状态见顶部 Refined 记录。
 
 点击地图站牌或左侧已投运站点，镜头在同一城市场景内用约1.8秒平滑缩近；“返回地图”连续缩小并恢复进入前视角。进入保持当前观察方向，原道路、建筑及其他站点保留。沿用细化的充电桩、弧形枪线、车辆与环境模型，以及桩位、枪头和车辆特写。
 
@@ -60,7 +80,7 @@
 
 ### 2026-10-09 直接进站与模型细化（历史版本 StationDetail）
 
-历史入口：`dist/HarbinExhibitStationDetail/Windows/HarbinCharge.exe`。以下验证及截图属于该版，当前启动首选为上方 Sidebar。
+历史入口：`dist/HarbinExhibitStationDetail/Windows/HarbinCharge.exe`。以下验证及截图属于该版；本轮入口和状态见顶部 Refined 记录。
 
 点击地图站牌或左侧站点按钮，已投运站点直接进入充电区近景；未投运站点显示建设信息。返回地图恢复点击前的视角。保留深色界面、全站概览、排队区、桩位特写、充电桩细节及车辆跟随。
 
@@ -86,7 +106,7 @@
 
 ### 2026-10-04 强化呼吸与地图拖拽（历史版本）
 
-历史入口：`dist/HarbinExhibitLuminous/Windows/HarbinCharge.exe`。启动脚本目前优先选择上方 Sidebar 版，历史程序保留。地图空白处按住左键拖动，右键旋转，滚轮缩放；面板操作与地图拖拽分离。
+历史入口：`dist/HarbinExhibitLuminous/Windows/HarbinCharge.exe`，历史程序保留。地图空白处按住左键拖动，右键旋转，滚轮缩放；面板操作与地图拖拽分离。
 
 选中区域、站点及公交采用高对比描边、宽光晕与三秒慢呼吸。车流在暂停时仍有明暗呼吸，播放时沿路缓慢移动；两类动画不改变需求量。按钮改为立体渐变底面、切角光线、按压位移与亮色选中面；小区导航改为两列。热力图数值颜色不受选中呼吸干扰。
 
@@ -94,7 +114,7 @@
 
 ### 2026-10-04 深色控制台与动态选中（历史版本）
 
-该历史版本入口：`dist/HarbinExhibitStudio/Windows/HarbinCharge.exe`。目前启动脚本优先选择上方的 Sidebar 版，Studio 与此前的 `HarbinExhibitVisual` 保留。
+该历史版本入口：`dist/HarbinExhibitStudio/Windows/HarbinCharge.exe`。Studio 与此前的 `HarbinExhibitVisual` 保留，本轮入口和状态见顶部 Refined 记录。
 
 统一近黑蓝灰背景、建筑材质与青白色交互高亮；按钮增加细边、轻渐变和悬停过渡。全片区指标移至顶部，右侧显示选中对象的卡片和曲线；候选未建站改为显示三年建设状态，不再画全零运行图。大区、小区、公交和站点提供三秒周期的选中呼吸提示，车辆与流线播放暂停独立于该提示。道路流线改为连续移动的短尾迹，相机平滑过渡。公共需求仍为聚合车流，统计量不随动画粒子数量变化。
 
@@ -141,7 +161,7 @@ python -m venv .venv
 
 ### 2026-10-04 首轮地图与界面改版（历史记录，数据已被上方版本替代）
 
-历史入口：`dist/HarbinExhibitVisual/Windows/HarbinCharge.exe`。启动脚本现优先选择 Sidebar，该版保留作历史记录；不要同时启动两个默认端口实例。
+历史入口：`dist/HarbinExhibitVisual/Windows/HarbinCharge.exe`，该版保留作历史记录；不要同时启动两个默认端口实例。
 
 - 以原生 Slate 控件替换旧 Canvas 按钮，统一中文字体、缩放、对齐、圆角和交互反馈。实验面板折叠，地图保留更大空间。
 - 地图叠加实际道路上的聚合充电请求流：按来源大区着色，当前半小时请求量决定线宽，动画箭头只表达方向。它不是全社会交通拥堵结果。
@@ -182,8 +202,10 @@ python -m venv .venv
 
 | 文件 | 用途 |
 |---|---|
-| `dist/HarbinExhibitSidebar/Windows/HarbinCharge.exe` | 当前按需侧栏版入口；目录与详情按需展开 |
-| `docs/20261012_按需侧栏与目录重排验收.md` | 当前 Sidebar 版改动、验收范围及限制 |
+| `dist/HarbinExhibitRefined/Windows/HarbinCharge.exe` | 精简浮动界面入口；最终v2构建与114原生视图核验通过 |
+| `docs/20261012_精简浮动界面验收.md` | Refined实际114视图结果、操作、发布门槛与限制 |
+| `dist/HarbinExhibitSidebar/Windows/HarbinCharge.exe` | 历史按需侧栏版入口；目录与详情按需展开 |
+| `docs/20261012_按需侧栏与目录重排验收.md` | 历史 Sidebar 版改动、验收范围及限制 |
 | `dist/HarbinExhibitStationObjects/Windows/HarbinCharge.exe` | 历史对象点选版入口；充电桩、车辆模型及标签点选 |
 | `docs/20261009_充电桩与车辆点选标签验收.md` | 历史 StationObjects 版操作、13视图核验范围及结果 |
 | `dist/HarbinExhibitStationZoom/Windows/HarbinCharge.exe` | 历史连续缩放版入口 |
@@ -226,6 +248,8 @@ python -m venv .venv
 
 ## 构建与运行
 
+下述工具链和路径为既有工程配置；本轮 Refined 构建结果以新版验收记录为准。
+
 本机已核验 UE 5.7.4（`D:\UE_5.7`）、Visual Studio Build Tools 2022（`D:\BuildToolsVS2022`）、MSVC 14.44.35229、Windows SDK 10.0.26100.0 和 .NET Framework 4.8 SDK。安装状态完整且不要求重启。
 
 两个目标文件已采用 UE 5.7 的 V6 构建设置和头文件顺序。MSVC 首次编译时无法正确读取生成响应文件内的中文工程路径，因此本机建立 `D:\Harbin3DLab` 目录联接，指向原项目，**不移动或复制源码和数据**。后续构建须通过这一英文入口执行。旧中文路径的 `Makefile.bin` 仅改名保留为 `Makefile.pre-ascii-20261003.bin.bak`，已生成新的构建缓存。
@@ -234,8 +258,8 @@ python -m venv .venv
 # 已实际验证：只编译编辑器目标，不启动素材初始化或打包。
 & 'D:\Harbin3DLab\scripts\build_unreal.ps1' -EngineRoot 'D:\UE_5.7' -EditorOnly
 
-# 当前版完整制作命令：初始化、打包并组装独立计算组件。
-& 'D:\Harbin3DLab\scripts\build_unreal.ps1' -EngineRoot 'D:\UE_5.7' -PackageName HarbinExhibitSidebar
+# 本轮目标制作命令：初始化、打包并组装独立计算组件。
+& 'D:\Harbin3DLab\scripts\build_unreal.ps1' -EngineRoot 'D:\UE_5.7' -PackageName HarbinExhibitRefined
 & .\scripts\launch_demo.ps1
 ```
 
@@ -246,6 +270,8 @@ python -m venv .venv
 初版渲染策略为 DX11、关闭 Lumen/虚拟阴影、合并建筑网格、道路和流量图标实例化。性能好坏以打包后实测为准。UE 场景按统一 JSON 生成；Blender 的细节场景可进一步导入 UE 做美术完善，目前并非所有窗带细节已在原生程序中复现。
 
 ## 交互功能与已验证范围
+
+以下是历史样机交互与初轮核验记录；本轮界面的入口和播放控制以精简浮动界面说明为准。
 
 - 左侧：3个大区、12个小区与6个站点；点击聚焦，小区显示需求曲线和服务去向。
 - 中央：真实道路建筑、建设/运行状态独立显示、沿真实路线的流量图标、公交。

@@ -24,7 +24,13 @@ def verify(path: Path):
     layout = data["layout"]
     width, height = layout["design_width"], layout["design_height"]
     screen = [0, 0, width, height]
-    if "ui_module" in layout:
+    refined = data.get("build_id") == "dark-refined-20261012"
+    if refined:
+        from verify_refined_ui import check_geometry
+        from verify_station_click import png_info
+        check_geometry(data, png_info(path.with_suffix(".png")), layout["ui_module"],
+                       layout["directory_open"], layout["inspector_visible"])
+    elif "ui_module" in layout:
         assert width >= 1279 and height >= 719, (path.name, "minimum canvas", width, height)
         assert layout["ui_module"] in {"scene", "analysis", "experiment"}, (path.name, "unknown module")
         for name in ("map", "rail", "timeline"):
@@ -46,7 +52,8 @@ def verify(path: Path):
             assert contained(layout[name], screen), (path.name, name, layout[name], screen)
         assert layout["left"][2] < layout["map"][0], "left panel overlaps map"
         assert layout["right"][0] > layout["map"][2], "right panel overlaps map"
-    assert layout["map"][3] < layout["timeline"][1], "timeline overlaps map"
+    if not refined:
+        assert layout["map"][3] < layout["timeline"][1], "timeline overlaps map"
     stations = {k: v for k, v in layout.items() if k in {f"s{i}" for i in range(6)}}
     for name, rect in stations.items():
         assert contained(rect, layout["map"]), (path.name, name, rect)

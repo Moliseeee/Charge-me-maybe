@@ -74,9 +74,11 @@ public:
     FVector4 MapPointerNormalized=FVector4(0,0,0,0);
     TSharedPtr<FJsonObject> LayoutEvidence;
     TSharedPtr<FJsonObject> UIClickEvidence;
+    TSharedPtr<FJsonObject> UIHoverEvidence;
+    TSharedPtr<FJsonObject> UIDragEvidence;
     TSharedPtr<FJsonObject> PickEvidence;
     FString LastAction,LastStationOpen;
-    const TCHAR* BuildId() const { return TEXT("dark-directory-20261012"); }
+    const TCHAR* BuildId() const { return TEXT("dark-refined-20261012"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -135,6 +137,8 @@ private:
     int32 StationObjectTestStage=0;
     float SidebarTestElapsed=0;
     int32 SidebarTestStage=0;
+    float RefinedTestElapsed=0;
+    int32 RefinedTestStage=0;
     FString DataDir,Token,Endpoint;
     FProcHandle Backend;
     int32 RequestSerial=0,JobSerial=0;

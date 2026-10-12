@@ -694,6 +694,34 @@ void ALabWorld::Tick(float Dt) {
     if(Cars)Cars->SetVisibility(TrafficVisible&&RenderDistance>20000);
     UpdateSelectionVisuals();
     UpdateCamera();
+    if(FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))){
+        RefinedTestElapsed+=Dt;
+        const float Times[]={6,7.5f,8,8.7f,9,9.7f,10,10.7f,11,11.7f,12,12.7f,13,13.7f,14,14.7f,15,15.7f,16,16.7f,17,17.2f,19.5f,20,20.8f,21,21.8f,22,24.4f,25,25.8f,26,28.2f,29,29.8f,30,32.3f,33,33.5f,35.7f};
+        const TCHAR* Names[]={nullptr,TEXT("refined-before"),nullptr,TEXT("refined-replay-open"),nullptr,TEXT("refined-day"),nullptr,TEXT("refined-speed"),nullptr,TEXT("refined-jump"),nullptr,TEXT("refined-seek-quarter"),nullptr,TEXT("refined-seek-threequarter"),nullptr,TEXT("refined-playing"),nullptr,TEXT("refined-paused"),nullptr,TEXT("refined-replay-closed"),nullptr,nullptr,TEXT("refined-station"),nullptr,TEXT("refined-hover-charger"),nullptr,TEXT("refined-unhover"),nullptr,TEXT("refined-selected-charger"),nullptr,TEXT("refined-hover-selected-charger"),nullptr,TEXT("refined-station-overview"),nullptr,TEXT("refined-hover-vehicle"),nullptr,TEXT("refined-selected-vehicle"),nullptr,nullptr,TEXT("refined-return")};
+        if(RefinedTestStage<UE_ARRAY_COUNT(Times)&&RefinedTestElapsed>=Times[RefinedTestStage]){
+            const int32 Stage=RefinedTestStage++;
+            auto Click=[this](const FString& Key){if(!ClickLabInterface(GetWorld(),Key))UE_LOG(LogTemp,Error,TEXT("Harbin refined QA click failed: %s"),*Key);};
+            auto Hover=[this](const FString& Key){if(!HoverLabInterface(GetWorld(),Key))UE_LOG(LogTemp,Error,TEXT("Harbin refined QA hover failed: %s"),*Key);};
+            if(Stage==0){Plan=TEXT("existing");Node=TEXT("root");RequestReplay();Action(TEXT("overview"));SetMinute(583);Playing=false;Speed=12;UIClickEvidence.Reset();UIHoverEvidence.Reset();UIDragEvidence.Reset();PickEvidence.Reset();}
+            else if(Stage==2||Stage==18)Click(TEXT("ui:replay"));
+            else if(Stage==4)Click(TEXT("day:2"));
+            else if(Stage==6)Click(TEXT("speed"));
+            else if(Stage==8)Click(TEXT("time:540"));
+            else if(Stage==10||Stage==12){if(!DragLabInterface(GetWorld(),TEXT("replay:progress"),Stage==10?.25f:.75f))UE_LOG(LogTemp,Error,TEXT("Harbin refined QA drag failed"));}
+            else if(Stage==14||Stage==16)Click(TEXT("play"));
+            else if(Stage==20){SetMinute(583);Playing=false;Action(TEXT("overview"));UIClickEvidence.Reset();UIHoverEvidence.Reset();UIDragEvidence.Reset();PickEvidence.Reset();}
+            else if(Stage==21)Click(TEXT("map:s0"));
+            else if(Stage==23||Stage==29)Hover(TEXT("label:interior:charger:s0_fast_1"));
+            else if(Stage==25||Stage==37)Hover(TEXT("ui:directory"));
+            else if(Stage==27)Click(TEXT("label:interior:charger:s0_fast_1"));
+            else if(Stage==31)Click(TEXT("interior:overview"));
+            else if(Stage==33)Hover(TEXT("label:interior:vehicle:s0_v0004"));
+            else if(Stage==35)Click(TEXT("label:interior:vehicle:s0_v0004"));
+            else if(Stage==38)Click(TEXT("interior:exit"));
+            else if(Names[Stage])SaveStationEvidence(Names[Stage]);
+        }
+        if(RefinedTestStage==UE_ARRAY_COUNT(Times)&&RefinedTestElapsed>37.f){++RefinedTestStage;if(auto* Controller=GetWorld()->GetFirstPlayerController())Controller->ConsoleCommand(TEXT("quit"));}
+    }
     if(FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))){
         SidebarTestElapsed+=Dt;
         const float Times[]={6,7.5f,8,8.8f,9.5f,12,12.5f,13,13.5f,16,16.5f,19,19.5f,22,22.5f,23.3f,24,26.5f,27,29.5f,30,32.5f,33,34,34.5f,35.5f,36,37,37.5f,38.5f};
@@ -901,7 +929,10 @@ void ALabWorld::SaveVisualEvidence(const FString& Name) {
         Placement->SetBoolField(TEXT("illustrative"),true);Placement->SetBoolField(TEXT("actor_visible"),!InteriorActor->IsHidden());Placement->SetBoolField(TEXT("embedded"),InteriorActor->IsEmbedded());J->SetObjectField(TEXT("station_placement"),Placement);
     }
     if(UIClickEvidence)J->SetObjectField(TEXT("ui_click"),UIClickEvidence);
+    if(UIHoverEvidence)J->SetObjectField(TEXT("ui_hover"),UIHoverEvidence);
+    if(UIDragEvidence)J->SetObjectField(TEXT("ui_drag"),UIDragEvidence);
     if(PickEvidence)J->SetObjectField(TEXT("pick_evidence"),PickEvidence);
+    J->SetBoolField(TEXT("playing"),Playing);J->SetNumberField(TEXT("speed"),Speed);
     J->SetNumberField(TEXT("minute"),Minute);J->SetStringField(TEXT("mode"),Result->GetStringField(TEXT("mode")));
     J->SetStringField(TEXT("map_mode"),MapMode);J->SetBoolField(TEXT("daily"),HeatDaily);J->SetBoolField(TEXT("kwh"),HeatEnergy);J->SetNumberField(TEXT("heat_max"),HeatMaximum());
     J->SetStringField(TEXT("selection_kind"),SelectionKind);J->SetStringField(TEXT("selected_site"),Selected);J->SetNumberField(TEXT("selected_region"),Region);J->SetNumberField(TEXT("selected_cell"),Cell);
@@ -942,7 +973,17 @@ bool ALabWorld::IsMapPointer() const {
     auto* PC=GetWorld()->GetFirstPlayerController();if(!PC)return false;
     int W=0,H=0;float X=0,Y=0;PC->GetViewportSize(W,H);PC->GetMousePosition(X,Y);
     if(W<=0||H<=0)return false;X/=W;Y/=H;
-    return X>MapPointerNormalized.X&&X<MapPointerNormalized.Z&&Y>MapPointerNormalized.Y&&Y<MapPointerNormalized.W;
+    if(!(X>MapPointerNormalized.X&&X<MapPointerNormalized.Z&&Y>MapPointerNormalized.Y&&Y<MapPointerNormalized.W))return false;
+    // Floating controls lie inside the scene rectangle. Mouse-wheel and right-
+    // drag camera input must respect their painted bounds just like Slate clicks.
+    if(LayoutEvidence.IsValid()){
+        double DesignWidth=0,DesignHeight=0;const TArray<TSharedPtr<FJsonValue>>* Occlusions=nullptr;
+        if(LayoutEvidence->TryGetNumberField(TEXT("design_width"),DesignWidth)&&LayoutEvidence->TryGetNumberField(TEXT("design_height"),DesignHeight)&&LayoutEvidence->TryGetArrayField(TEXT("occlusions"),Occlusions)){
+            const FVector2D Pointer(X*DesignWidth,Y*DesignHeight);
+            for(const auto& Value:*Occlusions){const auto& Rect=Value->AsArray();if(Rect.Num()==4&&FSlateRect(Rect[0]->AsNumber(),Rect[1]->AsNumber(),Rect[2]->AsNumber(),Rect[3]->AsNumber()).ContainsPoint(Pointer))return false;}
+        }
+    }
+    return true;
 }
 float ALabWorld::WindowSum(const FString& Id,const FString& Field) const {
     if(!Result)return 0;const auto&A=Result->GetObjectField(TEXT("sites"))->GetObjectField(Id)->GetArrayField(Field);

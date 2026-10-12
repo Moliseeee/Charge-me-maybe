@@ -62,8 +62,8 @@ def main():
         if 'Windows/' + name not in files:
             raise SystemExit('Required runtime file missing: ' + name)
     files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'
-    files['Windows/20261012_按需侧栏与目录重排验收.md'] = ROOT / 'docs/20261012_按需侧栏与目录重排验收.md'
-    for name in ('sidebar-overview.png', 'sidebar-directory.png', 'sidebar-charger.png', 'sidebar-vehicle.png'):
+    files['Windows/20261012_精简浮动界面验收.md'] = ROOT / 'docs/20261012_精简浮动界面验收.md'
+    for name in ('refined-overview.png', 'refined-station.png', 'refined-charger.png', 'refined-player-settings.png'):
         files['Windows/images/' + name] = ROOT / 'docs/images' / name
     files['Windows/Licenses/DATA_LICENSE.md'] = ROOT / 'docs/DATA_LICENSE.md'
     files['Windows/Licenses/PROJECT_LICENSE'] = args.repo / 'LICENSE'

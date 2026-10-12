@@ -96,6 +96,9 @@ def check_controls(layout, name, screen):
 
 
 def check_geometry(view, capture, module, directory, inspector):
+    if view.get("build_id") == "dark-refined-20261012":
+        from verify_refined_ui import check_geometry as check_refined_geometry
+        return check_refined_geometry(view, capture, module, directory, inspector)
     name, layout = view["view"], view.get("layout")
     require(isinstance(layout, dict), name, "native layout evidence missing")
     for field, value in (("ui_module", module), ("directory_open", directory),
