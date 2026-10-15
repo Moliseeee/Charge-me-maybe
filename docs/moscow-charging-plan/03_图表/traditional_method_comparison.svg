@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380">
+<style>
+  text { font-family: "Microsoft YaHei","SimHei",sans-serif; }
+  .t { font-size: 15px; font-weight: bold; }
+  .l { font-size: 12px; }
+  .v { font-size: 13px; font-weight: bold; }
+  .ax { stroke: #333; stroke-width: 1.2; }
+  .bar1 { fill: #95a5a6; }
+  .bar2 { fill: #c0392b; }
+  .bar3 { fill: #e67e22; }
+</style>
+<text x="230" y="26" class="t" text-anchor="middle">(a) 共同实际服务量下的设备规模对照</text>
+<text x="710" y="26" class="t" text-anchor="middle">(b) 同一整机内两车 30 min 截止校核</text>
+
+<!-- (a) 左图：整机数对照 -->
+<line x1="60" y1="320" x2="410" y2="320" class="ax"/>
+<line x1="60" y1="70" x2="60" y2="320" class="ax"/>
+
+<!-- 340 台（100% 目标）-->
+<rect x="90" y="88" width="70" height="232" class="bar1"/>
+<text x="125" y="80" class="v" text-anchor="middle">340</text>
+<text x="125" y="340" class="l" text-anchor="middle">总量下界</text>
+<text x="125" y="356" class="l" text-anchor="middle">100% 目标</text>
+
+<!-- 333 台（98%）-->
+<rect x="185" y="97" width="70" height="223" class="bar1"/>
+<text x="220" y="89" class="v" text-anchor="middle">333</text>
+<text x="220" y="340" class="l" text-anchor="middle">总量下界</text>
+<text x="220" y="356" class="l" text-anchor="middle">98% 目标</text>
+
+<!-- 334 台（同服务量）-->
+<rect x="280" y="96" width="70" height="224" class="bar3"/>
+<text x="315" y="88" class="v" text-anchor="middle">334</text>
+<text x="315" y="340" class="l" text-anchor="middle">总量下界</text>
+<text x="315" y="356" class="l" text-anchor="middle">同服务量</text>
+
+<!-- 347 台（本文）-->
+<rect x="375" y="87" width="0" height="0" class="bar2"/>
+<rect x="365" y="83" width="70" height="237" class="bar2" opacity="0.9"/>
+<text x="400" y="75" class="v" text-anchor="middle">347</text>
+<text x="400" y="340" class="l" text-anchor="middle">本文配置</text>
+<text x="400" y="356" class="l" text-anchor="middle">199 站可行解</text>
+
+<text x="60" y="60" class="l">整机数 / 台</text>
+<text x="235" y="378" class="l" text-anchor="middle" fill="#666">差额 13 台（含空间分布、道路可达、电网聚合、整数性与限时未收敛）</text>
+
+<!-- (b) 右图：功率-时间校核 -->
+<line x1="500" y1="320" x2="880" y2="320" class="ax"/>
+<line x1="500" y1="70" x2="500" y2="320" class="ax"/>
+
+<!-- 独立计时 24.711 min -->
+<rect x="540" y="180" width="130" height="140" class="bar1"/>
+<text x="605" y="172" class="v" text-anchor="middle">24.711 min</text>
+<text x="605" y="340" class="l" text-anchor="middle">逐枪独立计时</text>
+<text x="605" y="356" class="l" text-anchor="middle" fill="#c0392b">✗ 并发 240 kW 超整机 150 kW</text>
+<text x="560" y="205" class="l" fill="#555">120 kW/枪</text>
+
+<!-- 共享 37.737 min -->
+<rect x="720" y="120" width="130" height="200" class="bar2"/>
+<text x="785" y="112" class="v" text-anchor="middle">37.737 min</text>
+<text x="785" y="340" class="l" text-anchor="middle">等额共享（本文）</text>
+<text x="785" y="356" class="l" text-anchor="middle" fill="#c0392b">✗ 超过 30 min 截止</text>
+<text x="740" y="220" class="l" fill="#fff">75 kW/枪</text>
+<text x="502" y="60" class="l">每车占位 / min</text>
+
+<!-- 30 min 截止线 -->
+<line x1="500" y1="131" x2="880" y2="131" stroke="#e67e22" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="875" y="126" class="l" text-anchor="end" fill="#b8651a">30 min 截止</text>
+
+<text x="690" y="378" class="l" text-anchor="middle" fill="#666">能量守恒：2×43.42 = 86.84 kWh &gt; 150 kW×0.5 h = 75 kWh</text>
+</svg>
