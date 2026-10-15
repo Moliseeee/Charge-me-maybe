@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moscow · 充电运行仿真</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/" aria-label="回到仿真首页"><span class="brand-mark">↗</span> MOSCOW <span>CHARGING LAB</span></a><div class="header-center"><span class="live-dot"></span>199 站 · 347 台 <span class="divider">/</span> 条件运行仿真</div><button id="source" class="quiet">数据与假设 ↗</button></header>
+<nav class="rail" aria-label="主要视图"><button id="city" class="rail-button active" title="全网地图">◈</button><button id="directory" class="rail-button" title="站点目录">☷</button><button id="compare" class="rail-button" title="情景对照">▥</button><span class="rail-spacer"></span><span class="rail-label">MOS<br>26</span></nav>
+<main>
+<canvas id="scene" aria-label="199站地图和站内运行场景"></canvas>
+<div class="topline"><div><p class="eyebrow">OPERATIONS / MOSCOW</p><h1 id="view-title">从城市，看到每一次充电。</h1><div class="subtitle" id="view-subtitle">固定规划方案 · 车辆事件驱动 · 局部研究区</div></div><select id="scenario" aria-label="运行情景"><option value="baseline">基准运行</option><option value="peak_fixed">高峰压力 · 原站</option><option value="peak_balanced">高峰压力 · 邻站引导</option><option value="outage">站点故障 · 邻站引导</option></select></div>
+<div class="metrics" id="metrics"></div>
+<button id="back" class="back hidden">← 返回全网</button>
+<div class="map-legend"><span><i class="mint"></i>供电中</span><span><i class="amber"></i>排队</span><span><i class="red"></i>故障</span><span class="muted">点击站点查看内部</span></div>
+<div class="hint" id="hint">正在加载已核验的运行结果…</div>
+<div id="tooltip" class="tooltip hidden"></div>
+<aside id="drawer" class="hidden"><div class="drawer-head"><h2 id="drawer-title">站点详情</h2><button id="close-drawer" class="quiet" aria-label="关闭详情">×</button></div><div id="drawer-content"></div></aside>
+<section class="transport" aria-label="仿真回放"><button id="play" class="play" aria-label="播放">▶</button><span id="clock">00:00</span><input id="timeline" aria-label="回放时间" type="range" min="0" max="1800" step="0.1" value="480"><select id="speed" aria-label="回放速度"><option value="5">5×</option><option value="15" selected>15×</option><option value="40">40×</option></select><button id="recompute" class="quiet" title="使用同一随机种子重新运行事件计算">复算</button></section>
+<div class="bottom-note">模拟到达与 SOC <span>·</span> 路径及站内布局为示意 <span>·</span> 指标来自同一运行轨迹</div>
+</main>
+<dialog id="info"><div class="drawer-head"><h2>这次仿真使用什么</h2><button id="close-info" class="quiet">×</button></div><div id="assumptions"></div><a href="/results/index.json" target="_blank" rel="noopener">查看计算索引与校验结果 ↗</a></dialog>
+<script src="/app.js"></script></body></html>

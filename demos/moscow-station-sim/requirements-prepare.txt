@@ -1,0 +1,3 @@
+# Only needed to regenerate data/case.json. Running the simulator needs stdlib.
+numpy==2.1.3
+scipy==1.15.3
