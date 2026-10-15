@@ -1,7 +1,12 @@
 param([string]$Python='python')
 $ErrorActionPreference='Stop'
 $labRoot=Split-Path -Parent $PSScriptRoot
-$backend=Join-Path (Split-Path -Parent $labRoot) 'moscow-station-sim'
+$labSource=$labRoot
+$labEntry=Get-Item -LiteralPath $labRoot
+if ($labEntry.LinkType -eq 'Junction' -and $labEntry.Target) {
+    $labSource=@($labEntry.Target)[0]
+}
+$backend=Join-Path (Split-Path -Parent $labSource) 'moscow-station-sim'
 if (!(Test-Path -LiteralPath (Join-Path $labRoot 'output\adapter-provenance.json'))) {
     & $Python (Join-Path $backend 'restore_ue_inputs.py') (Join-Path $labRoot 'output')
     if ($LASTEXITCODE -ne 0) { throw 'Moscow input restore failed; existing files preserved.' }
