@@ -1,0 +1,16 @@
+{
+  "asof": "20261014",
+  "version": "v1.0.0",
+  "full_build": {
+    "pools": 72,
+    "capex_MRUB": 1296.0,
+    "payback_y": 4.113,
+    "util": 0.1178
+  },
+  "phased_2025": {
+    "pools": 57,
+    "capex_MRUB": 1026.0,
+    "payback_y": 3.103,
+    "util": 0.1488
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "total": 40,
+  "stat": {
+    "❌": 20,
+    "⚠": 7,
+    "✅": 13
+  },
+  "items": [
+    {
+      "layer": "①规模",
+      "item": "分类车辆登记存量（用途×动力×车型）",
+      "status": "❌",
+      "note": "需 5–8 年年度序列",
+      "evidence": "A",
+      "source": "官方登记库/Rosstat"
+    },
+    {
+      "layer": "①规模",
+      "item": "出租车许可/在营/退出台账",
+      "status": "❌",
+      "note": "年度，最好车级",
+      "evidence": "A/B",
+      "source": "交通主管部门"
+    },
+    {
+      "layer": "①规模",
+      "item": "公交线路班次/车辆 block/备用率",
+      "status": "⚠",
+      "note": "е10 有 109 事件/端",
+      "evidence": "B",
+      "source": "运营商 GTFS"
+    },
+    {
+      "layer": "①规模",
+      "item": "市政作业量/企业订单载荷",
+      "status": "❌",
+      "note": "月/年",
+      "evidence": "B",
+      "source": "运营台账"
+    },
+    {
+      "layer": "①规模",
+      "item": "电动化渗透率 p0/K/k 拟合数据",
+      "status": "❌",
+      "note": "需历史序列",
+      "evidence": "A",
+      "source": "登记库"
+    },
+    {
+      "layer": "①规模",
+      "item": "论文用的 14,678/1,000/100/200",
+      "status": "✅",
+      "note": "论文表（团队给定）",
+      "evidence": "D",
+      "source": "论文 §7.3"
+    },
+    {
+      "layer": "①规模",
+      "item": "Logistic 增长参数（低10/基准25/高40%）",
+      "status": "✅",
+      "note": "论文 §7.3.3",
+      "evidence": "D",
+      "source": "论文"
+    },
+    {
+      "layer": "②需求",
+      "item": "★ 逐车活动链（行程/驻留/任务）",
+      "status": "❌",
+      "note": "车级·逐时",
+      "evidence": "A/B",
+      "source": "运营方/轨迹数据"
+    },
+    {
+      "layer": "②需求",
+      "item": "★ 到达 SOC / 目标 SOC",
+      "status": "❌",
+      "note": "每次充电",
+      "evidence": "A/B",
+      "source": "站级会话日志"
+    },
+    {
+      "layer": "②需求",
+      "item": "★ 截止窗口（下一任务开始时刻）",
+      "status": "❌",
+      "note": "每次请求",
+      "evidence": "A/B",
+      "source": "活动链推导"
+    },
+    {
+      "layer": "②需求",
+      "item": "能耗参数（35/250 km/d、电耗）",
+      "status": "✅",
+      "note": "论文值",
+      "evidence": "D",
+      "source": "论文 §7.3"
+    },
+    {
+      "layer": "②需求",
+      "item": "人口权重（GHSL 250m）",
+      "status": "✅",
+      "note": "2,503 TAZ",
+      "evidence": "C",
+      "source": "★ 本次补齐"
+    },
+    {
+      "layer": "②需求",
+      "item": "现状充电站（29 明细 / 360 总数）",
+      "status": "⚠",
+      "note": "位置有，无端口/功率",
+      "evidence": "C",
+      "source": "OSM"
+    },
+    {
+      "layer": "②需求",
+      "item": "公交 е10 时刻（109 事件）",
+      "status": "⚠",
+      "note": "未抓",
+      "evidence": "B",
+      "source": "莫斯科交通网"
+    },
+    {
+      "layer": "③分区",
+      "item": "TAZ 网格（2,503 单元）",
+      "status": "✅",
+      "note": "77.7万节点/38,234km",
+      "evidence": "★项目可复现",
+      "source": "仓库 09_build_taz.py"
+    },
+    {
+      "layer": "③分区",
+      "item": "TAZ 邻接（37,644 边）",
+      "status": "✅",
+      "note": "八邻域",
+      "evidence": "★同上",
+      "source": "仓库"
+    },
+    {
+      "layer": "③分区",
+      "item": "分区代码 taz_id→region",
+      "status": "✅",
+      "note": "★本次重建",
+      "evidence": "★项目可复现",
+      "source": "MOS_step1"
+    },
+    {
+      "layer": "③分区",
+      "item": "真实路网（可路由图）",
+      "status": "❌",
+      "note": "★ 最关键缺口",
+      "evidence": "A",
+      "source": "OSM pbf（队友机器）"
+    },
+    {
+      "layer": "③分区",
+      "item": "真实路时矩阵",
+      "status": "❌",
+      "note": "★ 同上",
+      "evidence": "A",
+      "source": "需 pbf + OSRM"
+    },
+    {
+      "layer": "③分区",
+      "item": "行政区多边形（12 区）",
+      "status": "⚠",
+      "note": "需确认",
+      "evidence": "B",
+      "source": "GeoBoundaries 可代"
+    },
+    {
+      "layer": "④规划",
+      "item": "★ 候选场地（M1b 1,942 + M2 1,369）",
+      "status": "✅",
+      "note": "★本次产出",
+      "evidence": "C",
+      "source": "OSM"
+    },
+    {
+      "layer": "④规划",
+      "item": "候选场地产权/面积/可用性",
+      "status": "❌",
+      "note": "★ 关键缺口",
+      "evidence": "A",
+      "source": "官方清单 приказ"
+    },
+    {
+      "layer": "④规划",
+      "item": "★ 电网容量（625 站 allowed_MVA）",
+      "status": "✅",
+      "note": "★本次突破",
+      "evidence": "B",
+      "source": "Rosseti 官方 PDF"
+    },
+    {
+      "layer": "④规划",
+      "item": "电网状态（绿90/黄39/红9）",
+      "status": "✅",
+      "note": "★本次突破",
+      "evidence": "B",
+      "source": "Rosseti 官方"
+    },
+    {
+      "layer": "④规划",
+      "item": "powerlines 电网拓扑（384 线）",
+      "status": "✅",
+      "note": "电压/回路/年份",
+      "evidence": "C (CC BY 4.0)",
+      "source": "powerlines.one"
+    },
+    {
+      "layer": "④规划",
+      "item": "变电站—馈线归属关系",
+      "status": "❌",
+      "note": "★ 关键缺口",
+      "evidence": "A",
+      "source": "电网企业"
+    },
+    {
+      "layer": "④规划",
+      "item": "现状站端口/功率/利用率",
+      "status": "❌",
+      "note": "★ 关键缺口",
+      "evidence": "A",
+      "source": "运营商"
+    },
+    {
+      "layer": "④规划",
+      "item": "设备规格（Парус 150kW 双枪）",
+      "status": "⚠",
+      "note": "C 级（厂家规格）",
+      "evidence": "C",
+      "source": "论文 §7.4"
+    },
+    {
+      "layer": "④规划",
+      "item": "★ 150kW 双枪共享策略",
+      "status": "❌",
+      "note": "两枪各150还是共享?",
+      "evidence": "A",
+      "source": "设备手册/制造商"
+    },
+    {
+      "layer": "④规划",
+      "item": "场地物理上限（车位/土地/噪声）",
+      "status": "❌",
+      "note": "★ 关键缺口",
+      "evidence": "A",
+      "source": "实地勘察"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "★ 分时到达率（逐时/15min）",
+      "status": "❌",
+      "note": "★ 排队模型必需",
+      "evidence": "A/B",
+      "source": "站级会话日志"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "服务时长分布",
+      "status": "❌",
+      "note": "★ 同上",
+      "evidence": "A/B",
+      "source": "站级日志"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "站级可用率/故障率",
+      "status": "❌",
+      "note": "★ 同上",
+      "evidence": "A",
+      "source": "运营商"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "成本参数（CAPEX/OPEX/电价）",
+      "status": "⚠",
+      "note": "论文值",
+      "evidence": "C/D",
+      "source": "论文 §7.6"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "购电合同（分时电价/需量费）",
+      "status": "❌",
+      "note": "★ 关键缺口",
+      "evidence": "A",
+      "source": "运营商"
+    },
+    {
+      "layer": "⑤评价",
+      "item": "补贴资格与到账",
+      "status": "❌",
+      "note": "★ 同上",
+      "evidence": "A",
+      "source": "政府/运营商"
+    },
+    {
+      "layer": "横切",
+      "item": "国家/城市宏观电力（55,807 GWh/9,653 MW）",
+      "status": "✅",
+      "note": "用户提供",
+      "evidence": "B",
+      "source": "SO-UPS"
+    },
+    {
+      "layer": "横切",
+      "item": "2034 负荷预测（12,450 MW）",
+      "status": "✅",
+      "note": "用户提供",
+      "evidence": "B",
+      "source": "SO-UPS"
+    },
+    {
+      "layer": "横切",
+      "item": "电价（20 售 / 8 购 RUB/kWh）",
+      "status": "⚠",
+      "note": "论文值",
+      "evidence": "C/D",
+      "source": "论文 §7.6"
+    },
+    {
+      "layer": "横切",
+      "item": "★ 1,584 条 EV 官方配置清单",
+      "status": "❌",
+      "note": "★ A 级证据",
+      "evidence": "A",
+      "source": "приказ №61-02-680/24"
+    }
+  ]
+}

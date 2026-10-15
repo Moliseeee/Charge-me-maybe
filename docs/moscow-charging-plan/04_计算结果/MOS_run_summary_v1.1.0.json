@@ -1,0 +1,36 @@
+{
+  "asof": "20261014",
+  "version": "v1.1.0",
+  "solver": "greedy_multi_constraint",
+  "objective_weights": {
+    "demand": 1.0,
+    "grid": 0.05,
+    "tier": 0.08
+  },
+  "constraints": {
+    "C1_no_red": true,
+    "C2_grid_cap": true,
+    "C3_N_MAX": 72,
+    "C4_units_per_site": 3
+  },
+  "capacity_basis": "peak_power, util_target=0.15",
+  "stations": 72,
+  "units": 198,
+  "ports": 396,
+  "nameplate_kW": 29700.0,
+  "network_utilization": 0.128387,
+  "service": {
+    "served_pct": 0.999282,
+    "unserved_access_pct": 0.000718,
+    "unmet_grid_pct": 0.482278
+  },
+  "grid_status": {
+    "yellow": 16,
+    "green": 56
+  },
+  "caveats": [
+    "欧氏3km可达（D级）",
+    "出租按人口（D级）",
+    "峰值口径 PEAK=d*1000/12（需论文原文核对）"
+  ]
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+<style>text{font-family:"Microsoft YaHei","SimHei",sans-serif}</style>
+<rect width="1180" height="760" fill="#ffffff"/>
+<text x="590.0" y="38" font-size="21" font-weight="bold" text-anchor="middle" fill="#1a1a1a">研究技术路线图</text>
+<text x="590.0" y="60" font-size="12" text-anchor="middle" fill="#666">Research Technology Roadmap</text>
+<text x="86" y="112" font-size="13" font-weight="bold" fill="#444" text-anchor="middle">数据输入</text>
+<rect x="24" y="132" width="124" height="52" rx="7" fill="#e8f0fa" stroke="#999" stroke-width="1"/>
+<text x="86" y="154" font-size="11" text-anchor="middle" fill="#333">官方统计与公报</text>
+<path d="M148 158 L192 158" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<rect x="24" y="198" width="124" height="52" rx="7" fill="#eef7ec" stroke="#999" stroke-width="1"/>
+<text x="86" y="220" font-size="11" text-anchor="middle" fill="#333">开放地理数据</text>
+<text x="86" y="235" font-size="11" text-anchor="middle" fill="#333">（OSM / GHSL）</text>
+<path d="M148 224 L192 224" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<rect x="24" y="264" width="124" height="52" rx="7" fill="#fdf2e3" stroke="#999" stroke-width="1"/>
+<text x="86" y="286" font-size="11" text-anchor="middle" fill="#333">电网容量披露</text>
+<text x="86" y="301" font-size="11" text-anchor="middle" fill="#333">（Rosseti）</text>
+<path d="M148 290 L192 290" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<rect x="200" y="112" width="300" height="84" rx="9" fill="#4A7EBB" fill-opacity="0.12" stroke="#4A7EBB" stroke-width="2"/>
+<rect x="200" y="112" width="6" height="84" rx="3" fill="#4A7EBB"/>
+<text x="218" y="134" font-size="12.5" font-weight="bold" fill="#4A7EBB">第 2 章 · 规模层</text>
+<text x="218" y="153" font-size="12.5" fill="#222">多类型车辆分类</text>
+<text x="218" y="169" font-size="12.5" fill="#222">保有量分析与预测</text>
+<text x="514" y="142" font-size="10.5" fill="#555">Logistic / Gompertz</text>
+<text x="514" y="157" font-size="10.5" fill="#555">用途—动力互斥基数</text>
+<path d="M350.0 196 L350.0 216" stroke="#4A7EBB" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<text x="358.0" y="210.0" font-size="10" fill="#666">作为输入</text>
+<rect x="200" y="216" width="300" height="84" rx="9" fill="#59A14F" fill-opacity="0.12" stroke="#59A14F" stroke-width="2"/>
+<rect x="200" y="216" width="6" height="84" rx="3" fill="#59A14F"/>
+<text x="218" y="238" font-size="12.5" font-weight="bold" fill="#59A14F">第 3 章 · 需求层</text>
+<text x="218" y="257" font-size="12.5" fill="#222">分时补能需求生成</text>
+<text x="514" y="246" font-size="10.5" fill="#555">活动链 + SOC 递推</text>
+<text x="514" y="261" font-size="10.5" fill="#555">渠道守恒 + 唯一事件去重</text>
+<path d="M350.0 300 L350.0 320" stroke="#59A14F" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<text x="358.0" y="314.0" font-size="10" fill="#666">作为输入</text>
+<rect x="200" y="320" width="300" height="84" rx="9" fill="#F1A340" fill-opacity="0.12" stroke="#F1A340" stroke-width="2"/>
+<rect x="200" y="320" width="6" height="84" rx="3" fill="#F1A340"/>
+<text x="218" y="342" font-size="12.5" font-weight="bold" fill="#F1A340">第 4 章 · 分区层</text>
+<text x="218" y="361" font-size="12.5" fill="#222">交通特征分区与</text>
+<text x="218" y="377" font-size="12.5" fill="#222">空间需求分配</text>
+<text x="514" y="350" font-size="10.5" fill="#555">加权聚类 + 邻接图</text>
+<text x="514" y="365" font-size="10.5" fill="#555">虚拟流保连通</text>
+<path d="M350.0 404 L350.0 424" stroke="#F1A340" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<text x="358.0" y="418.0" font-size="10" fill="#666">作为输入</text>
+<rect x="200" y="424" width="300" height="84" rx="9" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-width="2"/>
+<rect x="200" y="424" width="6" height="84" rx="3" fill="#C0392B"/>
+<text x="218" y="446" font-size="12.5" font-weight="bold" fill="#C0392B">第 5 章 · 规划层</text>
+<text x="218" y="465" font-size="12.5" fill="#222">公共充电站选址</text>
+<text x="218" y="481" font-size="12.5" fill="#222">与容量配置</text>
+<text x="514" y="454" font-size="10.5" fill="#555">多期 MILP：站址/整机/枪口</text>
+<text x="514" y="469" font-size="10.5" fill="#555">扩容/投运年 + 配电约束</text>
+<path d="M350.0 508 L350.0 528" stroke="#C0392B" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<text x="358.0" y="522.0" font-size="10" fill="#666">作为输入</text>
+<rect x="200" y="528" width="300" height="84" rx="9" fill="#8E6FBF" fill-opacity="0.12" stroke="#8E6FBF" stroke-width="2"/>
+<rect x="200" y="528" width="6" height="84" rx="3" fill="#8E6FBF"/>
+<text x="218" y="550" font-size="12.5" font-weight="bold" fill="#8E6FBF">第 6 章 · 评价层</text>
+<text x="218" y="569" font-size="12.5" fill="#222">服务性能与</text>
+<text x="218" y="585" font-size="12.5" fill="#222">全生命周期经济评价</text>
+<text x="514" y="558" font-size="10.5" fill="#555">M/M/c—Erlang C 排队</text>
+<text x="514" y="573" font-size="10.5" fill="#555">现金流 / 净现值</text>
+<path d="M500 570.0 L628 570.0 L628 154.0 L500 154.0" stroke="#8E6FBF" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#ar)"/>
+<text x="634" y="320.0" font-size="10.5" fill="#8E6FBF" transform="rotate(90 634 320.0)">结果反馈·校准投资与服务约束</text>
+<rect x="200" y="634" width="300" height="62" rx="9" fill="#f0f0f0" stroke="#555" stroke-width="2"/>
+<text x="216" y="658" font-size="12.5" font-weight="bold" fill="#333">第 7 章 · 莫斯科应用（18 min 主情景）</text>
+<text x="216" y="678" font-size="11.5" fill="#222">199 站 · 347 台整机 · 694 枪口 · 2,082 MRUB · 服务率 98.19%</text>
+<path d="M350.0 612 L350.0 634" stroke="#555" stroke-width="2.2" fill="none" marker-end="url(#ar)"/>
+<text x="358.0" y="627.0" font-size="10" fill="#666">代入参数</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#777"/></marker></defs>
+<text x="590.0" y="744" font-size="10.5" text-anchor="middle" fill="#777">五层模型链：前一层的输出即后一层的输入，评价结果反馈校准规划约束</text>
+</svg>

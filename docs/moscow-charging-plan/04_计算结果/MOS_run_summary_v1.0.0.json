@@ -1,0 +1,46 @@
+{
+  "asof": "20261014",
+  "version": "v1.0.0",
+  "input_check": {
+    "private_MWh_d": 41.369,
+    "taxi_MWh_d": 50.211,
+    "paper": {
+      "private": 41.369,
+      "taxi": 50.211
+    }
+  },
+  "stations": 72,
+  "units": 373,
+  "ports": 746,
+  "nameplate_kW": 55950.0,
+  "network_utilization": 0.068161,
+  "station_util_median": 0.068113,
+  "low_util_stations": 10,
+  "demand_conservation": {
+    "total_MWh_d": 91.58,
+    "served_MWh_d": 91.526884,
+    "unserved_access_MWh_d": 0.053116,
+    "unmet_grid_MWh_d": 0.0,
+    "served_pct": 0.99942
+  },
+  "capacity": {
+    "units_demand_raw": 373,
+    "units_final": 373,
+    "stations_cap_limited": 0
+  },
+  "grid": {
+    "ps_count": 138,
+    "available_MVA": 4904.3,
+    "green_MVA": 4350.8,
+    "status_built": {
+      "yellow": 11,
+      "green": 61
+    }
+  },
+  "caveats": [
+    "欧氏3km可达性代理（D级，非真实路时）",
+    "出租按人口分配（应为公共建筑楼面，D级）",
+    "慢充未单独优化",
+    "PEAK_SHARE=0.25 与 UTIL_TARGET=0.15 为论文口径引用（需原文核对）"
+  ]
+}
