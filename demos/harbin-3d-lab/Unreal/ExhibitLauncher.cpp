@@ -10,6 +10,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR arguments, int) {
     root.resize(root.find_last_of(L"\\/"));
     const std::wstring game = root + L"\\HarbinCharge\\Binaries\\Win64\\HarbinCharge.exe";
     std::wstring command = L"\"" + game + L"\" " + arguments;
+    if(GetFileAttributesW((root+L"\\Computation\\output\\adapter-provenance.json").c_str())!=INVALID_FILE_ATTRIBUTES)command+=L" -LabMoscow";
     STARTUPINFOW startup{}; startup.cb = sizeof(startup);
     PROCESS_INFORMATION child{};
     if (!CreateProcessW(game.c_str(), command.data(), nullptr, nullptr, FALSE, 0,

@@ -54,6 +54,77 @@ if not unreal.EditorAssetLibrary.does_asset_exist('/Game/Materials/M_Studio'):
     unreal.MaterialEditingLibrary.connect_material_property(multiply,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
     unreal.MaterialEditingLibrary.recompile_material(surface)
     unreal.EditorAssetLibrary.save_asset('/Game/Materials/M_Studio')
+surface=unreal.EditorAssetLibrary.load_asset('/Game/Materials/M_Studio')
+if not surface.get_editor_property('used_with_spline_meshes'):
+    surface.set_editor_property('used_with_spline_meshes',True)
+    unreal.MaterialEditingLibrary.recompile_material(surface)
+    unreal.EditorAssetLibrary.save_asset('/Game/Materials/M_Studio')
+# Station surfaces separate painted metal, glass and rubber from the city
+# sandtable. Ground grain is world-space and remains separate from car paint.
+for station_name,ground in [('M_Station',False),('M_StationGround',True)]:
+    station_path='/Game/Materials/'+station_name
+    if unreal.EditorAssetLibrary.does_asset_exist(station_path):
+        continue
+    station=tools.create_asset(station_name,'/Game/Materials',unreal.Material,unreal.MaterialFactoryNew())
+    station.set_editor_property('two_sided',True)
+    station.set_editor_property('used_with_instanced_static_meshes',True)
+    station.set_editor_property('used_with_spline_meshes',True)
+    tint=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionVectorParameter,-700,0)
+    tint.set_editor_property('parameter_name','Tint')
+    tint.set_editor_property('default_value',unreal.LinearColor(.25,.30,.35,1))
+    base=tint
+    if ground:
+        position=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionWorldPosition,-1000,-320)
+        noise=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionNoise,-780,-320)
+        # Engine ENoiseFunction value 2 is Fast Gradient / 3D Texture.
+        noise.set_editor_property('noise_function',unreal.NoiseFunction.cast(2))
+        noise.set_editor_property('quality',1)
+        noise.set_editor_property('levels',1)
+        noise.set_editor_property('scale',.12)
+        noise.set_editor_property('output_min',-.5)
+        noise.set_editor_property('output_max',.5)
+        unreal.MaterialEditingLibrary.connect_material_expressions(position,'',noise,'Position')
+        amount=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionScalarParameter,-780,-160)
+        amount.set_editor_property('parameter_name','GrainAmount')
+        amount.set_editor_property('default_value',.35)
+        strength=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionMultiply,-520,-240)
+        unreal.MaterialEditingLibrary.connect_material_expressions(noise,'',strength,'A')
+        unreal.MaterialEditingLibrary.connect_material_expressions(amount,'',strength,'B')
+        variation=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionAdd,-300,-160)
+        variation.set_editor_property('const_b',1.)
+        unreal.MaterialEditingLibrary.connect_material_expressions(strength,'',variation,'A')
+        base=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionMultiply,-80,0)
+        unreal.MaterialEditingLibrary.connect_material_expressions(tint,'',base,'A')
+        unreal.MaterialEditingLibrary.connect_material_expressions(variation,'',base,'B')
+    unreal.MaterialEditingLibrary.connect_material_property(base,'',unreal.MaterialProperty.MP_BASE_COLOR)
+    for name,value,y,prop in [('Roughness',.62,120,unreal.MaterialProperty.MP_ROUGHNESS),('Metallic',.10,220,unreal.MaterialProperty.MP_METALLIC)]:
+        param=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionScalarParameter,-700,y)
+        param.set_editor_property('parameter_name',name)
+        param.set_editor_property('default_value',value)
+        unreal.MaterialEditingLibrary.connect_material_property(param,'',prop)
+    glow=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionScalarParameter,-700,320)
+    glow.set_editor_property('parameter_name','Glow')
+    glow.set_editor_property('default_value',.015)
+    emissive=unreal.MaterialEditingLibrary.create_material_expression(station,unreal.MaterialExpressionMultiply,-260,280)
+    unreal.MaterialEditingLibrary.connect_material_expressions(tint,'',emissive,'A')
+    unreal.MaterialEditingLibrary.connect_material_expressions(glow,'',emissive,'B')
+    unreal.MaterialEditingLibrary.connect_material_property(emissive,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    unreal.MaterialEditingLibrary.recompile_material(station)
+    unreal.EditorAssetLibrary.save_asset(station_path)
+unreal.EditorAssetLibrary.make_directory('/Game/Textures')
+if not unreal.EditorAssetLibrary.does_asset_exist('/Game/Textures/T_StationDaylight'):
+    daylight=unreal.EditorAssetLibrary.load_asset('/Engine/MapTemplates/Sky/DaylightAmbientCubemap')
+    tools.duplicate_asset('T_StationDaylight','/Game/Textures',daylight)
+    unreal.EditorAssetLibrary.save_asset('/Game/Textures/T_StationDaylight')
+if not unreal.EditorAssetLibrary.does_asset_exist('/Game/Materials/M_InteriorText'):
+    original=unreal.EditorAssetLibrary.load_asset('/Engine/EngineMaterials/DefaultTextMaterialOpaque')
+    text_surface=tools.duplicate_asset('M_InteriorText','/Game/Materials',original)
+    text_surface.set_editor_property('shading_model',unreal.MaterialShadingModel.MSM_UNLIT)
+    text_color=unreal.MaterialEditingLibrary.get_material_property_input_node(text_surface,unreal.MaterialProperty.MP_BASE_COLOR)
+    if text_color:
+        unreal.MaterialEditingLibrary.connect_material_property(text_color,'',unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    unreal.MaterialEditingLibrary.recompile_material(text_surface)
+    unreal.EditorAssetLibrary.save_asset('/Game/Materials/M_InteriorText')
 unreal.EditorAssetLibrary.make_directory('/Game/Maps')
 if not unreal.EditorAssetLibrary.does_asset_exist('/Game/Maps/Harbin'):
     editor=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

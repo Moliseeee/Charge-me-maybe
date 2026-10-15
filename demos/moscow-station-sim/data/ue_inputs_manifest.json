@@ -1,0 +1,50 @@
+{
+  "schema": "mos-ue5-inputs-1",
+  "files": [
+    {
+      "name": "scene.json",
+      "bytes": 11410049,
+      "sha256": "c7eb730c67f9140b8613f284f00b57998027023376a44e086446daa53ab14fde"
+    },
+    {
+      "name": "station_placements.json",
+      "bytes": 523723,
+      "sha256": "a30b230a9096944f6451e0b4cdd425dcfbab8cbdb26b40d66a409067dc87eea4"
+    },
+    {
+      "name": "adapter-provenance.json",
+      "bytes": 431,
+      "sha256": "9384a064da4c6f7726506e69f246a0106d22ddb52c1797d935369067c1814f9c"
+    },
+    {
+      "name": "mos_case.json",
+      "bytes": 887124,
+      "sha256": "8272f52e0719c983746d903df90f027b9c4aa45e00ee3fad47d774d95031ac1e"
+    },
+    {
+      "name": "engine-source.py",
+      "bytes": 23369,
+      "sha256": "e0659839bf819ad186a0e0f863dd4a4abbf6e5dbc95c07e79044b66b340f3edc"
+    },
+    {
+      "name": "replay_baseline_root.json",
+      "bytes": 5792619,
+      "sha256": "ee84159185b81921e0d6d5f14cc5b4e5968d34f9f3ff7091019597f5569b3d40"
+    },
+    {
+      "name": "replay_peak_fixed_root.json",
+      "bytes": 7470592,
+      "sha256": "4a5e0ba45fc43efe6e7c6bd2606bc93b4c0000fa2439062a29b4c59d78336f2e"
+    },
+    {
+      "name": "replay_peak_balanced_root.json",
+      "bytes": 7554285,
+      "sha256": "ac60a9b83a46ab8d0d11fadcb75a010e4bd8be16f3703c3386aff06c3188eeaa"
+    },
+    {
+      "name": "replay_outage_root.json",
+      "bytes": 5794390,
+      "sha256": "66b0f104e0851e88df4e6ef576852fc205fbf18432e5a1c7faf60722da854b66"
+    }
+  ]
+}
