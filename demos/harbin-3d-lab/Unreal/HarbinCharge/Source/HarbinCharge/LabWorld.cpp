@@ -745,7 +745,7 @@ void ALabWorld::Tick(float Dt) {
     }
     if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))){
         MoscowTestElapsed+=Dt;
-        if(MoscowTestElapsed>4){MoscowTestElapsed=0;int32 Stage=MoscowTestStage++;
+        if(MoscowTestElapsed>(FParse::Param(FCommandLine::Get(),TEXT("LabQuickQA"))?2.5f:4.f)){MoscowTestElapsed=0;int32 Stage=MoscowTestStage++;
             if(Stage==0){Playing=false;Action(TEXT("overview"));SetMinute(1110);}
             if(Stage==1)SaveStationEvidence(TEXT("mos-overview"));
             if(Stage==2)OpenStation(TEXT("s23"));
@@ -765,7 +765,15 @@ void ALabWorld::Tick(float Dt) {
             if(Stage==16)SaveStationEvidence(TEXT("mos-baseline"));
             if(Stage==17){Plan=TEXT("peak_fixed");RequestReplay();SetMinute(1110);OpenStation(TEXT("s23"));}
             if(Stage==18){SaveStationEvidence(TEXT("mos-final"));UE_LOG(LogTemp,Display,TEXT("Moscow native QA complete"));}
-            if(Stage==19)FPlatformMisc::RequestExit(false);
+            if(Stage==19){if(!FParse::Param(FCommandLine::Get(),TEXT("LabLiquidQA")))FPlatformMisc::RequestExit(false);else ClickLabInterface(GetWorld(),TEXT("speed"));}
+            if(Stage==20)HoverLabInterface(GetWorld(),TEXT("play"));
+            if(Stage==21)SaveStationEvidence(TEXT("mos-glass-hover"));
+            if(Stage==22)ClickLabInterface(GetWorld(),TEXT("play"));
+            if(Stage==23)SaveStationEvidence(TEXT("mos-glass-playing"));
+            if(Stage==24)ClickLabInterface(GetWorld(),TEXT("play"));
+            if(Stage==25)DragLabInterface(GetWorld(),TEXT("replay:progress"),.75f);
+            if(Stage==26)SaveStationEvidence(TEXT("mos-glass-seek"));
+            if(Stage==27)FPlatformMisc::RequestExit(false);
         }
     }
     if(FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))){

@@ -2,11 +2,13 @@
 #include "LabWorld.h"
 #include "LabEvent.h"
 #include "LabStationInterior.h"
+#include "LabGlassRenderer.h"
 #include "Components/PrimitiveComponent.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Framework/Application/SlateUser.h"
 #include "Input/Events.h"
 #include "Layout/WidgetPath.h"
 #include "Widgets/SWindow.h"
@@ -38,7 +40,7 @@
 
 namespace LabUI {
 FLinearColor C(uint32 H) {return FLinearColor::FromSRGBColor(FColor((H>>16)&255,(H>>8)&255,H&255));}
-const FLinearColor Ink=C(0xE4E7E6),Muted=C(0x969F9F),Mint=C(0xB8CDCC),Gold=C(0xCDB28A);
+const FLinearColor Ink=C(0xE4E7E6),Muted=C(0xAFBAC5),Mint=C(0xB8CDCC),Gold=C(0xCDB28A);
 FLinearColor Region(int R){const uint32 Colors[]={0x74A6B8,0x829ED0,0xAD9FC8};return C(Colors[FMath::Clamp(R,0,2)]);}
 // A readable 720p canvas. Higher resolutions scale the same hierarchy up.
 constexpr float HeaderHeight=76.f,PanelTop=90.f,NavigationWidth=0.f,NavigationHeight=0.f,DirectoryWidth=232.f,DetailsWidth=264.f;
@@ -113,6 +115,7 @@ bool PaintHoverTooltip(FSlateWindowElementList& Out,int Layer,const FGeometry&G,
 // Blur the scene first, then paint the tint and highlights above it. Painting
 // an opaque button before SBackgroundBlur would only blur its own flat fill.
 bool OpaqueUI(){static const bool Value=FParse::Param(FCommandLine::Get(),TEXT("LabOpaqueUI"));return Value;}
+bool LegacyGlass(){static const bool Value=FParse::Param(FCommandLine::Get(),TEXT("LabLegacyGlass"));return Value;}
 class SGlassTint : public SLeafWidget {
 public:
     SLATE_BEGIN_ARGS(SGlassTint):_Radius(7.f){} SLATE_ATTRIBUTE(FLinearColor,Fill) SLATE_ATTRIBUTE(FLinearColor,Edge) SLATE_ARGUMENT(float,Radius) SLATE_END_ARGS()
@@ -126,31 +129,64 @@ public:
 private:TAttribute<FLinearColor> Fill,Edge;float Radius=7.f;
 };
 
+class SLiquidSurface : public SLeafWidget {
+public:
+    SLATE_BEGIN_ARGS(SLiquidSurface):_Panel(false),_Quiet(false){} SLATE_ARGUMENT(bool,Panel) SLATE_ARGUMENT(bool,Quiet) SLATE_ATTRIBUTE(float,Hover) SLATE_ATTRIBUTE(float,Press) SLATE_ATTRIBUTE(bool,Selected) SLATE_ATTRIBUTE(FVector2D,Pointer) SLATE_END_ARGS()
+    void Construct(const FArguments&A){Quiet=A._Quiet;Pointer=A._Pointer;Panel=A._Panel;Hover=A._Hover;Press=A._Press;Selected=A._Selected;Drawer=MakeLabGlassDrawer();SetCanTick(true);SetVisibility(EVisibility::HitTestInvisible);}
+    virtual FVector2D ComputeDesiredSize(float)const override{return FVector2D::ZeroVector;}
+    virtual void Tick(const FGeometry&G,double Time,float Dt)override{SLeafWidget::Tick(G,Time,Dt);Invalidate(EInvalidateWidgetReason::Paint);}
+    virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool E)const override{
+        FSlateRect Bounds=G.GetRenderBoundingRect(),Clip=R;
+        const auto ActiveClip=O.GetClippingManager().GetActiveClippingState();
+        if(ActiveClip.IsSet()&&ActiveClip->ScissorRect.IsSet()){const auto B=ActiveClip->ScissorRect->GetBoundingBox();Clip=FSlateRect(FMath::Max(Clip.Left,B.Left),FMath::Max(Clip.Top,B.Top),FMath::Min(Clip.Right,B.Right),FMath::Min(Clip.Bottom,B.Bottom));}
+        if(!FSlateRect::DoRectanglesIntersect(Bounds,Clip))return L;
+        const float Opacity=Quiet?FMath::Max(Selected.Get(false)?1.f:0.f,Hover.Get(0)):1.f;if(Opacity<.01f)return L;
+        if(OpaqueUI()||!FPlatformMisc::SupportsBackbufferSampling()){
+            Surface(O,L,G,{0,0},G.GetLocalSize(),C(0x20272F),C(0x9AA4B0).CopyWithNewOpacity(.25f),Panel?22:15,.7f);return L;
+        }
+        FLabGlassPaint P;P.Rect=FVector4f(Bounds.Left,Bounds.Top,Bounds.Right,Bounds.Bottom);P.Clip=FVector4f(Clip.Left,Clip.Top,Clip.Right,Clip.Bottom);
+        P.Pointer=FVector2f(G.LocalToAbsolute(Pointer.Get(FVector2D::ZeroVector)));P.Scale=G.GetAccumulatedLayoutTransform().GetScale();
+        P.Hover=Hover.Get(0);P.Press=Press.Get(0);P.Selected=Selected.Get(false)?1.f:0.f;P.Panel=Panel;P.Opacity=Opacity;P.Refraction=!FParse::Param(FCommandLine::Get(),TEXT("LabNoLensing"));
+        UpdateLabGlassDrawer(Drawer.ToSharedRef(),P);FSlateDrawElement::MakeCustom(O,L,Drawer);return L;
+    }
+private:bool Panel=false,Quiet=false;TAttribute<float> Hover,Press;TAttribute<FVector2D> Pointer;TAttribute<bool> Selected;TSharedPtr<ICustomSlateElement,ESPMode::ThreadSafe> Drawer;
+};
+
 class SFlatButton : public SButton {
 public:
-    SLATE_BEGIN_ARGS(SFlatButton):_Size(12){} SLATE_ATTRIBUTE(FText,Caption) SLATE_ATTRIBUTE(bool,Selected)
-        SLATE_ARGUMENT(float,Size) SLATE_EVENT(FOnClicked,OnClicked) SLATE_END_ARGS()
+    SLATE_BEGIN_ARGS(SFlatButton):_Size(12),_Quiet(false),_Row(false){} SLATE_ATTRIBUTE(FText,Caption) SLATE_ATTRIBUTE(bool,Selected)
+        SLATE_ARGUMENT(float,Size) SLATE_ARGUMENT(bool,Quiet) SLATE_ARGUMENT(bool,Row) SLATE_EVENT(FOnClicked,OnClicked) SLATE_END_ARGS()
     void Construct(const FArguments&A){
-        Selected=A._Selected;SetCanTick(true);
+        Selected=A._Selected;Quiet=A._Quiet;SetCanTick(true);
         Blank.SetNormal(FSlateNoResource()).SetHovered(FSlateNoResource()).SetPressed(FSlateNoResource()).SetDisabled(FSlateNoResource())
             .SetNormalPadding(FMargin(0)).SetPressedPadding(FMargin(0));
         Fallback=FSlateRoundedBoxBrush(C(0x29343C),7.f);
+        TSharedRef<SWidget> Skin=LegacyGlass()?StaticCastSharedRef<SWidget>(SNew(SOverlay)
+            +SOverlay::Slot()[SNew(SBackgroundBlur).Padding(0).bApplyAlphaToBlur(false).BlurStrength(OpaqueUI()?0.f:3.f).BlurRadius(TOptional<int32>(5)).CornerRadius(FVector4(7,7,7,7)).LowQualityFallbackBrush(&Fallback)]
+            +SOverlay::Slot()[SNew(SGlassTint).Radius(7).Fill_Lambda([this]{return GlassFill();}).Edge_Lambda([this]{return GlassEdge();})]):
+            StaticCastSharedRef<SWidget>(SNew(SLiquidSurface).Quiet(Quiet).Hover_Lambda([this]{return HoverAmount;}).Press_Lambda([this]{return PressAmount;}).Selected(Selected).Pointer_Lambda([this]{return PointerPosition;}));
         SButton::Construct(SButton::FArguments().ButtonStyle(&Blank).IsFocusable(false).ContentPadding(FMargin(0))
             .HAlign(HAlign_Fill).VAlign(VAlign_Fill).OnClicked(A._OnClicked)
             [SNew(SOverlay)
-                +SOverlay::Slot()[SNew(SBackgroundBlur).Padding(0).bApplyAlphaToBlur(false).BlurStrength(OpaqueUI()?0.f:3.f).BlurRadius(TOptional<int32>(5)).CornerRadius(FVector4(7,7,7,7)).LowQualityFallbackBrush(&Fallback)]
-                +SOverlay::Slot()[SNew(SGlassTint).Radius(7).Fill_Lambda([this]{return GlassFill();}).Edge_Lambda([this]{return GlassEdge();})]
-                +SOverlay::Slot().Padding(FMargin(7,3)).HAlign(HAlign_Center).VAlign(VAlign_Center)
+                +SOverlay::Slot()[Skin]
+                +SOverlay::Slot().Padding(FMargin(A._Row?10:7,3)).HAlign(A._Row?HAlign_Left:HAlign_Center).VAlign(VAlign_Center)
                     [SNew(STextBlock).Text(A._Caption).Font(Font(A._Size)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+                        .ShadowOffset(FVector2D(0,1)).ShadowColorAndOpacity(FLinearColor(0,0,0,.6f))
                         .ColorAndOpacity_Lambda([this]{return IsEnabled()?Ink:Muted.CopyWithNewOpacity(.45f);})]]);
+        // SButton/SBorder initialization can disable ticking. The glass hover
+        // interpolation needs it enabled after the base widget is constructed.
+        SetCanTick(true);
     }
+    float GlassHoverAmount()const{return HoverAmount;}
+    virtual FReply OnMouseMove(const FGeometry&G,const FPointerEvent&E)override{PointerPosition=G.AbsoluteToLocal(E.GetScreenSpacePosition());return SButton::OnMouseMove(G,E);}
     virtual void Tick(const FGeometry&G,double Time,float Dt)override{
         SButton::Tick(G,Time,Dt);
+        HoverAmount=FMath::FInterpTo(HoverAmount,IsHovered()&&IsEnabled()?1.f:0.f,Dt,13.f);PressAmount=FMath::FInterpTo(PressAmount,IsPressed()&&IsEnabled()?1.f:0.f,Dt,20.f);
         const int32 State=(Selected.Get()?1:0)|(IsHovered()?2:0)|(IsPressed()?4:0)|(IsEnabled()?8:0);
         if(State!=LastVisualState){LastVisualState=State;Invalidate(EInvalidateWidgetReason::Paint);}
     }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool Enabled)const override{
-        Surface(O,L,G,{0,2},G.GetLocalSize(),FLinearColor(0,0,0,.12f),FLinearColor::Transparent,7.f,0.f);
+        if(!Quiet||Selected.Get()||HoverAmount>.01f)Surface(O,L,G,{0,2},G.GetLocalSize(),FLinearColor(0,0,0,.12f),FLinearColor::Transparent,FMath::Min(15.f,G.GetLocalSize().Y*.5f),0.f);
         return SButton::OnPaint(A,G,R,O,L+1,W,Enabled);
     }
 private:
@@ -160,20 +196,22 @@ private:
         return C(Color).CopyWithNewOpacity(OpaqueUI()?1.f:IsPressed()?.82f:IsHovered()?.66f:Selected.Get()?.72f:.48f);
     }
     FLinearColor GlassEdge()const{return C(Selected.Get()?0xA3C6D4:0xBED2DF).CopyWithNewOpacity(!IsEnabled()?.08f:IsHovered()?.48f:Selected.Get()?.48f:.19f);}
-    FButtonStyle Blank;FSlateRoundedBoxBrush Fallback=FSlateRoundedBoxBrush(FLinearColor::Black,7.f);TAttribute<bool> Selected;int32 LastVisualState=-1;
+    FButtonStyle Blank;FSlateRoundedBoxBrush Fallback=FSlateRoundedBoxBrush(FLinearColor::Black,7.f);TAttribute<bool> Selected;int32 LastVisualState=-1;float HoverAmount=0,PressAmount=0;FVector2D PointerPosition=FVector2D::ZeroVector;bool Quiet=false;
 };
 
 class SInstrumentPanel : public SCompoundWidget {
 public:
     SLATE_BEGIN_ARGS(SInstrumentPanel):_Padding(16){} SLATE_DEFAULT_SLOT(FArguments,Content) SLATE_ARGUMENT(FMargin,Padding) SLATE_END_ARGS()
     void Construct(const FArguments&A){
-        ChildSlot[SNew(SOverlay)
+        TSharedRef<SWidget> Skin=LegacyGlass()?StaticCastSharedRef<SWidget>(SNew(SOverlay)
             +SOverlay::Slot()[SNew(SBackgroundBlur).Padding(0).bApplyAlphaToBlur(false).BlurStrength(OpaqueUI()?0.f:7.f).BlurRadius(TOptional<int32>(9)).CornerRadius(FVector4(9,9,9,9)).LowQualityFallbackBrush(&Fallback)]
-            +SOverlay::Slot()[SNew(SGlassTint).Radius(9).Fill(C(0x17232C).CopyWithNewOpacity(OpaqueUI()?1.f:.78f)).Edge(C(0xB5CDDC).CopyWithNewOpacity(.18f))]
+            +SOverlay::Slot()[SNew(SGlassTint).Radius(9).Fill(C(0x17232C).CopyWithNewOpacity(OpaqueUI()?1.f:.78f)).Edge(C(0xB5CDDC).CopyWithNewOpacity(.18f))]):StaticCastSharedRef<SWidget>(SNew(SLiquidSurface).Panel(true));
+        ChildSlot[SNew(SOverlay)
+            +SOverlay::Slot()[Skin]
             +SOverlay::Slot().Padding(A._Padding)[A._Content.Widget]];
     }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool E)const override{
-        auto S=G.GetLocalSize();Surface(O,L,G,{0,3},S,C(0x000000).CopyWithNewOpacity(.18f),FLinearColor::Transparent,8.f,0.f);
+        auto S=G.GetLocalSize();Surface(O,L,G,{0,3},S,C(0x000000).CopyWithNewOpacity(.18f),FLinearColor::Transparent,LegacyGlass()?8.f:22.f,0.f);
         return SCompoundWidget::OnPaint(A,G,R,O,L+1,W,E);
     }
 private:FSlateRoundedBoxBrush Fallback=FSlateRoundedBoxBrush(C(0x17232C),9.f);
@@ -387,7 +425,7 @@ public:
         Evidence->SetArrayField(TEXT("inspector"),RectJson(InspectorRect(Design)));
         Evidence->SetArrayField(TEXT("left"),RectJson(DirectoryRect(Design)));
         Evidence->SetArrayField(TEXT("right"),RectJson(InspectorRect(Design)));
-        Evidence->SetStringField(TEXT("layout_variant"),TEXT("permanent-perimeter"));Evidence->SetStringField(TEXT("surface_material"),OpaqueUI()?TEXT("opaque-diagnostic"):TEXT("dark-frosted-glass"));Evidence->SetStringField(TEXT("ui_module"),InterfaceState?InterfaceState->Module:TEXT("scene"));
+        Evidence->SetStringField(TEXT("layout_variant"),TEXT("permanent-perimeter"));Evidence->SetStringField(TEXT("surface_material"),OpaqueUI()?TEXT("opaque-diagnostic"):LegacyGlass()?TEXT("dark-frosted-glass"):TEXT("liquid-lens-custom"));Evidence->SetStringField(TEXT("ui_module"),InterfaceState?InterfaceState->Module:TEXT("scene"));
         Evidence->SetBoolField(TEXT("directory_open"),Directory);Evidence->SetBoolField(TEXT("inspector_visible"),Inspector);
         if(InterfaceState){Evidence->SetBoolField(TEXT("layers_open"),InterfaceState->LayersOpen);Evidence->SetBoolField(TEXT("camera_open"),InterfaceState->CameraOpen);Evidence->SetArrayField(TEXT("controls"),InterfaceState->Controls);}
         Evidence->SetArrayField(TEXT("timeline"),RectJson(PlayerRect(Design)));Evidence->SetArrayField(TEXT("player"),RectJson(PlayerRect(Design)));
@@ -863,8 +901,20 @@ public:
         FSlateRect TargetRect;if(Key.StartsWith(TEXT("label:"))&&MapLayer->ObjectLabelRect(Key.Mid(6),TargetRect)){}else{const auto&G=Target->GetCachedGeometry();const auto A=Canvas.AbsoluteToLocal(G.LocalToAbsolute(FVector2D::ZeroVector)),B=Canvas.AbsoluteToLocal(G.LocalToAbsolute(G.GetLocalSize()));TargetRect=FSlateRect(A.X,A.Y,B.X,B.Y);}
         TArray<TSharedPtr<FJsonValue>> Rect;for(float N:{TargetRect.Left,TargetRect.Top,TargetRect.Right,TargetRect.Bottom})Rect.Add(MakeShared<FJsonValueNumber>(N));Evidence->SetArrayField(TEXT("target_rect"),Rect);
         if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"))){Window->BringToFront(true);App.SetCursorPos(Position);}const TSet<FKey> Released;
-        const FPointerEvent Move(App.GetUserIndexForMouse(),FSlateApplication::CursorPointerIndex,Position,Before,Released,EKeys::Invalid,0,FModifierKeysState());
-        Evidence->SetBoolField(TEXT("move_handled"),App.ProcessMouseMoveEvent(Move,false));Evidence->SetBoolField(TEXT("dispatched"),true);return true;
+        bool Handled=false;
+        if(FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"))){
+            // A virtual Slate user keeps its own pointer position; it does not
+            // move the user's OS cursor or get reset by hardware cursor polling.
+            if(!AcceptanceUser)AcceptanceUser=App.FindOrCreateVirtualUser(10);
+            const int32 User=AcceptanceUser->GetUserIndex();App.GetUser(User)->SetCursorPosition(Position);
+            const FPointerEvent Move(User,0,Position,Before,Released,EKeys::Invalid,0,FModifierKeysState());
+            const FWidgetPath Path=App.LocateWindowUnderMouse(Position,App.GetInteractiveTopLevelWindows(),false,User);
+            Handled=App.RoutePointerMoveEvent(Path,Move,false);
+        }else{
+            const FPointerEvent Move(App.GetUserIndexForMouse(),FSlateApplication::CursorPointerIndex,Position,Before,Released,EKeys::Invalid,0,FModifierKeysState());Handled=App.ProcessMouseMoveEvent(Move,false);
+        }
+        Evidence->SetBoolField(TEXT("hovered_after_event"),Target->IsHovered());Evidence->SetStringField(TEXT("target_type"),Target->GetType().ToString());
+        Evidence->SetBoolField(TEXT("move_handled"),Handled);Evidence->SetBoolField(TEXT("dispatched"),true);return true;
     }
     bool DragForAcceptance(UWorld* ExpectedWorld,const FString& Key,float Normalized){
         auto*L=Lab();if(!CaptureAcceptanceControls||!L||World.Get()!=ExpectedWorld||Key!=TEXT("replay:progress")||!ReplayProgress||L->Busy)return false;
@@ -893,6 +943,7 @@ private:
     FString LastSelection;
     FString DirectoryGroup=TEXT("sites");
     bool CaptureAcceptanceControls=false;
+    TSharedPtr<FSlateVirtualUserHandle> AcceptanceUser;
     TMap<FString,TArray<TWeakPtr<SWidget>>> Controls;
     TSharedPtr<SVerticalBox> InteriorBayList,InteriorVehicleList;
     FString InteriorBaySignature,InteriorVehicleSignature;
@@ -939,7 +990,7 @@ private:
         for(const auto&Entry:Controls)for(const auto&Weak:Entry.Value){auto Control=Weak.Pin();if(!Control||!Control->IsEnabled())continue;const FGeometry&G=Control->GetCachedGeometry();if(G.GetLocalSize().X<=0||G.GetLocalSize().Y<=0)continue;
             const FVector2D Position=G.LocalToAbsolute(G.GetLocalSize()*.5f);const FWidgetPath Path=App.LocateWindowUnderMouse(Position,App.GetInteractiveTopLevelWindows(),false,App.GetUserIndexForMouse());if(!Path.IsValid()||!Path.ContainsWidget(Control.Get()))continue;
             const FVector2D A=Canvas.AbsoluteToLocal(G.LocalToAbsolute(FVector2D::ZeroVector)),B=Canvas.AbsoluteToLocal(G.LocalToAbsolute(G.GetLocalSize()));
-            auto Record=MakeShared<FJsonObject>();Record->SetStringField(TEXT("key"),Entry.Key);TArray<TSharedPtr<FJsonValue>> Rect;for(double N:{A.X,A.Y,B.X,B.Y})Rect.Add(MakeShared<FJsonValueNumber>(N));Record->SetArrayField(TEXT("rect"),Rect);Record->SetBoolField(TEXT("enabled"),true);State->Controls.Add(MakeShared<FJsonValueObject>(Record));
+            auto Record=MakeShared<FJsonObject>();Record->SetStringField(TEXT("key"),Entry.Key);TArray<TSharedPtr<FJsonValue>> Rect;for(double N:{A.X,A.Y,B.X,B.Y})Rect.Add(MakeShared<FJsonValueNumber>(N));Record->SetArrayField(TEXT("rect"),Rect);Record->SetBoolField(TEXT("enabled"),true);Record->SetBoolField(TEXT("hovered"),Control->IsHovered());if(Entry.Key==TEXT("play"))Record->SetNumberField(TEXT("glass_hover"),StaticCastSharedPtr<SFlatButton>(Control)->GlassHoverAmount());State->Controls.Add(MakeShared<FJsonValueObject>(Record));
         }
     }
     void Add(float X,float Y,float W,float H,TSharedRef<SWidget> Widget){Root->AddSlot().Alignment(FVector2D(0,0)).Offset(FMargin(X,Y,W,H))[Widget];}
@@ -976,7 +1027,8 @@ private:
         return false;
     }
     TSharedRef<SWidget> Button(const FString& K,TFunction<FString()>Fn,float Height=36,float Size=12) {
-        auto Control=SNew(SFlatButton).Caption_Lambda([Fn]{return Txt(Fn());}).Selected_Lambda([this,K]{return Active(K);}).Size(Size)
+        const bool Row=K.StartsWith(TEXT("site:"))||K.StartsWith(TEXT("interior:charger:"))||K.StartsWith(TEXT("interior:vehicle:"));
+        auto Control=SNew(SFlatButton).Quiet(Row||K==TEXT("ui:scene")||K==TEXT("ui:analysis")||K==TEXT("ui:experiment")).Row(Row).Caption_Lambda([Fn]{return Txt(Fn());}).Selected_Lambda([this,K]{return Active(K);}).Size(Size)
             .ToolTipText(Txt(K.StartsWith(TEXT("site:"))?TEXT("已投运站点直接进入站内特写；未投运站点查看建设信息"):K==TEXT("grid")?TEXT("情景电气连接，虚线不代表实际电缆走向"):K==TEXT("traffic")?TEXT("当前小时或当日出发请求；线宽平方根映射，箭头仅表示流向"):TEXT("")))
             .IsEnabled_Lambda([this,K]{auto*L=Lab();if(!L)return false;if(K.StartsWith(TEXT("ui:")))return K!=TEXT("ui:related-vehicle")||!OccupantOfBay(SelectedInteriorBay()).IsEmpty();if(K==TEXT("cancel"))return L->Busy;
                 if(K==TEXT("interior:enter"))return !L->Busy&&L->SelectionKind==TEXT("site")&&L->SiteOperational(L->Selected)&&L->StationDetail.IsValid();

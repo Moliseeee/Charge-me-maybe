@@ -2,6 +2,6 @@
   "FileVersion": 3,
   "Category": "Simulation",
   "Description": "Harbin charging-network laboratory. Real OSM geometry, declared operating scenarios.",
-  "Modules": [{"Name":"HarbinCharge","Type":"Runtime","LoadingPhase":"Default"}],
+  "Modules": [{"Name":"HarbinCharge","Type":"Runtime","LoadingPhase":"PostConfigInit"}],
   "Plugins": [{"Name":"ProceduralMeshComponent","Enabled":true},{"Name":"PythonScriptPlugin","Enabled":true}]
 }

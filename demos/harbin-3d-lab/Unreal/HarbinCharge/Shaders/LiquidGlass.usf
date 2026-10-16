@@ -1,0 +1,76 @@
+#include "/Engine/Public/Platform.ush"
+Texture2D Background;
+Texture2D FrostedBackground;
+SamplerState BackgroundSampler;
+float4 GlassRect;
+float4 SampleRect;
+float4 GlassState;
+float4 GlassOptics;
+float2 Pointer;
+
+float3 SampleBackground(float2 pixel) {
+    return Background.SampleLevel(BackgroundSampler,(pixel-SampleRect.xy)*SampleRect.zw,0).rgb;
+}
+void MainPS(float4 position:SV_POSITION,out float4 output:SV_Target0) {
+    float2 pixel=position.xy;
+    float scale=GlassOptics.y;
+    float hover=GlassState.x,press=GlassState.y,selected=GlassState.z,panel=GlassState.w;
+    float2 halfSize=GlassRect.zw*.5;
+    float2 local=pixel-GlassRect.xy-halfSize;
+    // A lightly compressible rounded lens, rather than a flat translucent box.
+    halfSize-=press*.65*scale;
+    float radius=min(GlassOptics.x,min(halfSize.x,halfSize.y));
+    float2 q=abs(local)-(halfSize-radius);
+    float distance=length(max(q,0))+min(max(q.x,q.y),0)-radius;
+    float coverage=saturate(.5-distance/max(fwidth(distance),.65));
+    if(coverage<=0)discard;
+    float inside=max(-distance,0);
+    float2 normal;
+    if(max(q.x,q.y)>0)normal=normalize(max(q,0)+.0001)*sign(local);
+    else normal=q.x>q.y?float2(sign(local.x),0):float2(0,sign(local.y));
+    float band=exp(-inside/max(3.0*scale,radius*.42));
+    float lens=pow(band,1.25)*(5.5+2.5*hover+press)*scale*GlassOptics.z;
+    float2 refracted=pixel-normal*lens;
+    float scatter=lerp(.7,3.2,panel)*scale;
+    float3 color=SampleBackground(refracted)*.28;
+    color+=(SampleBackground(refracted+float2(scatter,0))+SampleBackground(refracted-float2(scatter,0))+SampleBackground(refracted+float2(0,scatter))+SampleBackground(refracted-float2(0,scatter)))*.12;
+    color+=(SampleBackground(refracted+scatter)+SampleBackground(refracted-scatter)+SampleBackground(refracted+float2(scatter,-scatter))+SampleBackground(refracted+float2(-scatter,scatter)))*.06;
+    if(panel>.5){
+        float3 frosted=FrostedBackground.SampleLevel(BackgroundSampler,(pixel-SampleRect.xy)*SampleRect.zw,0).rgb;
+        color=lerp(frosted,color,.035+band*.72);
+    }
+    float luminance=dot(color,float3(.2126,.7152,.0722));
+    // Remain dark, but let background color and texture describe the lens.
+    float veil=lerp(.11,.33,panel)+smoothstep(.2,.85,luminance)*lerp(.22,.29,panel);
+    color=lerp(color,float3(.025,.033,.043),veil);
+    color=lerp(color,float3(.22,.51,.85),selected*.11);
+    color+=float3(.055,.063,.076)*lerp(.42,.22,panel);
+    // Compress bright pavement rather than covering it with an opaque tint.
+    // Its structure and colors still pass through; white text remains distinct.
+    float adaptiveLuminance=dot(color,float3(.2126,.7152,.0722));
+    color/=1+2.8*adaptiveLuminance;
+    float rim=exp(-inside/max(.40*scale,.35));
+    float innerRim=exp(-abs(inside-1.35*scale)/max(.65*scale,.45));
+    float key=pow(saturate(dot(normal,normalize(float2(-.65,-.76)))*.5+.5),2.4);
+    float fill=pow(saturate(dot(normal,normalize(float2(.8,.6)))*.5+.5),3);
+    float2 pointerDelta=(pixel-Pointer)/max(GlassRect.w*.9,32*scale);
+    float pointerLight=exp(-dot(pointerDelta,pointerDelta)*2.3)*hover;
+    float specular=rim*(.035+.24*key+.08*fill+.16*pointerLight)+innerRim*(.008+.018*key);
+    color=lerp(color,float3(.88,.94,1),saturate(specular));
+    color+=pointerLight*.022+hover*.009-press*.012;
+    output=float4(color,coverage*GlassOptics.w);
+}
+
+Texture2D BlurInput;
+SamplerState BlurSampler;
+float4 FilterInfo;
+void BlurPS(float4 position:SV_POSITION,out float4 output:SV_Target0) {
+    float2 uv=position.xy*FilterInfo.xy;
+    float2 stepUV=FilterInfo.zw;
+    float3 color=BlurInput.SampleLevel(BlurSampler,uv,0).rgb*.2270270270;
+    const float weights[4]={.1945945946,.1216216216,.0540540541,.0162162162};
+    [unroll]for(int i=1;i<=4;++i){
+        color+=(BlurInput.SampleLevel(BlurSampler,uv+stepUV*i,0).rgb+BlurInput.SampleLevel(BlurSampler,uv-stepUV*i,0).rgb)*weights[i-1];
+    }
+    output=float4(color,1);
+}

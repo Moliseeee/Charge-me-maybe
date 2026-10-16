@@ -4,7 +4,7 @@ public class HarbinCharge : ModuleRules {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new string[] {
             "Core", "CoreUObject", "Engine", "InputCore", "Json", "JsonUtilities",
-            "HTTP", "Slate", "SlateCore", "ProceduralMeshComponent", "RenderCore"
+            "HTTP", "Slate", "SlateCore", "ProceduralMeshComponent", "RenderCore", "RHI"
         });
     }
 }
