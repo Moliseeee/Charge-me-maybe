@@ -628,6 +628,23 @@ void ALabWorld::DragMap(FVector2D FromViewport,FVector2D ToViewport){
     Focus=RenderFocus+(A-B);RenderFocus=Focus;Distance=RenderDistance;Yaw=RenderYaw;Pitch=RenderPitch;FollowBus=false;UpdateCamera();
 }
 void ALabWorld::UpdateFlowWindow() {
+    if(Moscow){
+        // Causal trailing window: future departures never appear. Amount is an
+        // exact request count; Strength is only the fading visual weight.
+        VisibleFlows.Reset();TMap<FString,int32> Index;
+        for(const auto& V:FlowRows){
+            const auto F=V->AsObject();const double Age=double(Minute)-F->GetNumberField(TEXT("start"));
+            if(Age<0||Age>=15)continue;
+            const FString Route=F->GetStringField(TEXT("route"));const float Amount=F->GetNumberField(TEXT("amount"));
+            int32* Existing=Index.Find(Route);
+            if(!Existing){FLabMapFlow Flow;Flow.Route=Route;Flow.Site=F->GetStringField(TEXT("site"));Flow.Origin=F->GetIntegerField(TEXT("origin"));
+                for(const auto& Z:Scene->GetArrayField(TEXT("zones")))if(Z->AsObject()->GetIntegerField(TEXT("id"))==Flow.Origin)Flow.Region=Z->AsObject()->GetIntegerField(TEXT("region"));
+                Index.Add(Route,VisibleFlows.Num());VisibleFlows.Add(Flow);Existing=Index.Find(Route);}
+            auto& Flow=VisibleFlows[*Existing];Flow.Amount+=Amount;Flow.Strength+=Amount*(1.f-float(Age)/15.f);
+        }
+        VisibleFlows.Sort([](const FLabMapFlow& A,const FLabMapFlow& B){return A.Strength==B.Strength?A.Route<B.Route:A.Strength>B.Strength;});
+        FlowClock=Minute*.15f;return;
+    }
     const int32 H=HeatDaily?(int32)(Minute/1440):(int32)(Minute/60);
     if(FlowSlot==H)return;FlowSlot=H;VisibleFlows.Reset();
     TMap<FString,int32> Index;
@@ -717,7 +734,7 @@ void ALabWorld::Tick(float Dt) {
     }
     VisualClock+=Dt;
     if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA")))VisualClock=FlowClock=0;
-    if(Playing&&!Busy)FlowClock+=Dt;
+    if(Playing&&!Busy&&!Moscow)FlowClock+=Dt;
     if(FollowBus)Focus=BusPosition();
     if(StationInterior&&InteriorFollowVehicle&&InteriorActor&&InteriorVehicleState(InteriorSelection)!=TEXT("已离场"))Focus=InteriorActor->VehicleFocus(InteriorSelection);
     if(CameraMoving){
@@ -751,6 +768,15 @@ void ALabWorld::Tick(float Dt) {
             if(Within>=90&&Within<130&&Within%5==0)SaveVisualEvidence(FString::Printf(TEXT("backdrop-%d-%02d"),Block,(Within-90)/5));
         }
         if(++BackdropFrame>=450){UE_LOG(LogTemp,Display,TEXT("Backdrop QA complete"));FPlatformMisc::RequestExit(false);}
+    }
+    if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabODQA"))){
+        MoscowTestElapsed+=Dt;
+        if(MoscowTestElapsed>2.5f){MoscowTestElapsed=0;const int32 Stage=MoscowTestStage++;
+            const float Times[]={0,360,540,1110,1111,900,1110,1440,1799,1110};
+            if(Stage<20){if(Stage%2==0){Playing=false;Action(TEXT("overview"));HeatDaily=Stage==18;SetMinute(Times[Stage/2]);}
+                else SaveStationEvidence(FString::Printf(TEXT("od-%02d"),Stage/2));}
+            else FPlatformMisc::RequestExit(false);
+        }
     }
     if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))){
         MoscowTestElapsed+=Dt;
@@ -1109,8 +1135,8 @@ void ALabWorld::SaveVisualEvidence(const FString& Name) {
     J->SetNumberField(TEXT("traffic_pulse"),TrafficPulse());
     TArray<TSharedPtr<FJsonValue>> Heat;for(int I=0;I<12;I++)Heat.Add(MakeShared<FJsonValueNumber>(HeatValue(I)));J->SetArrayField(TEXT("heat_values"),Heat);
     TArray<TSharedPtr<FJsonValue>> Flows;
-    for(const auto&F:VisibleFlows){auto V=MakeShared<FJsonObject>();V->SetStringField(TEXT("route"),F.Route);V->SetNumberField(TEXT("amount"),F.Amount);Flows.Add(MakeShared<FJsonValueObject>(V));}
-    J->SetArrayField(TEXT("map_flows"),Flows);
+    for(const auto&F:VisibleFlows){auto V=MakeShared<FJsonObject>();V->SetStringField(TEXT("route"),F.Route);V->SetNumberField(TEXT("amount"),F.Amount);V->SetNumberField(TEXT("strength"),F.Strength);Flows.Add(MakeShared<FJsonValueObject>(V));}
+    J->SetArrayField(TEXT("map_flows"),Flows);if(Moscow)J->SetNumberField(TEXT("od_window_minutes"),15);
     if(LayoutEvidence)J->SetObjectField(TEXT("layout"),LayoutEvidence);
     J->SetBoolField(TEXT("station_interior"),StationInterior);
     if(StationInterior&&StationDetail){

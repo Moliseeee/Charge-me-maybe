@@ -22,7 +22,7 @@ struct FLabInteriorMarker;
 struct FLabMapFlow {
     FString Route, Site;
     int32 Origin=0, Region=0;
-    float Amount=0;
+    float Amount=0, Strength=0;
 };
 
 UCLASS()
@@ -71,7 +71,7 @@ public:
     bool SiteOperational(const FString& Id) const;
     float SelectionPulse() const;
     float SelectionPhase() const { return FMath::Fmod(VisualClock/3.f,1.f); }
-    float TrafficPulse() const { return .5f+.5f*FMath::Sin(VisualClock*(2.f*PI/3.f)); }
+    float TrafficPulse() const { return .5f+.5f*FMath::Sin((Moscow?FlowClock:VisualClock)*(2.f*PI/3.f)); }
     float FlowAnimationTime() const { return FlowClock; }
     FString ConstructionSummary(const FString& Id) const;
     float ViewDistance() const { return RenderDistance; }

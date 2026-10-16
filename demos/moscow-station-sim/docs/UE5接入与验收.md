@@ -47,7 +47,7 @@
 ```powershell
 python demos/moscow-station-sim/restore_ue_inputs.py <UE工程根>/output
 pwsh -File <UE工程根>/scripts/build_moscow_runtime.ps1 -Python <Python路径>
-pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-EnergyFix-20261016-v2
+pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-Current
 ```
 
 `<UE工程根>` 指 `demos/harbin-3d-lab`；MSVC构建使用ASCII目录或目录联接，运行包路径支持中文。独立数据包的9份输入逐项SHA-256核对后恢复；已有不同文件会被保留并停止恢复。
@@ -86,3 +86,7 @@ pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -Pac
 - 原哈尔滨720p Refined的19视图回归来自上一接入版本。本轮四周界面在莫斯科模式验收，未重新全面验收原哈尔滨界面；原数据未改。
 
 本机短时原生验证不能证明异机兼容或长时间稳定；未将合成运行结果包装成实测精度、赛题全部内容完成或论文98.2%结论的独立验证。
+
+## OD时间显示
+
+莫斯科OD按仿真时间显示过去15分钟的已分配出发事件，未来事件不显示；线性淡出权重只用于视觉，请求计数仍为真实事件条数。固定5个加权请求达到最亮，避免低峰被逐帧归一化成高峰。总览仅取强度最高80条，选择站点可查看其相关连线；不是全部交通流量或道路行驶路径。来源条形图使用该15分钟窗口计数，热力和统计卡片保留所选小时/日范围。暂停、跳转、倒放均由同一Minute重建。`-LabODQA`检查不同时间、无需求尾段、回退与日统计开关。

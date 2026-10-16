@@ -489,6 +489,7 @@ public:
         TMap<FString,FEdge> RegionEdges;
         auto PointKey=[](FVector P){return FString::Printf(TEXT("%d,%d"),FMath::RoundToInt(P.X),FMath::RoundToInt(P.Y));};
         TArray<FSlateRect> LabelRects;
+        if(L->Moscow&&L->TrafficVisible)LabelRects.Add(FSlateRect(MapRect.Left+8,MapRect.Top+8,MapRect.Left+318,MapRect.Top+36));
         if(L->BoundariesVisible)for(const auto& V:L->Scene->GetArrayField(TEXT("zones"))) {
             auto Z=V->AsObject();int R=Z->GetIntegerField(TEXT("region")),Id=Z->GetIntegerField(TEXT("id"));
             bool Focus=L->SelectionKind==TEXT("cell")?L->Cell==Id:L->SelectionKind==TEXT("region")&&L->Region==R;TArray<FVector2D>P;
@@ -544,21 +545,22 @@ public:
                 }
             }
         }
-        // One trace per route over the selected hour/day. Absolute counts stay on the cards.
+        // Moscow OD uses only recent departures, with a fixed visual scale across time.
         const float FlowScale=L->TrafficVisible?L->HeatMaximum(true):1.f;int32 MoscowFlow=0;
-        if(L->TrafficVisible)for(const FLabMapFlow& F:L->MapFlows()) {if(L->Moscow&&(L->StationInterior||L->SelectionKind==TEXT("overview")&&MoscowFlow++%14!=0))continue;
+        if(L->TrafficVisible)for(const FLabMapFlow& F:L->MapFlows()) {if(L->Moscow&&(L->StationInterior||L->SelectionKind==TEXT("overview")&&MoscowFlow++>=80))continue;
             const auto* Route=L->MapRoutes().Find(F.Route);if(!Route||Route->Num()<2||F.Amount<=0)continue;
             bool Focus=L->SelectionKind==TEXT("overview") || (L->SelectionKind==TEXT("site")&&F.Site==L->Selected)
                 || (L->SelectionKind==TEXT("region")&&F.Region==L->Region)||(L->SelectionKind==TEXT("cell")&&F.Origin==L->Cell);
             FLinearColor Col=Region(F.Region);Col.A=L->Moscow?(Focus?.24f:.03f):(Focus?.82f:.10f);
-            const float Weight=FMath::Clamp(FMath::Sqrt(F.Amount/FMath::Max(.001f,FlowScale)),0.f,1.f);
+            const float Weight=FMath::Clamp(FMath::Sqrt(L->Moscow?F.Strength/5.f:F.Amount/FMath::Max(.001f,FlowScale)),0.f,1.f);
+            const float Visibility=L->Moscow?Weight:1.f;
             const float Width=2.1f+4.f*Weight;TArray<FVector2D>P;
             for(const FVector& V:*Route){FVector2D Q;if(Project(V+FVector(0,0,120),Q))P.Add(Q);}
             if(P.Num()<2)continue;
-            Line(P,Col.CopyWithNewOpacity(Focus?.03f+.12f*FlowBreath:.01f),Width+21);
-            Line(P,Col.CopyWithNewOpacity(Focus?.09f+.26f*FlowBreath:.025f),Width+9);
-            Line(P,Col.CopyWithNewOpacity(Focus?.24f+.68f*FlowBreath:.07f),Width);
-            // Arc-length trails travel along the road in world metres, independent of zoom.
+            Line(P,Col.CopyWithNewOpacity((Focus?.03f+.12f*FlowBreath:.01f)*Visibility),Width+21);
+            Line(P,Col.CopyWithNewOpacity((Focus?.09f+.26f*FlowBreath:.025f)*Visibility),Width+9);
+            Line(P,Col.CopyWithNewOpacity((Focus?.24f+.68f*FlowBreath:.07f)*Visibility),Width);
+            // Trails follow the stored schematic geometry, independent of zoom.
             // They depict aggregate direction; visual phase never enters any model statistic.
             TArray<float> Lengths;Lengths.Add(0);for(int I=1;I<Route->Num();I++)Lengths.Add(Lengths.Last()+FVector::Distance((*Route)[I-1],(*Route)[I]));
             const float Length=Lengths.Last();if(Length<1)continue;
@@ -570,12 +572,16 @@ public:
                 const float Head=Offset+T*Spacing;FVector2D Prev=FVector2D::ZeroVector;bool PrevOk=false;
                 for(int S=0;S<=12;S++){
                     float Along=Head-Tail+Tail*S/12.f;FVector2D Q=FVector2D::ZeroVector;bool Ok=Along>=0&&TracePoint(Along,Q);
-                    if(Ok&&PrevOk){FLinearColor Shine=FMath::Lerp(Col,Ink,S/12.f*.85f);Shine.A=(Focus?.4f+.6f*FlowBreath:.07f)*S/12.f;Line({Prev,Q},Shine.CopyWithNewOpacity(Shine.A*.28f),Width+8);Line({Prev,Q},Shine,Width+1.5f);if(S==12&&Focus)Arrow(Q,Q-Prev,Ink.CopyWithNewOpacity(.5f+.5f*FlowBreath),7.f+2.f*Weight);}
+                    if(Ok&&PrevOk){FLinearColor Shine=FMath::Lerp(Col,Ink,S/12.f*.85f);Shine.A=(Focus?.4f+.6f*FlowBreath:.07f)*S/12.f*Visibility;Line({Prev,Q},Shine.CopyWithNewOpacity(Shine.A*.28f),Width+8);Line({Prev,Q},Shine,Width+1.5f);if(S==12&&Focus)Arrow(Q,Q-Prev,Ink.CopyWithNewOpacity((.5f+.5f*FlowBreath)*Visibility),7.f+2.f*Weight);}
                     Prev=Q;PrevOk=Ok;
                 }
             }
         }
         if(L->SelectionKind==TEXT("bus")&&L->TrafficVisible){TArray<FVector2D>P;for(const auto&V:L->MapBusRoute()){FVector2D Q;if(Project(V,Q))P.Add(Q);}FocusLine(P);}
+        if(L->Moscow&&L->TrafficVisible&&!L->StationInterior){
+            Surface(Out,PaintLevel+4,G,{MapRect.Left+8,MapRect.Top+8},{310,28},C(0x17212A),C(0x35434D),5,.9f);PaintLevel+=4;
+            Text(TEXT("OD：近15分钟出发 · 越亮需求越强"),{MapRect.Left+16,MapRect.Top+14},10,Muted);
+        }
         // Grid topology is intentionally schematic and uses a distinct dashed amber grammar.
         if(L->GridVisible)for(const auto& Pair:L->SiteFeeders()) {
             const auto* Hub=L->GridHubs().Find(Pair.Value);if(!Hub)continue;
@@ -739,7 +745,7 @@ public:
             if(Included){Values[Destinations?SiteRegions.FindChecked(F.Site):F.Region]+=F.Amount;Total+=F.Amount;}
         }
         FSlateRoundedBoxBrush Brush(FLinearColor::White,2.f);float Width=G.GetLocalSize().X;
-        if(Total<1.e-7){Label(O,Layer+1,G,TEXT("所选时段无已分配来流"),{4,12},10,Muted);return Layer+2;}
+        if(Total<1.e-7){Label(O,Layer+1,G,(L->Moscow?TEXT("近15分钟无已分配出发需求"):TEXT("所选时段无已分配来流")),{4,12},10,Muted);return Layer+2;}
         for(int R=0;R<3;R++){
             auto Text=[&](FString T,FVector2D P,FLinearColor C){FSlateDrawElement::MakeText(O,Layer+1,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),PaintString(T),Font(9),ESlateDrawEffect::None,C);};
             Text(FString::Printf(TEXT("大区 %02d"),R+1),{0,R*27.f},Region(R));Text(Num(Values[R],2)+(LabEnglish()?TEXT(""):TEXT(" 次")),{Width-58,R*27.f},Ink);
@@ -1361,7 +1367,7 @@ private:
         if(L->Region>=0){float Values[3]={};for(const auto&V:L->Result->GetArrayField(TEXT("cross_region"))){const auto&A=V->AsArray();if((int)A[0]->AsNumber()==L->Region)Values[(int)A[1]->AsNumber()]+=A[2]->AsNumber();}
             return TEXT("本区发出的整周服务请求\n\n")+FString::Printf(TEXT("→ 大区 01    %.2f 次\n→ 大区 02    %.2f 次\n→ 大区 03    %.2f 次"),Values[0],Values[1],Values[2]);
         }
-        if(L->Moscow){auto S=L->Result->GetObjectField(TEXT("mos_summary"));return FString::Printf(TEXT("固定建设 199站 / 347台 / 694枪\n合成请求 %.0f · 完成 %.0f\n交付直流电量 %.1f kWh\n已接纳会话 P95等待 %.2f分\n2503网格聚合为12显示片区\nOD流线示意；非实测轨迹"),S->GetNumberField(TEXT("requests")),S->GetNumberField(TEXT("completed")),S->GetNumberField(TEXT("delivered_dc_kwh")),S->GetNumberField(TEXT("wait_p95_min")));}
+        if(L->Moscow){auto S=L->Result->GetObjectField(TEXT("mos_summary"));return FString::Printf(TEXT("固定建设 199站 / 347台 / 694枪\n合成请求 %.0f · 完成 %.0f\n交付直流电量 %.1f kWh\n已接纳会话 P95等待 %.2f分\n2503网格聚合为12显示片区\nOD近15分钟出发；非实测轨迹"),S->GetNumberField(TEXT("requests")),S->GetNumberField(TEXT("completed")),S->GetNumberField(TEXT("delivered_dc_kwh")),S->GetNumberField(TEXT("wait_p95_min")));}
         int Active=0;for(const auto&P:L->Result->GetObjectField(TEXT("sites"))->Values){auto A=P.Value->AsObject()->GetObjectField(TEXT("assets"));if(A->GetBoolField(TEXT("active"))&&A->GetBoolField(TEXT("grid_ready")))Active++;}
         float Amount=0;for(const auto&F:L->MapFlows())Amount+=F.Amount;
         float Demand=0;for(int I=0;I<12;I++)Demand+=L->HeatValue(I);
