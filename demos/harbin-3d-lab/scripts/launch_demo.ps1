@@ -2,7 +2,7 @@
 $ErrorActionPreference='Stop'
 $labRoot=Split-Path -Parent $PSScriptRoot
 if (!$Program) {
-    $moscowProgram=Join-Path $labRoot 'dist\MoscowUE5-Bilingual-20261016-v3\Windows\HarbinCharge.exe'
+    $moscowProgram=Join-Path $labRoot 'dist\MoscowUE5-EnergyFix-20261016-v2\Windows\HarbinCharge.exe'
     $refinedProgram=Join-Path $labRoot 'dist\HarbinExhibitRefined\Windows\HarbinCharge.exe'
     $sidebarProgram=Join-Path $labRoot 'dist\HarbinExhibitSidebar\Windows\HarbinCharge.exe'
     $objectsProgram=Join-Path $labRoot 'dist\HarbinExhibitStationObjects\Windows\HarbinCharge.exe'

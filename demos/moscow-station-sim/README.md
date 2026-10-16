@@ -1,14 +1,18 @@
 # 莫斯科199站 UE5 仿真接入
 
-[下载完整 UE5 Windows 运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/moscow-ue5-bilingual-20261016)
+[下载完整 UE5 Windows 运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/moscow-ue5-energyfix-20261016)
 
 运行界面使用现有 **Unreal Engine 5.7 原生工程**，位置为 `../harbin-3d-lab/Unreal/HarbinCharge/HarbinCharge.uproject`。界面恢复顶部控制、左侧目录、右侧详情、底部时间轴四周常驻布局，采用参考 Apple Liquid Glass 的深色玻璃近似材质：实际背景采样、边缘折射、柔化背景、定向高光及悬停缓动。普通列表项仅在选中/悬停时显现玻璃层，避免密集亮框。保留地图进站连续缩放、原生桩车模型与点选标签。远景底图改用不参与延迟遮挡剔除的平面背景。
 
 本版 UE5 界面增加 MiSans 字重层次、中英文即时切换与记忆、地图充电桩矢量图标；站内保留桩车点选和原有四周玻璃布局。运行与验收见 [UE5接入与验收](docs/UE5接入与验收.md)。
 
+本版修复能源页缺失馈线导致的闪退，仅显示已有功率数据并声明未提供的能源项。计算路时与归档矩阵一致；地图当前仍是OD直线示意，没有沿路驾驶动画。
+
 本目录是199站事件计算和UE数据适配器。浏览器页面仅保留为计算调试工具；Windows交付物是UE5程序。
 
 以下为本次程序的原生运行截图：
+
+![能源页修复：已有功率及未提供数据说明](docs/images/energy-network.png)
 
 ![UE5地图充电图标与中文界面](docs/images/bilingual-overview.png)
 

@@ -1,4 +1,4 @@
-#include "LabWorld.h"
+﻿#include "LabWorld.h"
 #include "LabEvent.h"
 #include "LabInterface.h"
 #include "LabStationInterior.h"
@@ -33,6 +33,16 @@
 #include "Serialization/JsonSerializer.h"
 
 namespace {
+TSharedPtr<FJsonObject> ObjectField(const TSharedPtr<FJsonObject>& Object,const FString& Key){
+    const TSharedPtr<FJsonObject>* Value=nullptr;
+    return Object&&Object->TryGetObjectField(Key,Value)&&Value&&Value->IsValid()?*Value:nullptr;
+}
+float SeriesValue(const TSharedPtr<FJsonObject>& Object,const FString& Key,float Minute){
+    const TArray<TSharedPtr<FJsonValue>>* Values=nullptr;
+    if(!Object||!Object->TryGetArrayField(Key,Values)||!Values||Values->IsEmpty())return 0;
+    const auto& Value=(*Values)[FMath::Clamp((int32)(Minute/30),0,Values->Num()-1)];double Number=0;
+    return Value.IsValid()&&Value->TryGetNumber(Number)?Number:0;
+}
 TSharedPtr<FJsonObject> Load(const FString& Path) {
     FString Text; TSharedPtr<FJsonObject> Object;
     if(FFileHelper::LoadFileToString(Text,*Path)) FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),Object);
@@ -355,8 +365,7 @@ void ALabWorld::SetMinute(float Value) { Minute=FMath::Clamp(Value,0.f,Horizon()
 float ALabWorld::Sample(const FString& Site,const FString& Field) const {
     if(!Result) return 0;
     if(Moscow){if(const auto* Values=MoscowValues.Find(Site)){if(const auto* V=Values->Find(Field))return *V;}}
-    const auto& A=Result->GetObjectField(TEXT("sites"))->GetObjectField(Site)->GetArrayField(Field);
-    int32 H=FMath::Clamp((int32)(Minute/30),0,A.Num()-1); return A[H]->AsNumber();
+    return SeriesValue(ObjectField(ObjectField(Result,TEXT("sites")),Site),Field,Minute);
 }
 void ALabWorld::SelectSite(const FString& Id) {
     if(!SiteLocations.Contains(Id)) return;
@@ -743,6 +752,39 @@ void ALabWorld::Tick(float Dt) {
         }
         if(++BackdropFrame>=450){UE_LOG(LogTemp,Display,TEXT("Backdrop QA complete"));FPlatformMisc::RequestExit(false);}
     }
+    if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))){
+        MoscowTestElapsed+=Dt;
+        if(MoscowTestElapsed>2.5f){MoscowTestElapsed=0;const int32 Stage=MoscowTestStage++;
+            auto Click=[this](const FString& Key){if(!ClickLabInterface(GetWorld(),Key))UE_LOG(LogTemp,Error,TEXT("Energy QA click failed: %s"),*Key);};
+            if(Stage==0){Playing=false;SetMinute(1110);Action(TEXT("overview"));
+                auto Empty=MakeShared<FJsonObject>();Empty->SetArrayField(TEXT("load_kw"),{});
+                const bool Safe=FeederLoad(TEXT("f0"))==0&&FeederCapacity(TEXT("f0"))==0&&Sample(TEXT("missing-site"),TEXT("missing-field"))==0&&SeriesValue(Empty,TEXT("load_kw"),0)==0&&SeriesValue(Empty,TEXT("load_kw"),99999)==0;
+                if(Safe){UE_LOG(LogTemp,Display,TEXT("Energy missing/empty data probes passed"));}else{UE_LOG(LogTemp,Error,TEXT("Energy sparse data probe failed"));}}
+            if(Stage==1)SaveStationEvidence(TEXT("energy-before"));
+            if(Stage==2)Click(TEXT("detail:energy"));
+            if(Stage==3)SaveStationEvidence(TEXT("energy-network"));
+            if(Stage==4)OpenStation(TEXT("s79"));
+            if(Stage==5)ExitStation();
+            if(Stage==6)Click(TEXT("detail:energy"));
+            if(Stage==7)SaveStationEvidence(TEXT("energy-site"));
+            if(Stage==8)Click(TEXT("detail:flow"));
+            if(Stage==9)SaveStationEvidence(TEXT("energy-flow-return"));
+            if(Stage==10)Click(TEXT("detail:energy"));
+            if(Stage==11)Click(TEXT("ui:language"));
+            if(Stage==12)SaveStationEvidence(TEXT("energy-en"));
+            if(Stage==13){Plan=TEXT("outage");RequestReplay();}
+            if(Stage==14)SaveStationEvidence(TEXT("energy-outage"));
+            if(Stage==15){Plan=TEXT("peak_balanced");RequestReplay();}
+            if(Stage==16)SaveStationEvidence(TEXT("energy-balanced"));
+            if(Stage==17){Plan=TEXT("baseline");RequestReplay();}
+            if(Stage==18)SaveStationEvidence(TEXT("energy-baseline"));
+            if(Stage==19)SetMinute(1799);
+            if(Stage==20)SaveStationEvidence(TEXT("energy-tail"));
+            if(Stage==21)Click(TEXT("ui:language"));
+            if(Stage==22)SaveStationEvidence(TEXT("energy-zh-return"));
+            if(Stage==23)FPlatformMisc::RequestExit(false);
+        }
+    }
     if(Moscow&&(FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA")))){
         MoscowTestElapsed+=Dt;
         if(MoscowTestElapsed>2.5f){MoscowTestElapsed=0;const int32 Stage=MoscowTestStage++;
@@ -1040,7 +1082,7 @@ void ALabWorld::Tick(float Dt) {
 void ALabWorld::SaveVisualEvidence(const FString& Name) {
     const FString Folder=FPaths::ProjectSavedDir()/TEXT("VisualQA");IFileManager::Get().MakeDirectory(*Folder,true);
     auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("view"),Name);J->SetStringField(TEXT("plan"),Plan);J->SetStringField(TEXT("node"),Node);
-    J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
+    J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("detail_tab"),DetailTab);J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
     auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetBoolField(TEXT("stable_backdrop"),!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop")));CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
     TArray<TSharedPtr<FJsonValue>> FocusValues;for(double Coordinate:{Focus.X,Focus.Y,Focus.Z})FocusValues.Add(MakeShared<FJsonValueNumber>(Coordinate));CameraEvidence->SetArrayField(TEXT("focus_cm"),FocusValues);J->SetObjectField(TEXT("camera"),CameraEvidence);
     auto VectorValues=[](FVector V){TArray<TSharedPtr<FJsonValue>> Values;for(double N:{V.X,V.Y,V.Z})Values.Add(MakeShared<FJsonValueNumber>(N));return Values;};
@@ -1192,11 +1234,11 @@ FString ALabWorld::ConstructionSummary(const FString& Id) const {
     return Out.TrimEnd();
 }
 float ALabWorld::FeederLoad(const FString& Id) const {
-    if(!Result)return 0;const auto& A=Result->GetObjectField(TEXT("feeders"))->GetObjectField(Id)->GetArrayField(TEXT("load_kw"));
-    return A[FMath::Clamp((int32)(Minute/30),0,A.Num()-1)]->AsNumber();
+    return SeriesValue(ObjectField(ObjectField(Result,TEXT("feeders")),Id),TEXT("load_kw"),Minute);
 }
 float ALabWorld::FeederCapacity(const FString& Id) const {
-    return Result?Result->GetObjectField(TEXT("feeders"))->GetObjectField(Id)->GetNumberField(TEXT("capacity_kw")):1;
+    const auto Feeder=ObjectField(ObjectField(Result,TEXT("feeders")),Id);double Capacity=0;
+    return Feeder&&Feeder->TryGetNumberField(TEXT("capacity_kw"),Capacity)?Capacity:0;
 }
 FString ALabWorld::SiteState(const FString& Id) const {
     if(!Result)return TEXT("加载中");

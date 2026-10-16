@@ -10,6 +10,16 @@
 - 本版在720p与1080p分别检查两种语言、站点图标悬停/真实点击、桩车点选、英文菜单、切回中文及程序重启后的语言记忆。`-LabBilingualQA` 生成14组状态；使用相同 UserDir 加 `-LabLanguageRestartQA` 生成重启检查，`verify_ue_bilingual.py` 检查15组结果、实际文字、两种字重的字形覆盖和199站事件数值（开发验收需要 fonttools）。
 - 字体文件与小米发布的原始文件保持一致，未修改字形。字体来源及许可随包位于 Content/Fonts；应用使用 MiSans，许可来自 https://hyperos.mi.com/font/zh/download/ 。
 
+## 能源页修复与路时含义
+
+能源页曾沿用哈尔滨的 f0/f1/f2 馈线控件，而莫斯科结果的 feeders 为空；读取空负荷数组触发越界断言。本版对缺少对象、缺少序列、空序列和无效数字做安全读取；莫斯科能源页仅显示已有的充电负荷、输入功率和两条功率曲线，明确提示未提供馈线、光伏、储能数据。全网大功率数值按实际文本宽度适配卡片。
+
+`-LabEnergyQA` 通过实际 Slate 点击能源/需求、先进入 MOS080 再退出、切换中英文和四情景、回放至尾段，生成10组原生截图及状态；同时探测缺失馈线、缺失站点和空序列。`verify_ue_energy.py` 检查数据为空的真实条件、没有越界或 JSON 缺字段告警、能源卡片未溢出，以及199站即时功率、输入功率和排队数。
+
+计算与动画必须区分：规划脚本在有向路网按道路等级假设速度计算 Dijkstra 路时矩阵，运行仿真读取该矩阵并以到站事件推进；行驶能耗使用20 km/h的假设速度将路时换算，并非逐路段行驶能耗。运行输入的20,248个路时与归档矩阵逐项一致，仅有保留六位小数的舍入差。本次未独立重建、核验整个原始最短路图；不证明实时交通、路口拥堵和转向限制均正确。
+
+当前 UE5 适配器仍将出发点与站点直接连线，没有接入最短路沿途坐标。它只能表示 OD 关系，不能作为车辆沿道路驾驶的仿真证据。本次能源修复不改变规划或仿真结果，也不将这些直线称为道路行驶轨迹。
+
 ## 数据与运行
 
 - 规划输入：v11.4 保留的199站方案（原始提交 `f19e05a3ce29b211fe890907957b3d96ef1a8f4a`），347台150kW双枪整机、694个物理接口。显示编号 MOS001—MOS199 与原 OSM 编号逐站一一对应。
@@ -37,7 +47,7 @@
 ```powershell
 python demos/moscow-station-sim/restore_ue_inputs.py <UE工程根>/output
 pwsh -File <UE工程根>/scripts/build_moscow_runtime.ps1 -Python <Python路径>
-pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-Bilingual-20261016-v3
+pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-EnergyFix-20261016-v2
 ```
 
 `<UE工程根>` 指 `demos/harbin-3d-lab`；MSVC构建使用ASCII目录或目录联接，运行包路径支持中文。独立数据包的9份输入逐项SHA-256核对后恢复；已有不同文件会被保留并停止恢复。

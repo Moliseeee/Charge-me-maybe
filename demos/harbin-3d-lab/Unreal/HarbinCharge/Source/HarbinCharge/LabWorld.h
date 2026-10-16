@@ -83,7 +83,7 @@ public:
     TSharedPtr<FJsonObject> UIDragEvidence;
     TSharedPtr<FJsonObject> PickEvidence;
     FString LastAction,LastStationOpen;
-    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-bilingual-20261016"):TEXT("harbin-bilingual-20261016"); }
+    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-energyfix-20261016"):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;

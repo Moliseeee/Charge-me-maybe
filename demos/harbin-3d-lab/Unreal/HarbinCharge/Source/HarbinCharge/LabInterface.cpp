@@ -687,7 +687,7 @@ public:
     virtual int32 OnPaint(const FPaintArgs&,const FGeometry&G,const FSlateRect&,FSlateWindowElementList&O,int32 Layer,const FWidgetStyle&,bool)const override {
         auto* L=Find(World.Get());if(!L||!L->Result)return Layer;int Day=(int)L->Minute/1440;bool Energy=L->DetailTab==TEXT("energy");
         const TCHAR* FieldsFlow[]={TEXT("arrivals"),TEXT("completed")};const TCHAR* FieldsPower[]={TEXT("ev"),TEXT("grid"),TEXT("pv")};
-        const FLinearColor Colors[]={Mint,Gold,C(0x73AFF1)};int Count=Energy?3:2;
+        const FLinearColor Colors[]={Mint,Gold,C(0x73AFF1)};int Count=Energy&&!L->Moscow?3:2;
         float Values[3][336]={};float Maximum=0;
         const bool Origins=!Energy&&(L->SelectionKind==TEXT("cell")||L->SelectionKind==TEXT("region"));
         if(Origins){for(const auto& Z:L->Scene->GetArrayField(TEXT("zones"))){auto Zone=Z->AsObject();int Id=Zone->GetIntegerField(TEXT("id"));
@@ -760,9 +760,10 @@ public:
         FString Names[4]={TEXT("到站量 · 次"),TEXT("完成量 · 次"),TEXT("当前等待 · 次"),TEXT("等效占枪")};float Values[4]={};
         const bool Energy=L->DetailTab==TEXT("energy"),Origins=L->SelectionKind==TEXT("region")||L->SelectionKind==TEXT("cell");
         if(Energy){Names[0]=TEXT("充电负荷 · kW");Names[1]=TEXT("网购功率 · kW");Names[2]=TEXT("光伏出力 · kW");Names[3]=TEXT("储能电量 · kWh");}
+        const int Count=Energy&&L->Moscow?2:4;
         const TCHAR* Fields[]={Energy?TEXT("ev"):TEXT("arrivals"),Energy?TEXT("grid"):TEXT("completed"),Energy?TEXT("pv"):TEXT("waiting"),Energy?TEXT("soc"):TEXT("public_occupied")};
         for(const auto&S:L->Result->GetObjectField(TEXT("sites"))->Values)if(L->SelectionKind!=TEXT("site")||S.Key==L->Selected)
-            for(int I=0;I<4;I++)Values[I]+=!Energy&&I<2?L->WindowSum(S.Key,Fields[I]):L->Sample(S.Key,Fields[I]);
+            for(int I=0;I<Count;I++)Values[I]+=!Energy&&I<2?L->WindowSum(S.Key,Fields[I]):L->Sample(S.Key,Fields[I]);
         if(Origins&&!Energy){for(float&V:Values)V=0;Names[0]=TEXT("发生需求 · 次");Names[1]=TEXT("最终服务 · 次");Names[2]=TEXT("未服务 · 次");Names[3]=TEXT("请求服务率 · %");
             int N=L->HeatDaily?48:2,Start=(int)(L->Minute/(N*30))*N;
             for(const auto&Z:L->Scene->GetArrayField(TEXT("zones"))){auto A=Z->AsObject();int Id=A->GetIntegerField(TEXT("id"));
@@ -772,10 +773,18 @@ public:
             }Values[3]=Values[0]>1.e-7?Values[1]/Values[0]*100:0;
         }
         float W=(G.GetLocalSize().X-8)/2;
-        for(int I=0;I<4;I++){FVector2D P((I%2)*(W+8),(I/2)*82);Surface(O,Layer,G,P,{W,74},C(0x282F2F),C(0x46504F),6,.65f);
+        TArray<TSharedPtr<FJsonValue>> EnergyCards;
+        for(int I=0;I<Count;I++){FVector2D P((I%2)*(W+8),(I/2)*82);Surface(O,Layer,G,P,{W,74},C(0x282F2F),C(0x46504F),6,.65f);
             Label(O,Layer+1,G,Names[I],P+FVector2D(11,9),9,Muted);
-            Label(O,Layer+1,G,Origins&&!Energy&&I==3&&Values[0]<1.e-7?TEXT("—"):Num(Values[I],Energy?1:(L->Moscow?0:2)),P+FVector2D(11,28),21,I==0?Mint:Ink);
-        }return Layer+2;
+            const FString ValueText=Origins&&!Energy&&I==3&&Values[0]<1.e-7?TEXT("—"):Num(Values[I],Energy?1:(L->Moscow?0:2));
+            auto Measure=FSlateApplication::Get().GetRenderer()->GetFontMeasureService();float TextSize=21;
+            const float Width=Measure->Measure(ValueText,Font(TextSize)).X;
+            if(Width>W-22)TextSize=FMath::Clamp(FMath::FloorToFloat(TextSize*(W-22)/Width),12.f,21.f);
+            Label(O,Layer+1,G,ValueText,P+FVector2D(11,28),TextSize,I==0?Mint:Ink);
+            if(Energy&&L->Moscow){auto Card=MakeShared<FJsonObject>();Card->SetStringField(TEXT("field"),Fields[I]);Card->SetNumberField(TEXT("value"),Values[I]);Card->SetNumberField(TEXT("content_width"),W-22);Card->SetNumberField(TEXT("text_width"),Measure->Measure(ValueText,Font(TextSize)).X);EnergyCards.Add(MakeShared<FJsonValueObject>(Card));}
+        }
+        if(Energy&&L->Moscow&&L->LayoutEvidence)L->LayoutEvidence->SetArrayField(TEXT("energy_cards"),EnergyCards);
+        return Layer+2;
     }
 private:TWeakObjectPtr<UWorld> World;
 };
@@ -811,7 +820,7 @@ public:
     SLATE_BEGIN_ARGS(SExhibit){} SLATE_ARGUMENT(UWorld*,World) SLATE_END_ARGS()
     void Construct(const FArguments&A) {
         World=A._World;LoadLabLanguage();
-        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
+        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
         State=MakeShared<FInterfaceState>();InterfaceState=State;
         SetCanTick(true);
         Panel=FSlateRoundedBoxBrush(C(0x242A2B),7.f,C(0x46504F),.65f);
@@ -1307,13 +1316,15 @@ private:
         for(int I=0;I<(IsMoscow()?2:3);I++)Tabs->AddSlot().FillWidth(1).Padding(0,0,5,0)[Button(FString(TEXT("detail:"))+Keys[I],Labels[I],32,11)];
         Tabs->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return EVisibility::Visible;}));
         V->AddSlot().AutoHeight().Padding(0,0,0,12)[Tabs];
-        auto Metrics=SNew(SBox).HeightOverride(162)[SNew(SMetricGrid).World(World.Get())];
+        auto Metrics=SNew(SBox).HeightOverride_Lambda([this]{return IsMoscow()&&Lab()->DetailTab==TEXT("energy")?80.f:162.f;})[SNew(SMetricGrid).World(World.Get())];
         Metrics->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Metrics];
         auto Info=Text([this]{auto*L=Lab();if(!L)return FString();if(L->SelectionKind==TEXT("site")&&ShowConstruction())return (L->SiteOperational(L->Selected)?TEXT("逐年投运设备与接电能力\n\n"):TEXT("尚未投运 · 不显示零值运行图\n\n"))+L->ConstructionSummary(L->Selected);return ContextInfo();},11,Ink);Info->SetAutoWrapText(true);
         Info->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowConstruction()||Lab()&&Lab()->SelectionKind==TEXT("bus")?EVisibility::Visible:EVisibility::Collapsed;}));
         V->AddSlot().AutoHeight().Padding(0,8,0,10)[Info];
         auto Diagram=SNew(SBox).HeightOverride(146)[SNew(SEnergyFlow).World(World.Get())];
-        Diagram->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()&&Lab()->DetailTab==TEXT("energy")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight().Padding(0,8,0,0)[Diagram];
+        Diagram->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return !IsMoscow()&&ShowOperation()&&Lab()->DetailTab==TEXT("energy")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight().Padding(0,8,0,0)[Diagram];
+        auto AvailableEnergy=Text(TEXT("电网输入 → 充电负荷\n输入含效率损耗和站用电。未提供馈线、光伏与储能数据。"),10,Muted);AvailableEnergy->SetAutoWrapText(true);
+        AvailableEnergy->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return IsMoscow()&&ShowOperation()&&Lab()->DetailTab==TEXT("energy")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight().Padding(0,8,0,0)[AvailableEnergy];
         auto ChartTitle=Text([this]{auto*L=Lab();if(!L)return FString();const bool Origin=L->SelectionKind==TEXT("region")||L->SelectionKind==TEXT("cell");
             return L->DetailTab==TEXT("energy")?(L->SelectionKind==TEXT("site")?FString(TEXT("本站 · 当日功率")):FString(TEXT("全片区 · 当日功率"))):Origin?FString(TEXT("需求与最终服务 · 按发生时段")):FString(TEXT("到站与完成 · 当日运行"));},10,Muted);
         ChartTitle->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()?EVisibility::Visible:EVisibility::Collapsed;}));
@@ -1327,7 +1338,7 @@ private:
         Sources->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()&&Lab()->DetailTab==TEXT("flow")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Sources];
         auto Feeders=SNew(SVerticalBox);Heading(Feeders,TEXT("情景馈线 · 含背景负荷"));
         for(int F=0;F<3;F++){FString Id=FString::Printf(TEXT("f%d"),F);Feeders->AddSlot().AutoHeight().Padding(0,0,0,6)[Row(Id.ToUpper(),[this,Id]{auto*L=Lab();return L?Num(L->FeederLoad(Id))+TEXT(" / ")+Num(L->FeederCapacity(Id),0)+TEXT(" kW"):TEXT("—");},Gold)];}
-        Feeders->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()&&Lab()->DetailTab==TEXT("energy")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Feeders];
+        Feeders->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return !IsMoscow()&&ShowOperation()&&Lab()->DetailTab==TEXT("energy")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Feeders];
         auto BusPanel=SNew(SVerticalBox);BusPanel->AddSlot().AutoHeight()[Text([this]{auto*L=Lab();return L&&L->Result?(L->Result->GetObjectField(TEXT("bus"))->GetBoolField(TEXT("feasible"))?TEXT("班次与补电条件通过"):TEXT("公交班次存在冲突")):TEXT("");},11,Mint)];
         auto BusText=Text([this]{return BusInfo();},11,Muted);BusText->SetAutoWrapText(true);BusPanel->AddSlot().AutoHeight().Padding(0,8,0,0)[BusText];
         BusPanel->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{auto*L=Lab();return L&&L->Result&&(L->SelectionKind==TEXT("bus")||!L->Result->GetObjectField(TEXT("bus"))->GetBoolField(TEXT("feasible")))?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight().Padding(0,12,0,0)[BusPanel];

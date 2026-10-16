@@ -353,5 +353,6 @@
   "统一离散事件记录": "shared discrete-event records",
   "合成需求": "synthetic demand",
   "逐段积分": "piecewise integration",
-  "199站 / 347台 / 694枪\n双枪共享150kW\n固定2026规划方案": "199 sites · 347 units\n694 ports · 150 kW shared\nFixed 2026 plan"
+  "199站 / 347台 / 694枪\n双枪共享150kW\n固定2026规划方案": "199 sites · 347 units\n694 ports · 150 kW shared\nFixed 2026 plan",
+  "电网输入 → 充电负荷\n输入含效率损耗和站用电。未提供馈线、光伏与储能数据。": "Grid input → Charging load\nInput includes conversion losses and station auxiliary demand. Feeder, solar and storage data are not provided."
 }

@@ -33,7 +33,7 @@ def main():
     for name in names:
         f = a.captures / f'ui-{name}.json'
         v = views[name] = read(f)
-        assert v['build_id'] == 'moscow-bilingual-20261016', name
+        assert v['build_id'] in ('moscow-bilingual-20261016', 'moscow-energyfix-20261016'), name
         image = f.with_suffix('.png').read_bytes()
         assert struct.unpack('>II', image[16:24]) == (a.width, a.height)
         layout = v['layout']
