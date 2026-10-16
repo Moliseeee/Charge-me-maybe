@@ -83,7 +83,7 @@ public:
     TSharedPtr<FJsonObject> UIDragEvidence;
     TSharedPtr<FJsonObject> PickEvidence;
     FString LastAction,LastStationOpen;
-    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-ue5-199-20261015"):TEXT("dark-refined-20261012"); }
+    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-perimeter-20261016"):TEXT("harbin-perimeter-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -123,6 +123,7 @@ private:
     void RestoreCitySite();
     void HideCitySite(const FString& Id);
     bool ConfigureInterior();
+    float InteriorOverviewDistance(float CameraPitch,float CameraYaw)const;
     bool InteriorFollowVehicle=false;
     FVector CityFocus=FVector::ZeroVector;
     float CityDistance=760000,CityYaw=90,CityPitch=64;
@@ -142,6 +143,7 @@ private:
     int32 StationObjectTestStage=0;
     float SidebarTestElapsed=0;
     int32 SidebarTestStage=0;
+    int32 BackdropFrame=0;
     float MoscowTestElapsed=0;
     int32 MoscowTestStage=0;
     float RefinedTestElapsed=0;

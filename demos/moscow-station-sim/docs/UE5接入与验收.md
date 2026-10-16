@@ -1,6 +1,6 @@
 # 莫斯科199站：现有 UE5 工程接入
 
-运行项目为 `demos/harbin-3d-lab/Unreal/HarbinCharge/HarbinCharge.uproject`（UE5.7），沿用 Refined 的原生 Slate 界面、真实尺度桩车模型、连续进站/返回镜头、对象点选、小标签和悬浮回放条。包内主程序名称沿用 `Windows/HarbinCharge.exe`，实际界面标题为 MOSCOW。
+运行项目为 `demos/harbin-3d-lab/Unreal/HarbinCharge/HarbinCharge.uproject`（UE5.7），使用原生 Slate 四周常驻界面及深色毛玻璃按钮、真实尺度桩车模型、连续进站/返回镜头、对象点选、小标签和底部完整时间轴。包内主程序名称沿用 `Windows/HarbinCharge.exe`，实际界面标题为 MOSCOW。
 
 ## 数据与运行
 
@@ -29,21 +29,31 @@
 ```powershell
 python demos/moscow-station-sim/restore_ue_inputs.py <UE工程根>/output
 pwsh -File <UE工程根>/scripts/build_moscow_runtime.ps1 -Python <Python路径>
-pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-199-20261016-v3
+pwsh -File <UE工程根>/scripts/build_unreal.ps1 -EngineRoot <UE5.7目录> -PackageName MoscowUE5-Glass-20261016-v2
 ```
 
 `<UE工程根>` 指 `demos/harbin-3d-lab`；MSVC构建使用ASCII目录或目录联接，运行包路径支持中文。独立数据包的9份输入逐项SHA-256核对后恢复；已有不同文件会被保留并停止恢复。
 
 重新提取地理时，运行 `ue_adapter.py --output <UE工程根>/output --gpkg <原OSM地图包> --pbf <ASCII路径的OSM文件>`，随后运行 `place_ue_stations.py <UE工程根>` 重新计算和独立检查显示布局。原数据身份、地理来源校验值保留于输入包及provenance。
 
+## 四周布局与毛玻璃
+
+顶部控制、左侧目录、右侧详情、底部时间轴常驻；场景/分析/实验保留三项主目录。按钮和面板先通过 Slate `SBackgroundBlur` 模糊底下的实际场景，再叠加半透明蓝灰色、细亮边和文字。选中、悬停和按下有不同亮度；低质量渲染使用不透明底色保证可读。站内总览按场地边界、相机朝向和中央可用区域计算距离，桩/车特写仍可进入。
+
+远景背景原来使用厚度很小的立方体，会在远距离的延迟遮挡判定中整片消失、重现。底板和12个展示片区改为平面、不投影、不作为遮挡体，并只对这些背景关闭被遮挡剔除；全场景遮挡剔除保留。`-LabLegacyBackdrop` 可在同一二进制内恢复原背景作A/B对比；`-LabOpaqueUI` 是不透明UI的性能诊断参数。
+
+使用 `-LabMoscowQA -RenderOffscreen` 生成9组原生截图与状态JSON，用 `verify_ue_native.py` 比较每站数据、实际标签点击、车辆模型射线和四周面板。`-LabBackdropQA` 在20/100/160km各取8帧，`verify_ue_backdrop.py` 只比较中央地图区域的相邻帧差异，不把正常文字、界面或遮挡区算作背景。测量值、截图哈希和运行包哈希见发布附件。
+
 ## 验证证据
 
 - UE Editor、Game Development、Cook/Stage/Pak/Windows打包成功。
-- 12项独立物理场景测试通过；4情景×5随机种子共20次事件结果通过守恒和独立回放核算。
+- 既有计算端验收：12项独立物理场景测试与4情景×5种子共20次守恒/回放核算通过。本轮冻结计算程序和9份输入的哈希与上一发布版一致。
 - UE输入与事件原始结果的请求数、电量、199站编号及694接口逐项核对。
 - 冻结的原生计算辅助程序实际重算基准情景，与保存的完整汇总相同；错误密钥、网页Origin拒绝，取消计算终止后台进程。
 - 1080p与720p两套共18个原生视图通过独立核验；包括总览、站内、桩特写、车辆、倒放、邻站引导、故障、基准及最终站内。每个视图逐站核对199站即时功率和排队，充电枪标签为实际Slate点击，车辆为实际模型射线命中。
+- 同一二进制、1080p、20/100/160km各8帧A/B：中央地图相邻静帧中RGB最大差值大于8的像素比例，在100km由14.84%降至2.21%，160km由45.79%降至1.30%；20km基本相同。仍有细小几何/TAA变化，未宣称零闪烁。
+- Intel Arc 130T / D3D11 / 1080p / 20km短时GPU采样：毛玻璃中位数17.72ms、P95 22.05ms，不透明对照16.34ms、17.32ms（各50帧，避开截图时段）。不保证全场景或异机60fps。
 - 搬移后的运行包检查结果写入随发布上传的独立验收文件。
-- 同一个新Game二进制加载原哈尔滨数据，720p Refined原生19视图回归通过；没有将原哈尔滨数据改名为莫斯科数据。
+- 原哈尔滨720p Refined的19视图回归来自上一接入版本。本轮四周界面在莫斯科模式验收，未重新全面验收原哈尔滨界面；原数据未改。
 
 本机短时原生验证不能证明异机兼容或长时间稳定；未将合成运行结果包装成实测精度、赛题全部内容完成或论文98.2%结论的独立验证。

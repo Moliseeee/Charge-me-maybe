@@ -4,6 +4,7 @@
 #include "LabStationInterior.h"
 #include "GameFramework/GameUserSettings.h"
 #include "Camera/CameraComponent.h"
+#include "LabBackdropComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
@@ -92,8 +93,11 @@ UInstancedStaticMeshComponent* ALabWorld::Instances(const FString& Name,FLinearC
     return Mesh;
 }
 UStaticMeshComponent* ALabWorld::Box(const FString& Name,FVector Position,FVector Size,FLinearColor Color) {
-    auto* Mesh=NewObject<UStaticMeshComponent>(this,*Name); Mesh->SetupAttachment(RootComponent);
-    Mesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cube.Cube")));
+    const bool Backdrop=(Name==TEXT("Base")||Name.StartsWith(TEXT("Cell_")))&&!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop"));
+    UStaticMeshComponent* Mesh=Backdrop?NewObject<ULabBackdropComponent>(this,*Name):NewObject<UStaticMeshComponent>(this,*Name);Mesh->SetupAttachment(RootComponent);
+    Mesh->SetStaticMesh(LoadObject<UStaticMesh>(nullptr,Backdrop?TEXT("/Engine/BasicShapes/Plane.Plane"):TEXT("/Engine/BasicShapes/Cube.Cube")));
+    if(Backdrop){Position.Z+=Name==TEXT("Base")?500.f:5.f;Mesh->SetCastShadow(false);Mesh->bUseAsOccluder=false;}
+
     Mesh->SetMaterial(0,Mat(Color)); Mesh->SetWorldLocation(Position); Mesh->SetWorldScale3D(Size);
     Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision); Mesh->RegisterComponent(); AddInstanceComponent(Mesh);
     return Mesh;
@@ -410,6 +414,28 @@ FString ALabWorld::PlacementLabel()const{
 FVector ALabWorld::DisplaySitePosition()const{
     return InteriorActor&&!InteriorActor->IsHidden()?InteriorActor->GetActorTransform().TransformPosition(InteriorActor->FootprintCenter()):SitePosition(Selected);
 }
+float ALabWorld::InteriorOverviewDistance(float CameraPitch,float CameraYaw)const{
+    if(!InteriorActor)return 12000.f;
+    double W=1280,H=720;FSlateRect Area(268,132,984,582);
+    if(LayoutEvidence){
+        LayoutEvidence->TryGetNumberField(TEXT("design_width"),W);LayoutEvidence->TryGetNumberField(TEXT("design_height"),H);
+        const TArray<TSharedPtr<FJsonValue>>* Rect=nullptr;
+        if(LayoutEvidence->TryGetArrayField(TEXT("map"),Rect)&&Rect->Num()==4)Area=FSlateRect((*Rect)[0]->AsNumber(),(*Rect)[1]->AsNumber(),(*Rect)[2]->AsNumber(),(*Rect)[3]->AsNumber());
+    }
+    const float Tan=FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5f));
+    const float X=Tan*2*FMath::Max(80.,FMath::Min(W*.5-Area.Left,Area.Right-W*.5)-24)/W;
+    const float Y=Tan*2*FMath::Max(80.,FMath::Min(H*.5-Area.Top,Area.Bottom-H*.5)-24)/W;
+    const FRotator Rotation(-CameraPitch,CameraYaw+180,0);const FRotationMatrix Basis(Rotation);
+    const FVector Forward=Basis.GetUnitAxis(EAxis::X),Right=Basis.GetUnitAxis(EAxis::Y),Up=Basis.GetUnitAxis(EAxis::Z);
+    const FVector2D Extent=InteriorActor->FootprintExtent();float Required=6000;
+    for(int SX:{-1,1})for(int SY:{-1,1})for(float Z:{0.f,450.f}){
+        const FVector Local=InteriorActor->FootprintCenter()+FVector(SX*Extent.X,SY*Extent.Y,Z);
+        const FVector Delta=InteriorActor->GetActorTransform().TransformPosition(Local)-InteriorActor->OverviewFocus();
+        const float Depth=FVector::DotProduct(Delta,Forward);
+        Required=FMath::Max(Required,FMath::Max(FMath::Abs(FVector::DotProduct(Delta,Right))/X-Depth,FMath::Abs(FVector::DotProduct(Delta,Up))/Y-Depth));
+    }
+    return Required;
+}
 void ALabWorld::LoadStationDetail(){
     const FString Key=Plan+TEXT("_")+Node;
     if(Moscow&&Result){StationPack=Result->GetObjectField(TEXT("station_pack"));StationPackKey=Key;}
@@ -424,7 +450,7 @@ void ALabWorld::LoadStationDetail(){
         if(!StationDetail||!SiteOperational(Selected)){ExitStation();return;}
         InteriorSelection=TEXT("entry");InteriorFollowVehicle=false;
         if(!ConfigureInterior()){ExitStation();return;}
-        Focus=InteriorActor->EntryFocus();Distance=InteriorActor->EntryDistance();
+        Focus=InteriorActor->OverviewFocus();Distance=InteriorOverviewDistance(Pitch,Yaw);
         BeginCameraMove(TEXT("reconfigure"));
     }
 }
@@ -445,7 +471,7 @@ void ALabWorld::EnterStation(){
     if(!InteriorActor){FailedEntry(TEXT("站内场景加载失败，保留地图"));return;}
     if(!ConfigureInterior()){FailedEntry(Status);return;}
     StationInterior=true;FollowBus=false;Touring=false;ExperimentOpen=false;InteriorSelection=TEXT("entry");InteriorFollowVehicle=false;
-    RebuildInteriorMetrics();Focus=InteriorActor->EntryFocus();Distance=InteriorActor->EntryDistance();Pitch=RenderPitch;Yaw=RenderYaw;
+    RebuildInteriorMetrics();Focus=InteriorActor->OverviewFocus();Pitch=RenderPitch;Yaw=RenderYaw;Distance=InteriorOverviewDistance(Pitch,Yaw);
     BeginCameraMove(TEXT("enter"));UpdateState();
     Status=TEXT("原地图连续缩放 · 站内布局及车辆为合成示意");
 }
@@ -518,9 +544,9 @@ void ALabWorld::Action(const FString& Key) {
         if(Key==TEXT("interior:canopy")){InteriorCanopy=!InteriorCanopy;InteriorActor->SetCanopyVisible(InteriorCanopy);return;}
         TakeCameraControl();const float StationYaw=InteriorActor->GetActorRotation().Yaw;
         InteriorFollowVehicle=Key.StartsWith(TEXT("interior:vehicle:"));
-        if(Key==TEXT("interior:entry")){InteriorSelection=TEXT("entry");Focus=InteriorActor->EntryFocus();Distance=InteriorActor->EntryDistance();}
-        else if(Key==TEXT("interior:overview")){InteriorSelection.Reset();Focus=InteriorActor->OverviewFocus();Distance=7000;Pitch=48;Yaw=StationYaw-95;}
-        else if(Key==TEXT("interior:queue")){InteriorSelection=TEXT("queue");Focus=InteriorActor->QueueFocus();Distance=6500;Pitch=43;Yaw=StationYaw-75;}
+        if(Key==TEXT("interior:entry")){InteriorSelection=TEXT("entry");Focus=InteriorActor->OverviewFocus();Distance=InteriorOverviewDistance(Pitch,Yaw);}
+        else if(Key==TEXT("interior:overview")){InteriorSelection.Reset();Focus=InteriorActor->OverviewFocus();Pitch=48;Yaw=StationYaw-95;Distance=InteriorOverviewDistance(Pitch,Yaw);}
+        else if(Key==TEXT("interior:queue")){InteriorSelection=TEXT("queue");Focus=InteriorActor->QueueFocus();Distance=8500;Pitch=43;Yaw=StationYaw-75;}
         else if(Key.StartsWith(TEXT("interior:bay:"))){InteriorSelection=Key.Mid(13);Focus=InteriorActor->BayFocus(InteriorSelection);Distance=1800;Pitch=30;Yaw=StationYaw-110;}
         else if(Key.StartsWith(TEXT("interior:charger:"))){InteriorSelection=Key.Mid(17);Focus=InteriorActor->ChargerFocus(InteriorSelection);Distance=650;Pitch=16;Yaw=(InteriorActor->BayFocus(InteriorSelection)-Focus).Rotation().Yaw-20;}
         else if(Key.StartsWith(TEXT("interior:vehicle:"))){InteriorSelection=Key.Mid(17);Focus=InteriorActor->VehicleFocus(InteriorSelection);Distance=2200;Pitch=32;Yaw=StationYaw-110;}
@@ -681,6 +707,7 @@ void ALabWorld::Tick(float Dt) {
         }
     }
     VisualClock+=Dt;
+    if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA")))VisualClock=FlowClock=0;
     if(Playing&&!Busy)FlowClock+=Dt;
     if(FollowBus)Focus=BusPosition();
     if(StationInterior&&InteriorFollowVehicle&&InteriorActor&&InteriorVehicleState(InteriorSelection)!=TEXT("已离场"))Focus=InteriorActor->VehicleFocus(InteriorSelection);
@@ -705,6 +732,17 @@ void ALabWorld::Tick(float Dt) {
     if(Cars)Cars->SetVisibility(TrafficVisible&&RenderDistance>20000);
     UpdateSelectionVisuals();
     UpdateCamera();
+    if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))){
+        Playing=false;TrafficVisible=false;BoundariesVisible=false;SelectionKind=TEXT("overview");Region=Cell=-1;
+        if(BackdropFrame==0){Minute=1110;UpdateState();}
+        const int32 Block=BackdropFrame/150,Within=BackdropFrame%150;
+        const float Distances[]={2000000,10000000,16000000};
+        if(Block<3){
+            Distance=RenderDistance=Distances[Block];Focus=RenderFocus=FVector::ZeroVector;Yaw=RenderYaw=90;Pitch=RenderPitch=64;CameraMoving=false;UpdateCamera();
+            if(Within>=90&&Within<130&&Within%5==0)SaveVisualEvidence(FString::Printf(TEXT("backdrop-%d-%02d"),Block,(Within-90)/5));
+        }
+        if(++BackdropFrame>=450){UE_LOG(LogTemp,Display,TEXT("Backdrop QA complete"));FPlatformMisc::RequestExit(false);}
+    }
     if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))){
         MoscowTestElapsed+=Dt;
         if(MoscowTestElapsed>4){MoscowTestElapsed=0;int32 Stage=MoscowTestStage++;
@@ -714,19 +752,20 @@ void ALabWorld::Tick(float Dt) {
             if(Stage==3)SaveStationEvidence(TEXT("mos-station"));
             if(Stage==4){if(!ClickLabInterface(GetWorld(),TEXT("label:interior:charger:s23_u1_p1")))Action(TEXT("interior:charger:s23_u1_p1"));}
             if(Stage==5)SaveStationEvidence(TEXT("mos-charger"));
-            if(Stage==6){Action(TEXT("interior:overview"));for(const auto&M:InteriorObjectMarkers())if(M.Vehicle){FVector2D P;if(GetWorld()->GetFirstPlayerController()->ProjectWorldLocationToScreen(M.HitPoint,P)){PickStationDetailAt(P);if(PickEvidence&&PickEvidence->GetBoolField(TEXT("success")))break;}}}
-            if(Stage==7)SaveStationEvidence(TEXT("mos-vehicle"));
-            if(Stage==8){SetMinute(400);Action(TEXT("interior:overview"));}
-            if(Stage==9)SaveStationEvidence(TEXT("mos-rewind"));
-            if(Stage==10){ExitStation();Plan=TEXT("peak_balanced");RequestReplay();SetMinute(1110);}
-            if(Stage==11)SaveStationEvidence(TEXT("mos-balanced"));
-            if(Stage==12){Plan=TEXT("outage");RequestReplay();SetMinute(1000);OpenStation(TEXT("s23"));}
-            if(Stage==13)SaveStationEvidence(TEXT("mos-outage"));
-            if(Stage==14){ExitStation();Plan=TEXT("baseline");RequestReplay();SetMinute(540);}
-            if(Stage==15)SaveStationEvidence(TEXT("mos-baseline"));
-            if(Stage==16){Plan=TEXT("peak_fixed");RequestReplay();SetMinute(1110);OpenStation(TEXT("s23"));}
-            if(Stage==17){SaveStationEvidence(TEXT("mos-final"));UE_LOG(LogTemp,Display,TEXT("Moscow native QA complete"));}
-            if(Stage==18)FPlatformMisc::RequestExit(false);
+            if(Stage==6)Action(TEXT("interior:overview"));
+            if(Stage==7){for(const auto&M:InteriorObjectMarkers())if(M.Vehicle&&ClickLabInterface(GetWorld(),TEXT("model:interior:vehicle:")+M.Id))break;}
+            if(Stage==8)SaveStationEvidence(TEXT("mos-vehicle"));
+            if(Stage==9){SetMinute(400);Action(TEXT("interior:overview"));}
+            if(Stage==10)SaveStationEvidence(TEXT("mos-rewind"));
+            if(Stage==11){ExitStation();Plan=TEXT("peak_balanced");RequestReplay();SetMinute(1110);}
+            if(Stage==12)SaveStationEvidence(TEXT("mos-balanced"));
+            if(Stage==13){Plan=TEXT("outage");RequestReplay();SetMinute(1000);OpenStation(TEXT("s23"));}
+            if(Stage==14)SaveStationEvidence(TEXT("mos-outage"));
+            if(Stage==15){ExitStation();Plan=TEXT("baseline");RequestReplay();SetMinute(540);}
+            if(Stage==16)SaveStationEvidence(TEXT("mos-baseline"));
+            if(Stage==17){Plan=TEXT("peak_fixed");RequestReplay();SetMinute(1110);OpenStation(TEXT("s23"));}
+            if(Stage==18){SaveStationEvidence(TEXT("mos-final"));UE_LOG(LogTemp,Display,TEXT("Moscow native QA complete"));}
+            if(Stage==19)FPlatformMisc::RequestExit(false);
         }
     }
     if(FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))){
@@ -949,7 +988,7 @@ void ALabWorld::SaveVisualEvidence(const FString& Name) {
     const FString Folder=FPaths::ProjectSavedDir()/TEXT("VisualQA");IFileManager::Get().MakeDirectory(*Folder,true);
     auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("view"),Name);J->SetStringField(TEXT("plan"),Plan);J->SetStringField(TEXT("node"),Node);
     J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
-    auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
+    auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetBoolField(TEXT("stable_backdrop"),!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop")));CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
     TArray<TSharedPtr<FJsonValue>> FocusValues;for(double Coordinate:{Focus.X,Focus.Y,Focus.Z})FocusValues.Add(MakeShared<FJsonValueNumber>(Coordinate));CameraEvidence->SetArrayField(TEXT("focus_cm"),FocusValues);J->SetObjectField(TEXT("camera"),CameraEvidence);
     auto VectorValues=[](FVector V){TArray<TSharedPtr<FJsonValue>> Values;for(double N:{V.X,V.Y,V.Z})Values.Add(MakeShared<FJsonValueNumber>(N));return Values;};
     CameraEvidence->SetArrayField(TEXT("rendered_focus_cm"),VectorValues(RenderFocus));

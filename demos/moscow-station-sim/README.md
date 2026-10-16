@@ -1,16 +1,16 @@
 # 莫斯科199站 UE5 仿真接入
 
-[下载完整 UE5 Windows 运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/moscow-ue5-199-20261016)
+[下载完整 UE5 Windows 运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/moscow-ue5-glass-20261016)
 
-运行界面使用现有 **Unreal Engine 5.7 原生工程**，位置为 `../harbin-3d-lab/Unreal/HarbinCharge/HarbinCharge.uproject`。保留精简深色界面、地图进站连续缩放、原生桩车模型、点选标签与悬浮回放。
+运行界面使用现有 **Unreal Engine 5.7 原生工程**，位置为 `../harbin-3d-lab/Unreal/HarbinCharge/HarbinCharge.uproject`。界面恢复顶部控制、左侧目录、右侧详情、底部时间轴四周常驻布局，使用深色毛玻璃按钮及面板。保留地图进站连续缩放、原生桩车模型与点选标签。远景底图改用不参与延迟遮挡剔除的平面背景。
 
 本目录是199站事件计算和UE数据适配器。浏览器页面仅保留为计算调试工具；Windows交付物是UE5程序。
 
 以下为本次程序的原生运行截图：
 
-![UE5站内事件回放](docs/images/mos-station.png)
+![UE5站内事件回放](docs/images/perimeter-station.png)
 
-![UE5充电枪模型与实际点击详情](docs/images/mos-charger.png)
+![UE5充电枪模型与实际点击详情](docs/images/perimeter-charger.png)
 
 - 固定199站、347台双枪整机、694枪。保留每站原始OSM编号；每两枪共享150kW。
 - 四情景：基准、高峰原站、高峰邻站引导、站点故障邻站引导。

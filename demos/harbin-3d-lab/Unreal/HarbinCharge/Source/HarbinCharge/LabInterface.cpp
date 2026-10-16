@@ -23,6 +23,7 @@
 #include "Widgets/SOverlay.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBackgroundBlur.h"
 #include "Widgets/Layout/SConstraintCanvas.h"
 #include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/Layout/SDPIScaler.h"
@@ -40,12 +41,12 @@ FLinearColor C(uint32 H) {return FLinearColor::FromSRGBColor(FColor((H>>16)&255,
 const FLinearColor Ink=C(0xE4E7E6),Muted=C(0x969F9F),Mint=C(0xB8CDCC),Gold=C(0xCDB28A);
 FLinearColor Region(int R){const uint32 Colors[]={0x74A6B8,0x829ED0,0xAD9FC8};return C(Colors[FMath::Clamp(R,0,2)]);}
 // A readable 720p canvas. Higher resolutions scale the same hierarchy up.
-constexpr float HeaderHeight=50.f,PanelTop=74.f,NavigationWidth=58.f,NavigationHeight=132.f,DirectoryWidth=232.f,DetailsWidth=264.f;
-constexpr float MapLeft=84.f,MapRight=20.f,MapTop=64.f,SidebarBottom=20.f,InspectorHeight=404.f;
-constexpr float PlayerWidth=496.f,PlayerHeight=40.f,PlayerBottom=18.f,ReplayWidth=280.f,ReplayHeight=228.f;
+constexpr float HeaderHeight=76.f,PanelTop=90.f,NavigationWidth=0.f,NavigationHeight=0.f,DirectoryWidth=232.f,DetailsWidth=264.f;
+constexpr float MapLeft=268.f,MapRight=296.f,MapTop=132.f,SidebarBottom=138.f,InspectorHeight=10000.f;
+constexpr float PlayerWidth=1244.f,PlayerHeight=108.f,PlayerBottom=18.f,ReplayWidth=280.f,ReplayHeight=228.f;
 struct FInterfaceState {
     FString Module=TEXT("scene");
-    bool DirectoryOpen=false,InspectorVisible=false,LayersOpen=false,CameraOpen=false,PlansOpen=false,YearsOpen=false,ReplayOpen=false;
+    bool DirectoryOpen=true,InspectorVisible=true,LayersOpen=false,CameraOpen=false,PlansOpen=false,YearsOpen=false,ReplayOpen=false;
     TArray<TSharedPtr<FJsonValue>> Controls;
 };
 TSharedPtr<FInterfaceState> InterfaceState;
@@ -59,25 +60,21 @@ FSlateFontInfo Font(float Size) {
     return FSlateFontInfo(Face,Size,TEXT("Regular"));
 }
 ALabWorld* Find(UWorld* W){if(W)for(TActorIterator<ALabWorld>I(W);I;++I)return *I;return nullptr;}
-FSlateRect MapArea(const ALabWorld* L,const FVector2D& Size){
-    const float Left=MapLeft+(InterfaceState&&InterfaceState->DirectoryOpen?DirectoryWidth+12:0);
-    float Reserve=InterfaceState&&InterfaceState->InspectorVisible?DetailsWidth+12:0;
-    if(InterfaceState&&InterfaceState->LayersOpen)Reserve=FMath::Max(Reserve,322.f);
-    if(InterfaceState&&InterfaceState->CameraOpen)Reserve=FMath::Max(Reserve,330.f);
-    const float Right=MapRight+Reserve;
-    return FSlateRect(Left,MapTop,Size.X-Right,Size.Y-SidebarBottom);
-}
-FSlateRect PlayerRect(const FVector2D& Size){return FSlateRect((Size.X-PlayerWidth)*.5f,Size.Y-PlayerBottom-PlayerHeight,(Size.X+PlayerWidth)*.5f,Size.Y-PlayerBottom);}
-FSlateRect ReplayRect(const FVector2D& Size){const auto R=PlayerRect(Size);return FSlateRect(R.Right-ReplayWidth,R.Top-8-ReplayHeight,R.Right,R.Top-8);}
+FSlateRect MapArea(const ALabWorld* L,const FVector2D& Size){return FSlateRect(MapLeft,MapTop,Size.X-MapRight,Size.Y-SidebarBottom);}
+FSlateRect DirectoryRect(const FVector2D& Size){return FSlateRect(18,PanelTop,18+DirectoryWidth,Size.Y-SidebarBottom);}
+FSlateRect InspectorRect(const FVector2D& Size){return FSlateRect(Size.X-18-DetailsWidth,PanelTop,Size.X-18,Size.Y-SidebarBottom);}
+FSlateRect PlayerRect(const FVector2D& Size){return FSlateRect(18,Size.Y-PlayerBottom-PlayerHeight,Size.X-18,Size.Y-PlayerBottom);}
+FSlateRect ReplayRect(const FVector2D& Size){return FSlateRect(0,0,0,0);}
 FSlateRect CopyrightRect(const FVector2D& Size){return FSlateRect(Size.X-306,Size.Y-19,Size.X-20,Size.Y-5);}
 const FString CopyrightText=TEXT("© OpenStreetMap contributors / ODbL");
 TArray<FSlateRect> FloatingOcclusions(const ALabWorld* L,const FVector2D& Size){
     TArray<FSlateRect> R;R.Add(PlayerRect(Size));R.Add(CopyrightRect(Size));
-    if(InterfaceState&&InterfaceState->ReplayOpen)R.Add(ReplayRect(Size));
-    if(L&&L->ExperimentOpen&&!L->StationInterior)R.Add(FSlateRect(MapLeft,Size.Y-210,Size.X-MapRight,Size.Y-74));
-    if(InterfaceState&&InterfaceState->Module==TEXT("analysis")&&L&&!L->StationInterior)R.Add(FSlateRect(MapLeft,PanelTop,Size.X-MapRight-DetailsWidth-12,PanelTop+32));
-    if(InterfaceState&&InterfaceState->PlansOpen)R.Add(FSlateRect(Size.X-286,58,Size.X-106,194));
-    if(InterfaceState&&InterfaceState->YearsOpen)R.Add(FSlateRect(Size.X-118,58,Size.X-20,194));
+    R.Add(FSlateRect(MapLeft,PanelTop,Size.X-MapRight,MapTop-8));
+    if(L&&L->ExperimentOpen&&!L->StationInterior)R.Add(FSlateRect(MapLeft,Size.Y-SidebarBottom-148,Size.X-MapRight,Size.Y-SidebarBottom-8));
+    if(InterfaceState&&InterfaceState->LayersOpen)R.Add(FSlateRect(Size.X-330,84,Size.X-20,500));
+    if(InterfaceState&&InterfaceState->CameraOpen)R.Add(FSlateRect(Size.X-238,84,Size.X-20,298));
+    if(InterfaceState&&InterfaceState->PlansOpen)R.Add(FSlateRect(Size.X-286,84,Size.X-106,220));
+    if(InterfaceState&&InterfaceState->YearsOpen)R.Add(FSlateRect(Size.X-118,84,Size.X-20,220));
     return R;
 }
 bool IsFloatingCovered(const ALabWorld* L,const FVector2D& Size,FVector2D P){for(const auto& R:FloatingOcclusions(L,Size))if(R.ContainsPoint(P))return true;return false;}
@@ -113,6 +110,22 @@ bool PaintHoverTooltip(FSlateWindowElementList& Out,int Layer,const FGeometry&G,
     Surface(Out,Layer+1,G,Position,Size,C(0x303837),C(0x626F6D).CopyWithNewOpacity(.8f),5,.65f);Label(Out,Layer+2,G,Caption,Position+FVector2D(8,5),10,Ink);return true;
 }
 
+// Blur the scene first, then paint the tint and highlights above it. Painting
+// an opaque button before SBackgroundBlur would only blur its own flat fill.
+bool OpaqueUI(){static const bool Value=FParse::Param(FCommandLine::Get(),TEXT("LabOpaqueUI"));return Value;}
+class SGlassTint : public SLeafWidget {
+public:
+    SLATE_BEGIN_ARGS(SGlassTint):_Radius(7.f){} SLATE_ATTRIBUTE(FLinearColor,Fill) SLATE_ATTRIBUTE(FLinearColor,Edge) SLATE_ARGUMENT(float,Radius) SLATE_END_ARGS()
+    void Construct(const FArguments&A){Fill=A._Fill;Edge=A._Edge;Radius=A._Radius;SetVisibility(EVisibility::HitTestInvisible);}
+    virtual FVector2D ComputeDesiredSize(float)const override{return FVector2D::ZeroVector;}
+    virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool E)const override{
+        const auto S=G.GetLocalSize();Surface(O,L,G,{0,0},S,Fill.Get(),Edge.Get(),Radius,.8f);
+        if(S.X>Radius*2+4)Stroke(O,L+1,G,{{Radius+2,1.f},{S.X-Radius-2,1.f}},FLinearColor(1,1,1,E?.12f:.035f),.7f);
+        return L+1;
+    }
+private:TAttribute<FLinearColor> Fill,Edge;float Radius=7.f;
+};
+
 class SFlatButton : public SButton {
 public:
     SLATE_BEGIN_ARGS(SFlatButton):_Size(12){} SLATE_ATTRIBUTE(FText,Caption) SLATE_ATTRIBUTE(bool,Selected)
@@ -121,10 +134,15 @@ public:
         Selected=A._Selected;SetCanTick(true);
         Blank.SetNormal(FSlateNoResource()).SetHovered(FSlateNoResource()).SetPressed(FSlateNoResource()).SetDisabled(FSlateNoResource())
             .SetNormalPadding(FMargin(0)).SetPressedPadding(FMargin(0));
-        SButton::Construct(SButton::FArguments().ButtonStyle(&Blank).IsFocusable(false).ContentPadding(FMargin(6,3))
-            .HAlign(HAlign_Center).VAlign(VAlign_Center).OnClicked(A._OnClicked)
-            [SNew(STextBlock).Text(A._Caption).Font(Font(A._Size)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
-                .ColorAndOpacity_Lambda([this]{return IsEnabled()?Ink:Muted.CopyWithNewOpacity(.45f);})]);
+        Fallback=FSlateRoundedBoxBrush(C(0x29343C),7.f);
+        SButton::Construct(SButton::FArguments().ButtonStyle(&Blank).IsFocusable(false).ContentPadding(FMargin(0))
+            .HAlign(HAlign_Fill).VAlign(VAlign_Fill).OnClicked(A._OnClicked)
+            [SNew(SOverlay)
+                +SOverlay::Slot()[SNew(SBackgroundBlur).Padding(0).bApplyAlphaToBlur(false).BlurStrength(OpaqueUI()?0.f:3.f).BlurRadius(TOptional<int32>(5)).CornerRadius(FVector4(7,7,7,7)).LowQualityFallbackBrush(&Fallback)]
+                +SOverlay::Slot()[SNew(SGlassTint).Radius(7).Fill_Lambda([this]{return GlassFill();}).Edge_Lambda([this]{return GlassEdge();})]
+                +SOverlay::Slot().Padding(FMargin(7,3)).HAlign(HAlign_Center).VAlign(VAlign_Center)
+                    [SNew(STextBlock).Text(A._Caption).Font(Font(A._Size)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+                        .ColorAndOpacity_Lambda([this]{return IsEnabled()?Ink:Muted.CopyWithNewOpacity(.45f);})]]);
     }
     virtual void Tick(const FGeometry&G,double Time,float Dt)override{
         SButton::Tick(G,Time,Dt);
@@ -132,26 +150,33 @@ public:
         if(State!=LastVisualState){LastVisualState=State;Invalidate(EInvalidateWidgetReason::Paint);}
     }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool Enabled)const override{
-        const FVector2D S=G.GetLocalSize();const bool Active=Selected.Get(),Live=IsEnabled();
-        FLinearColor Fill=C(Active?0x353D3D:0x282D2E),Edge=C(Active?0x707F7E:0x373E3F);
-        if(IsHovered()&&Live){Fill=C(Active?0x3D4746:0x333A3B);Edge=C(0x64716F);}
-        if(IsPressed()&&Live)Fill=C(0x232829);
-        if(!Live){Fill=C(0x25292A);Edge=C(0x343A3A);}
-        Surface(O,L,G,{0,0},S,Fill,Edge,5.f,.65f);
+        Surface(O,L,G,{0,2},G.GetLocalSize(),FLinearColor(0,0,0,.12f),FLinearColor::Transparent,7.f,0.f);
         return SButton::OnPaint(A,G,R,O,L+1,W,Enabled);
     }
-private:FButtonStyle Blank;TAttribute<bool> Selected;int32 LastVisualState=-1;
+private:
+    FLinearColor GlassFill()const{
+        if(!IsEnabled())return C(0x222B32).CopyWithNewOpacity(OpaqueUI()?1.f:.55f);
+        const uint32 Color=IsPressed()?0x233540:IsHovered()?0x526877:Selected.Get()?0x436372:0x293C48;
+        return C(Color).CopyWithNewOpacity(OpaqueUI()?1.f:IsPressed()?.82f:IsHovered()?.66f:Selected.Get()?.72f:.48f);
+    }
+    FLinearColor GlassEdge()const{return C(Selected.Get()?0xA3C6D4:0xBED2DF).CopyWithNewOpacity(!IsEnabled()?.08f:IsHovered()?.48f:Selected.Get()?.48f:.19f);}
+    FButtonStyle Blank;FSlateRoundedBoxBrush Fallback=FSlateRoundedBoxBrush(FLinearColor::Black,7.f);TAttribute<bool> Selected;int32 LastVisualState=-1;
 };
 
 class SInstrumentPanel : public SCompoundWidget {
 public:
     SLATE_BEGIN_ARGS(SInstrumentPanel):_Padding(16){} SLATE_DEFAULT_SLOT(FArguments,Content) SLATE_ARGUMENT(FMargin,Padding) SLATE_END_ARGS()
-    void Construct(const FArguments&A){ChildSlot.Padding(A._Padding)[A._Content.Widget];}
+    void Construct(const FArguments&A){
+        ChildSlot[SNew(SOverlay)
+            +SOverlay::Slot()[SNew(SBackgroundBlur).Padding(0).bApplyAlphaToBlur(false).BlurStrength(OpaqueUI()?0.f:7.f).BlurRadius(TOptional<int32>(9)).CornerRadius(FVector4(9,9,9,9)).LowQualityFallbackBrush(&Fallback)]
+            +SOverlay::Slot()[SNew(SGlassTint).Radius(9).Fill(C(0x17232C).CopyWithNewOpacity(OpaqueUI()?1.f:.78f)).Edge(C(0xB5CDDC).CopyWithNewOpacity(.18f))]
+            +SOverlay::Slot().Padding(A._Padding)[A._Content.Widget]];
+    }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&O,int32 L,const FWidgetStyle&W,bool E)const override{
         auto S=G.GetLocalSize();Surface(O,L,G,{0,3},S,C(0x000000).CopyWithNewOpacity(.18f),FLinearColor::Transparent,8.f,0.f);
-        Surface(O,L+1,G,{0,0},S,C(0x242A2B).CopyWithNewOpacity(.98),C(0x46504F).CopyWithNewOpacity(.7f),7.f,.65f);
-        return SCompoundWidget::OnPaint(A,G,R,O,L+2,W,E);
+        return SCompoundWidget::OnPaint(A,G,R,O,L+1,W,E);
     }
+private:FSlateRoundedBoxBrush Fallback=FSlateRoundedBoxBrush(C(0x17232C),9.f);
 };
 
 // Projected geometry is converted from viewport pixels to the allocated Slate space.
@@ -357,21 +382,21 @@ public:
         Evidence->SetArrayField(TEXT("map"),RectJson(MapRect));
         const bool Directory=InterfaceState&&InterfaceState->DirectoryOpen,Inspector=InterfaceState&&InterfaceState->InspectorVisible;
         Evidence->SetArrayField(TEXT("topbar"),RectJson(FSlateRect(0,0,Design.X,HeaderHeight)));
-        Evidence->SetArrayField(TEXT("rail"),RectJson(FSlateRect(12,PanelTop,12+NavigationWidth,PanelTop+NavigationHeight)));
-        Evidence->SetArrayField(TEXT("directory"),RectJson(Directory?FSlateRect(MapLeft,PanelTop,MapLeft+DirectoryWidth,Design.Y-SidebarBottom):FSlateRect(0,0,0,0)));
-        Evidence->SetArrayField(TEXT("inspector"),RectJson(Inspector?FSlateRect(Design.X-20-DetailsWidth,PanelTop,Design.X-20,FMath::Min(PanelTop+InspectorHeight,Design.Y-SidebarBottom)):FSlateRect(0,0,0,0)));
-        Evidence->SetArrayField(TEXT("left"),RectJson(Directory?FSlateRect(12,PanelTop,MapLeft+DirectoryWidth,Design.Y-SidebarBottom):FSlateRect(12,PanelTop,12+NavigationWidth,PanelTop+NavigationHeight)));
-        Evidence->SetArrayField(TEXT("right"),RectJson(Inspector?FSlateRect(Design.X-20-DetailsWidth,PanelTop,Design.X-20,FMath::Min(PanelTop+InspectorHeight,Design.Y-SidebarBottom)):FSlateRect(0,0,0,0)));
-        Evidence->SetStringField(TEXT("ui_module"),InterfaceState?InterfaceState->Module:TEXT("scene"));
+        Evidence->SetArrayField(TEXT("rail"),RectJson(FSlateRect(0,0,0,0)));
+        Evidence->SetArrayField(TEXT("directory"),RectJson(DirectoryRect(Design)));
+        Evidence->SetArrayField(TEXT("inspector"),RectJson(InspectorRect(Design)));
+        Evidence->SetArrayField(TEXT("left"),RectJson(DirectoryRect(Design)));
+        Evidence->SetArrayField(TEXT("right"),RectJson(InspectorRect(Design)));
+        Evidence->SetStringField(TEXT("layout_variant"),TEXT("permanent-perimeter"));Evidence->SetStringField(TEXT("surface_material"),OpaqueUI()?TEXT("opaque-diagnostic"):TEXT("dark-frosted-glass"));Evidence->SetStringField(TEXT("ui_module"),InterfaceState?InterfaceState->Module:TEXT("scene"));
         Evidence->SetBoolField(TEXT("directory_open"),Directory);Evidence->SetBoolField(TEXT("inspector_visible"),Inspector);
         if(InterfaceState){Evidence->SetBoolField(TEXT("layers_open"),InterfaceState->LayersOpen);Evidence->SetBoolField(TEXT("camera_open"),InterfaceState->CameraOpen);Evidence->SetArrayField(TEXT("controls"),InterfaceState->Controls);}
         Evidence->SetArrayField(TEXT("timeline"),RectJson(PlayerRect(Design)));Evidence->SetArrayField(TEXT("player"),RectJson(PlayerRect(Design)));
         Evidence->SetArrayField(TEXT("player_menu"),RectJson(InterfaceState&&InterfaceState->ReplayOpen?ReplayRect(Design):FSlateRect(0,0,0,0)));
         Evidence->SetBoolField(TEXT("replay_open"),InterfaceState&&InterfaceState->ReplayOpen);
         Evidence->SetArrayField(TEXT("copyright_rect"),RectJson(CopyrightRect(Design)));Evidence->SetStringField(TEXT("copyright_text"),CopyrightText);
-        TArray<FSlateRect> Blocked=FloatingOcclusions(L,Design);Blocked.Add(FSlateRect(0,0,Design.X,HeaderHeight));Blocked.Add(FSlateRect(12,PanelTop,12+NavigationWidth,PanelTop+NavigationHeight));
-        if(Directory)Blocked.Add(FSlateRect(MapLeft,PanelTop,MapLeft+DirectoryWidth,Design.Y-SidebarBottom));
-        if(Inspector)Blocked.Add(FSlateRect(Design.X-20-DetailsWidth,PanelTop,Design.X-20,PanelTop+InspectorHeight));
+        TArray<FSlateRect> Blocked=FloatingOcclusions(L,Design);Blocked.Add(FSlateRect(0,0,Design.X,HeaderHeight));
+        Blocked.Add(DirectoryRect(Design));
+        Blocked.Add(InspectorRect(Design));
         if(InterfaceState&&InterfaceState->LayersOpen)Blocked.Add(FSlateRect(Design.X-330,58,Design.X-20,474));
         if(InterfaceState&&InterfaceState->CameraOpen)Blocked.Add(FSlateRect(Design.X-238,58,Design.X-20,272));
         if(InterfaceState&&InterfaceState->PlansOpen)Blocked.Add(FSlateRect(Design.X-286,58,Design.X-106,194));
@@ -686,7 +711,7 @@ public:
         float W=(G.GetLocalSize().X-8)/2;
         for(int I=0;I<4;I++){FVector2D P((I%2)*(W+8),(I/2)*82);Surface(O,Layer,G,P,{W,74},C(0x282F2F),C(0x46504F),6,.65f);
             Label(O,Layer+1,G,Names[I],P+FVector2D(11,9),9,Muted);
-            Label(O,Layer+1,G,Origins&&!Energy&&I==3&&Values[0]<1.e-7?TEXT("—"):Num(Values[I],Energy?1:2),P+FVector2D(11,28),23,I==0?Mint:Ink);
+            Label(O,Layer+1,G,Origins&&!Energy&&I==3&&Values[0]<1.e-7?TEXT("—"):Num(Values[I],Energy?1:(L->Moscow?0:2)),P+FVector2D(11,28),21,I==0?Mint:Ink);
         }return Layer+2;
     }
 private:TWeakObjectPtr<UWorld> World;
@@ -723,7 +748,7 @@ public:
     SLATE_BEGIN_ARGS(SExhibit){} SLATE_ARGUMENT(UWorld*,World) SLATE_END_ARGS()
     void Construct(const FArguments&A) {
         World=A._World;
-        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"));
+        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
         State=MakeShared<FInterfaceState>();InterfaceState=State;
         SetCanTick(true);
         Panel=FSlateRoundedBoxBrush(C(0x242A2B),7.f,C(0x46504F),.65f);
@@ -737,40 +762,33 @@ public:
         SliderStyle.SetNormalBarImage(Rail).SetHoveredBarImage(Rail).SetDisabledBarImage(Rail)
             .SetNormalThumbImage(Handle).SetHoveredThumbImage(Handle).SetDisabledThumbImage(Handle).SetBarThickness(2);
         auto Content=SNew(SConstraintCanvas);
-        Content->AddSlot().Anchors(FAnchors(0,0,1,1)).Alignment(FVector2D(0,0)).Offset(FMargin(0))[SAssignNew(MapLayer,SMapLayer).World(World.Get()).SelectionAttempt_Lambda([this]{InspectorDismissed=false;State->DirectoryOpen=false;CloseMenus();})];
+        Content->AddSlot().Anchors(FAnchors(0,0,1,1)).Alignment(FVector2D(0,0)).Offset(FMargin(0))[SAssignNew(MapLayer,SMapLayer).World(World.Get()).SelectionAttempt_Lambda([this]{InspectorDismissed=false;State->DirectoryOpen=true;CloseMenus();})];
         Root=Content;
         Header=FSlateRoundedBoxBrush(C(0x202526),0.f);
         CornerBackdrop=FSlateRoundedBoxBrush(C(0x202526).CopyWithNewOpacity(.6f),3.f);
-        Root->AddSlot().Anchors(FAnchors(0,0,1,0)).Alignment(FVector2D(0,0)).Offset(FMargin(0,0,0,HeaderHeight))[SNew(SBorder).BorderImage(&Header).Padding(FMargin(20,9))[MakeHeader()]];
-        Root->AddSlot().Anchors(FAnchors(0,0)).Alignment(FVector2D(0,0)).Offset(FMargin(12,PanelTop,NavigationWidth,NavigationHeight))[MakePrimaryNavigation()];
+        Root->AddSlot().Anchors(FAnchors(0,0,1,0)).Alignment(FVector2D(0,0)).Offset(FMargin(0,0,0,HeaderHeight))[SNew(SInstrumentPanel).Padding(FMargin(20,9))[MakeHeader()]];
         auto MapLeftPanel=MakeLeft();MapLeftPanel->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Collapsed:EVisibility::Visible;}));
         auto InteriorLeftPanel=MakeInteriorLeft();InteriorLeftPanel->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));
-        auto Directory=Card(SNew(SVerticalBox)+SVerticalBox::Slot().AutoHeight().Padding(0,0,0,12)[SNew(SHorizontalBox)+SHorizontalBox::Slot().FillWidth(1)[Text(TEXT("对象目录"),15)]+SHorizontalBox::Slot().AutoWidth()[Button(TEXT("ui:directory"),TEXT("收起"),28,11)]]+SVerticalBox::Slot().FillHeight(1)[SNew(SOverlay)+SOverlay::Slot()[MapLeftPanel]+SOverlay::Slot()[InteriorLeftPanel]],FMargin(14));
-        Directory->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->DirectoryOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(0,0,0,1)).Alignment(FVector2D(0,0)).Offset(FMargin(MapLeft,PanelTop,DirectoryWidth,SidebarBottom))[Directory];
+        auto Directory=Card(SNew(SVerticalBox)+SVerticalBox::Slot().AutoHeight().Padding(0,0,0,12)[MakePrimaryNavigation()]+SVerticalBox::Slot().FillHeight(1)[SNew(SOverlay)+SOverlay::Slot()[MapLeftPanel]+SOverlay::Slot()[InteriorLeftPanel]],FMargin(14));
+        Root->AddSlot().Anchors(FAnchors(0,0,0,1)).Alignment(FVector2D(0,0)).Offset(FMargin(18,PanelTop,DirectoryWidth,SidebarBottom))[Directory];
         auto MapRightPanel=MakeRight();MapRightPanel->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Collapsed:EVisibility::Visible;}));
         auto InteriorRightPanel=MakeInteriorRight();InteriorRightPanel->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));
-        auto Inspector=Card(SNew(SVerticalBox)+SVerticalBox::Slot().AutoHeight().Padding(0,0,0,12)[SNew(SHorizontalBox)+SHorizontalBox::Slot().FillWidth(1)[Text([this]{return State->Module==TEXT("analysis")?TEXT("运行分析"):TEXT("对象详情");},12,Muted)]+SHorizontalBox::Slot().AutoWidth()[Button(TEXT("ui:inspector-close"),TEXT("×"),24,14)]]+SVerticalBox::Slot().FillHeight(1)[SNew(SScrollBox)+SScrollBox::Slot()[SNew(SOverlay)+SOverlay::Slot()[MapRightPanel]+SOverlay::Slot()[InteriorRightPanel]]],FMargin(14));
-        Inspector->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InspectorVisible()?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,PanelTop,DetailsWidth,InspectorHeight))[Inspector];
-        auto Context=MakeContextStrip();Context->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->Module==TEXT("analysis")&&!InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(0,0,1,0)).Alignment(FVector2D(0,0)).Offset(FMargin(MapLeft,PanelTop,MapRight+DetailsWidth+12,32))[Context];
-        Root->AddSlot().Anchors(FAnchors(.5f,1)).Alignment(FVector2D(.5f,1)).Offset(FMargin(0,-PlayerBottom,PlayerWidth,PlayerHeight))[MakeTimeline()];
-        Root->AddSlot().Anchors(FAnchors(1,1)).Alignment(FVector2D(1,1)).Offset(FMargin(-20,-5,286,14))[SNew(SBorder).BorderImage(&CornerBackdrop).Padding(FMargin(6,0)).VAlign(VAlign_Center)[Text(CopyrightText,9,C(0xCCD2D1))]];
-        Root->AddSlot().Anchors(FAnchors(0,1)).Alignment(FVector2D(0,1)).Offset(FMargin(20,-5,320,14))[SNew(SBorder).BorderImage(&CornerBackdrop).Padding(FMargin(6,0)).VAlign(VAlign_Center)[Text([this]{auto*L=Lab();return L&&L->Moscow?TEXT("199站同源事件 · OD流线示意"):L&&L->StationInterior?TEXT("站内布局示意 · 合成事件模拟"):TEXT("公共需求为聚合车流 · 连续代表周");},9,C(0xCCD2D1))]];
-        auto Experiment=MakeExperiment();
-        Experiment->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{auto*L=Lab();return L&&L->ExperimentOpen&&!L->StationInterior?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(0,1,1,1)).Alignment(FVector2D(0,1)).Offset(FMargin(MapLeft,-74,MapRight,136))[Experiment];
+        auto Inspector=Card(SNew(SVerticalBox)+SVerticalBox::Slot().AutoHeight().Padding(0,0,0,12)[Text(TEXT("运行状态与对象详情"),12,Muted)]+SVerticalBox::Slot().FillHeight(1)[SNew(SScrollBox)+SScrollBox::Slot()[SNew(SOverlay)+SOverlay::Slot()[MapRightPanel]+SOverlay::Slot()[InteriorRightPanel]]],FMargin(14));
+        Root->AddSlot().Anchors(FAnchors(1,0,1,1)).Alignment(FVector2D(1,0)).Offset(FMargin(-18,PanelTop,DetailsWidth,SidebarBottom))[Inspector];
+        Root->AddSlot().Anchors(FAnchors(0,0,1,0)).Alignment(FVector2D(0,0)).Offset(FMargin(MapLeft,PanelTop,MapRight,34))[MakeToolbar()];
+        Root->AddSlot().Anchors(FAnchors(0,1,1,1)).Alignment(FVector2D(0,1)).Offset(FMargin(18,-PlayerBottom,18,PlayerHeight))[MakeTimeline()];
+        Root->AddSlot().Anchors(FAnchors(1,1)).Alignment(FVector2D(1,1)).Offset(FMargin(-20,-2,286,14))[Text(CopyrightText,9,C(0xCCD2D1))];
+        Root->AddSlot().Anchors(FAnchors(0,1)).Alignment(FVector2D(0,1)).Offset(FMargin(20,-2,440,14))[Text([this]{return IsMoscow()?TEXT("199站同源事件 · 站内布局与OD流线示意"):TEXT("真实地理 · 合成运行参数");},9,Muted)];
+        auto Experiment=MakeExperiment();Experiment->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{auto*L=Lab();return L&&L->ExperimentOpen&&!L->StationInterior?EVisibility::Visible:EVisibility::Collapsed;}));
+        Root->AddSlot().Anchors(FAnchors(0,1,1,1)).Alignment(FVector2D(0,1)).Offset(FMargin(MapLeft,-SidebarBottom-8,MapRight,140))[Experiment];
         auto Layers=MakeLayerMenu();Layers->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->LayersOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,58,310,416))[Layers];
+        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,84,310,416))[Layers];
         auto Camera=MakeCameraMenu();Camera->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->CameraOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,58,218,214))[Camera];
+        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,84,218,214))[Camera];
         auto Plans=MakePlanMenu();Plans->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->PlansOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-106,58,180,136))[Plans];
+        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-106,84,180,136))[Plans];
         auto Years=MakeYearMenu();Years->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->YearsOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,58,98,136))[Years];
-        auto Replay=MakeReplayMenu();Replay->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->ReplayOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(.5f,1)).Alignment(FVector2D(1,1)).Offset(FMargin(PlayerWidth*.5f,-PlayerBottom-PlayerHeight-8,ReplayWidth,ReplayHeight))[Replay];
+        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,84,98,136))[Years];
         ChildSlot[SNew(SDPIScaler).DPIScale_Lambda([this]{return LayoutScale;})[Content]];
     }
     virtual void Tick(const FGeometry&G,double Time,float Dt) override {
@@ -779,7 +797,7 @@ public:
         const FVector2D Available=G.GetLocalSize();
         if(Available.X>0&&Available.Y>0)LayoutScale=FMath::Max(.1f,FMath::Min(Available.X/1280.f,Available.Y/720.f));
         const FString Selection=SelectionFingerprint();if(Selection!=LastSelection){InspectorDismissed=false;LastSelection=Selection;}
-        State->InspectorVisible=InspectorVisible();
+        State->DirectoryOpen=true;State->InspectorVisible=true;
         RefreshInteriorLists();
     }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&Out,int32 Layer,const FWidgetStyle&WidgetStyle,bool Enabled)const override {
@@ -823,13 +841,13 @@ public:
         const FVector2D OriginalCursor=App.GetCursorPos();
         const uint32 User=App.GetUserIndexForMouse(),Pointer=FSlateApplication::CursorPointerIndex;
         const TSet<FKey> Released;TSet<FKey> Pressed;Pressed.Add(EKeys::LeftMouseButton);
-        Window->BringToFront(true);App.SetCursorPos(Position);
+        if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"))){Window->BringToFront(true);App.SetCursorPos(Position);}
         const FPointerEvent Move(User,Pointer,Position,Position,Released,EKeys::Invalid,0,FModifierKeysState());App.ProcessMouseMoveEvent(Move,false);
         const FPointerEvent Down(User,Pointer,Position,Position,Pressed,EKeys::LeftMouseButton,0,FModifierKeysState());
         const bool DownHandled=App.ProcessMouseButtonDownEvent(Window->GetNativeWindow(),Down);
         const FPointerEvent Up(User,Pointer,Position,Position,Released,EKeys::LeftMouseButton,0,FModifierKeysState());const bool UpHandled=App.ProcessMouseButtonUpEvent(Up);
         Evidence->SetBoolField(TEXT("down_handled"),DownHandled);Evidence->SetBoolField(TEXT("up_handled"),UpHandled);Evidence->SetBoolField(TEXT("dispatched"),DownHandled||UpHandled);
-        App.SetCursorPos(OriginalCursor);
+        if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen")))App.SetCursorPos(OriginalCursor);
         const FPointerEvent Restore(User,Pointer,OriginalCursor,Position,Released,EKeys::Invalid,0,FModifierKeysState());App.ProcessMouseMoveEvent(Restore,false);
         UE_LOG(LogTemp,Display,TEXT("Harbin real Slate click: %s position=%s action=%s interior=%d"),*Key,*Position.ToString(),*L->LastAction,L->StationInterior);
         return DownHandled||UpHandled;
@@ -844,7 +862,7 @@ public:
         Evidence->SetNumberField(TEXT("before_x"),Before.X);Evidence->SetNumberField(TEXT("before_y"),Before.Y);Evidence->SetNumberField(TEXT("after_x"),Position.X);Evidence->SetNumberField(TEXT("after_y"),Position.Y);
         FSlateRect TargetRect;if(Key.StartsWith(TEXT("label:"))&&MapLayer->ObjectLabelRect(Key.Mid(6),TargetRect)){}else{const auto&G=Target->GetCachedGeometry();const auto A=Canvas.AbsoluteToLocal(G.LocalToAbsolute(FVector2D::ZeroVector)),B=Canvas.AbsoluteToLocal(G.LocalToAbsolute(G.GetLocalSize()));TargetRect=FSlateRect(A.X,A.Y,B.X,B.Y);}
         TArray<TSharedPtr<FJsonValue>> Rect;for(float N:{TargetRect.Left,TargetRect.Top,TargetRect.Right,TargetRect.Bottom})Rect.Add(MakeShared<FJsonValueNumber>(N));Evidence->SetArrayField(TEXT("target_rect"),Rect);
-        Window->BringToFront(true);App.SetCursorPos(Position);const TSet<FKey> Released;
+        if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"))){Window->BringToFront(true);App.SetCursorPos(Position);}const TSet<FKey> Released;
         const FPointerEvent Move(App.GetUserIndexForMouse(),FSlateApplication::CursorPointerIndex,Position,Before,Released,EKeys::Invalid,0,FModifierKeysState());
         Evidence->SetBoolField(TEXT("move_handled"),App.ProcessMouseMoveEvent(Move,false));Evidence->SetBoolField(TEXT("dispatched"),true);return true;
     }
@@ -860,9 +878,9 @@ public:
         Evidence->SetBoolField(TEXT("hit_target"),true);Evidence->SetNumberField(TEXT("start_x"),LocalStart.X);Evidence->SetNumberField(TEXT("start_y"),LocalStart.Y);Evidence->SetNumberField(TEXT("end_x"),LocalEnd.X);Evidence->SetNumberField(TEXT("end_y"),LocalEnd.Y);Evidence->SetNumberField(TEXT("screen_start_x"),Start.X);Evidence->SetNumberField(TEXT("screen_start_y"),Start.Y);Evidence->SetNumberField(TEXT("screen_end_x"),End.X);Evidence->SetNumberField(TEXT("screen_end_y"),End.Y);Evidence->SetNumberField(TEXT("minute_before"),L->Minute);
         const FVector2D A=Canvas.AbsoluteToLocal(SliderGeometry.LocalToAbsolute(FVector2D::ZeroVector)),B=Canvas.AbsoluteToLocal(SliderGeometry.LocalToAbsolute(Size));TArray<TSharedPtr<FJsonValue>> Rect;for(double N:{A.X,A.Y,B.X,B.Y})Rect.Add(MakeShared<FJsonValueNumber>(N));Evidence->SetArrayField(TEXT("target_rect"),Rect);
         const uint32 User=App.GetUserIndexForMouse(),Pointer=FSlateApplication::CursorPointerIndex;const TSet<FKey> Released;TSet<FKey> Pressed;Pressed.Add(EKeys::LeftMouseButton);const FVector2D Before=App.GetCursorPos();
-        Window->BringToFront(true);App.SetCursorPos(Start);const FPointerEvent Approach(User,Pointer,Start,Before,Released,EKeys::Invalid,0,FModifierKeysState());App.ProcessMouseMoveEvent(Approach,false);
+        if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen"))){Window->BringToFront(true);App.SetCursorPos(Start);}const FPointerEvent Approach(User,Pointer,Start,Before,Released,EKeys::Invalid,0,FModifierKeysState());App.ProcessMouseMoveEvent(Approach,false);
         const FPointerEvent Down(User,Pointer,Start,Start,Pressed,EKeys::LeftMouseButton,0,FModifierKeysState());const bool DownHandled=App.ProcessMouseButtonDownEvent(Window->GetNativeWindow(),Down);
-        App.SetCursorPos(End);const FPointerEvent Move(User,Pointer,End,Start,Pressed,EKeys::Invalid,0,FModifierKeysState());const bool MoveHandled=App.ProcessMouseMoveEvent(Move,false);
+        if(!FParse::Param(FCommandLine::Get(),TEXT("RenderOffscreen")))App.SetCursorPos(End);const FPointerEvent Move(User,Pointer,End,Start,Pressed,EKeys::Invalid,0,FModifierKeysState());const bool MoveHandled=App.ProcessMouseMoveEvent(Move,false);
         const FPointerEvent Up(User,Pointer,End,Start,Released,EKeys::LeftMouseButton,0,FModifierKeysState());const bool UpHandled=App.ProcessMouseButtonUpEvent(Up);
         Evidence->SetBoolField(TEXT("down_handled"),DownHandled);Evidence->SetBoolField(TEXT("move_handled"),MoveHandled);Evidence->SetBoolField(TEXT("up_handled"),UpHandled);Evidence->SetBoolField(TEXT("dispatched"),DownHandled&&UpHandled);Evidence->SetNumberField(TEXT("minute_after"),L->Minute);return DownHandled&&UpHandled;
     }
@@ -890,36 +908,31 @@ private:
     }
     bool InInterior()const{auto*L=Lab();return L&&L->StationInterior;}
     FString SelectionFingerprint()const{auto*L=Lab();if(!L)return TEXT("");return L->SelectionKind+TEXT(":")+L->Selected+TEXT(":")+L->InteriorSelection+TEXT(":")+FString::FromInt(L->Cell)+TEXT(":")+FString::FromInt(L->Region);}
-    bool InspectorVisible()const{
-        auto*L=Lab();if(!L||InspectorDismissed||State->Module==TEXT("experiment"))return false;
-        if(State->Module==TEXT("analysis"))return true;
-        if(L->StationInterior)return InteriorItem(TEXT("bays"),L->InteriorSelection).IsValid()||InteriorItem(TEXT("vehicles"),L->InteriorSelection).IsValid();
-        return L->SelectionKind!=TEXT("overview");
-    }
+    bool InspectorVisible()const{return true;}
     void CloseMenus(){State->LayersOpen=State->CameraOpen=State->PlansOpen=State->YearsOpen=State->ReplayOpen=false;}
     FString OccupantOfBay(const FString& Id)const{auto*L=Lab();if(!L||Id.IsEmpty())return TEXT("");for(const auto&V:InteriorItems(TEXT("vehicles"))){auto Vehicle=V->AsObject();if(Field(Vehicle,TEXT("bay_id"))==Id&&Number(Vehicle,TEXT("enter_min"))<=L->Minute&&L->Minute<Number(Vehicle,TEXT("leave_min")))return Field(Vehicle,TEXT("id"),TEXT(""));}return TEXT("");}
     void Dispatch(const FString&K){
         auto*L=Lab();if(!L)return;
         if(K.StartsWith(TEXT("ui:"))){L->LastAction=K;
-            if(K==TEXT("ui:directory")){State->DirectoryOpen=!State->DirectoryOpen;CloseMenus();}
+            if(K==TEXT("ui:directory")){State->DirectoryOpen=true;CloseMenus();}
             else if(K==TEXT("ui:inspector-close"))InspectorDismissed=true;
             else if(K==TEXT("ui:scene")){if(State->Module!=TEXT("scene"))InspectorDismissed=true;State->Module=TEXT("scene");L->ExperimentOpen=false;CloseMenus();}
             else if(K==TEXT("ui:analysis")){State->Module=TEXT("analysis");L->ExperimentOpen=false;InspectorDismissed=false;CloseMenus();}
-            else if(K==TEXT("ui:experiment")){if(L->StationInterior)L->Action(TEXT("interior:exit"));State->Module=TEXT("experiment");L->ExperimentOpen=true;State->DirectoryOpen=false;CloseMenus();L->LastAction=K;}
+            else if(K==TEXT("ui:experiment")){if(L->StationInterior)L->Action(TEXT("interior:exit"));State->Module=TEXT("experiment");L->ExperimentOpen=true;State->DirectoryOpen=true;CloseMenus();L->LastAction=K;}
             else if(K==TEXT("ui:layers")){const bool Open=!State->LayersOpen;CloseMenus();State->LayersOpen=Open;}
             else if(K==TEXT("ui:camera")){const bool Open=!State->CameraOpen;CloseMenus();State->CameraOpen=Open;}
             else if(K==TEXT("ui:plans")){const bool Open=!State->PlansOpen;CloseMenus();State->PlansOpen=Open;}
             else if(K==TEXT("ui:years")){const bool Open=!State->YearsOpen;CloseMenus();State->YearsOpen=Open;}
             else if(K==TEXT("ui:replay")||K==TEXT("ui:replay-clock")){const bool Open=!State->ReplayOpen;CloseMenus();State->ReplayOpen=Open;}
             else if(K.StartsWith(TEXT("ui:objects-")))DirectoryGroup=K.Mid(11);
-            else if(K==TEXT("ui:related-vehicle")){const FString Vehicle=OccupantOfBay(SelectedInteriorBay());if(!Vehicle.IsEmpty()){State->DirectoryOpen=false;InspectorDismissed=false;L->Action(TEXT("interior:vehicle:")+Vehicle);}}
-            State->InspectorVisible=InspectorVisible();return;
+            else if(K==TEXT("ui:related-vehicle")){const FString Vehicle=OccupantOfBay(SelectedInteriorBay());if(!Vehicle.IsEmpty()){State->DirectoryOpen=true;InspectorDismissed=false;L->Action(TEXT("interior:vehicle:")+Vehicle);}}
+            State->DirectoryOpen=true;State->InspectorVisible=true;return;
         }
-        if(K.StartsWith(TEXT("site:"))||K.StartsWith(TEXT("region:"))||K.StartsWith(TEXT("cell:"))||K==TEXT("bus")||K.StartsWith(TEXT("interior:bay:"))||K.StartsWith(TEXT("interior:vehicle:"))||K.StartsWith(TEXT("interior:charger:"))){State->DirectoryOpen=false;InspectorDismissed=false;}
+        if(K.StartsWith(TEXT("site:"))||K.StartsWith(TEXT("region:"))||K.StartsWith(TEXT("cell:"))||K==TEXT("bus")||K.StartsWith(TEXT("interior:bay:"))||K.StartsWith(TEXT("interior:vehicle:"))||K.StartsWith(TEXT("interior:charger:"))){State->DirectoryOpen=true;InspectorDismissed=false;}
         if(K.StartsWith(TEXT("plan:"))||K.StartsWith(TEXT("year:"))||K.StartsWith(TEXT("interior:"))||K==TEXT("overview")||K==TEXT("bus"))CloseMenus();
         L->Action(K);
         if(K==TEXT("interior:exit")){InspectorDismissed=true;LastSelection=SelectionFingerprint();}
-        State->InspectorVisible=InspectorVisible();
+        State->DirectoryOpen=true;State->InspectorVisible=true;
     }
     void RefreshControlEvidence()const{
         if(!MapLayer)return;State->Controls.Reset();auto&App=FSlateApplication::Get();const FGeometry&Canvas=MapLayer->GetCachedGeometry();
@@ -1107,7 +1120,7 @@ private:
         Heading(Analysis,TEXT("已完成会话 · 等待统计"));
         Analysis->AddSlot().AutoHeight().Padding(0,0,0,8)[Row(TEXT("平均等待"),[this]{auto*L=Lab();return L&&L->InteriorMetric(TEXT("completed"))>0?Num(L->InteriorMetric(TEXT("avg_wait_min")))+TEXT(" 分钟"):TEXT("暂无样本");})];
         Analysis->AddSlot().AutoHeight()[Row(TEXT("95% 等待时长"),[this]{auto*L=Lab();return L&&L->InteriorMetric(TEXT("completed"))>0?Num(L->InteriorMetric(TEXT("p95_wait_min")))+TEXT(" 分钟"):TEXT("暂无样本");})];
-        Analysis->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->Module==TEXT("analysis")?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Analysis];
+        Analysis->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return EVisibility::Visible;}));V->AddSlot().AutoHeight()[Analysis];
         auto Placement=Text([this]{auto*L=Lab();return L?L->PlacementLabel():FString();},10,Muted);Placement->SetAutoWrapText(true);V->AddSlot().AutoHeight().Padding(0,16,0,0)[Placement];
         auto Note=Text([this]{return TEXT("模拟来源：")+Field(InteriorDetail(),TEXT("source"),TEXT("合成离散事件模拟"));},10,Muted);Note->SetAutoWrapText(true);V->AddSlot().AutoHeight().Padding(0,16,0,0)[Note];
         return V;
@@ -1132,20 +1145,16 @@ private:
     }
     bool IsMoscow()const{return (Lab()&&Lab()->Moscow)||FParse::Param(FCommandLine::Get(),TEXT("LabMoscow"));}
     TSharedRef<SWidget> MakeHeader() {
-        auto H=SNew(SHorizontalBox);
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,22,0)[Text([this]{return IsMoscow()?TEXT("MOSCOW / 充电网络仿真"):TEXT("HARBIN / 充电网络仿真");},14,Ink)];
-        H->AddSlot().FillWidth(1).VAlign(VAlign_Center).Padding(0,0,14,0)[Text([this]{auto*L=Lab();if(InInterior())return (L->Moscow?FString::Printf(TEXT("MOS %03d"),FCString::Atoi(*L->Selected.Mid(1))+1):L->Selected.ToUpper())+TEXT(" / ")+InteriorObjectName(L->InteriorSelection);return ContextTitle();},12,Muted)];
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,12,0)[MakeToolbar()];
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,6,0)[SNew(SBox).WidthOverride(126)[Button(TEXT("ui:plans"),[this]{auto*L=Lab();if(L&&L->Moscow)return L->ScenarioLabel()+TEXT(" ▾");return (L&&L->Plan==TEXT("existing")?FString(TEXT("现网诊断")):L&&L->Plan==TEXT("energy")?FString(TEXT("能源示范")):FString(TEXT("联合新扩建")))+TEXT("  ▾");},30,11)]];
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(78)[Button(TEXT("ui:years"),[this]{auto*L=Lab();if(L&&L->Moscow)return FString(TEXT("199站 ▾"));return FString::FromInt(!L||L->Node==TEXT("root")?2026:L->Node==TEXT("y27")?2027:2028)+TEXT("  ▾");},30,11)]];
-        return H;
+        auto V=SNew(SVerticalBox);auto H=SNew(SHorizontalBox);
+        H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{return IsMoscow()?TEXT("MOSCOW / 充电网络仿真"):TEXT("HARBIN / 充电网络仿真");},19,Ink)];
+        H->AddSlot().AutoWidth().Padding(8,0)[Button(TEXT("ui:plans"),[this]{auto*L=Lab();return L&&L->Moscow?L->ScenarioLabel()+TEXT(" ▾"):TEXT("建设方案 ▾");},30,11)];
+        H->AddSlot().AutoWidth().Padding(0,0,8,0)[Button(TEXT("ui:years"),[this]{return IsMoscow()?TEXT("199站 / 347台 ▾"):TEXT("年份 ▾");},30,11)];
+        H->AddSlot().AutoWidth()[Button(TEXT("fullscreen"),TEXT("全屏 F11"),30,11)];V->AddSlot().AutoHeight()[H];
+        auto Metrics=SNew(SHorizontalBox);const TCHAR*Names[]={TEXT("请求服务率"),TEXT("电量服务率"),TEXT("当前等待"),TEXT("网购功率")};
+        for(int I=0;I<4;I++)Metrics->AddSlot().AutoWidth().Padding(0,8,24,0)[Text([this,I,Names]{auto*L=Lab();if(!L||!L->Result)return FString(TEXT("准备数据…"));FString Value=I<2?Num(L->Result->GetObjectField(TEXT("summary"))->GetNumberField(I==0?TEXT("request_service_rate"):TEXT("energy_service_rate"))*100,2)+TEXT(" %"):Num(Total(I==2?TEXT("waiting"):TEXT("grid")),I==2?0:1)+(I==2?TEXT(" 辆"):TEXT(" kW"));return FString(Names[I])+TEXT("  ")+Value;},11,I<2?Mint:Ink)];
+        Metrics->AddSlot().FillWidth(1).VAlign(VAlign_Bottom)[Text([this]{auto*L=Lab();return L?L->Status:TEXT("");},9,Muted)];V->AddSlot().AutoHeight()[Metrics];return V;
     }
-    TSharedRef<SWidget> MakePrimaryNavigation(){
-        auto V=SNew(SVerticalBox);
-        const TCHAR*Keys[]={TEXT("ui:scene"),TEXT("ui:analysis"),TEXT("ui:experiment")};const TCHAR*Names[]={TEXT("场景"),TEXT("分析"),TEXT("实验")};
-        for(int I=0;I<3;I++)V->AddSlot().AutoHeight().Padding(0,0,0,I<2?6:0)[Button(Keys[I],Names[I],40,11)];
-        return V;
-    }
+    TSharedRef<SWidget> MakePrimaryNavigation(){auto H=SNew(SHorizontalBox);const TCHAR*Keys[]={TEXT("ui:scene"),TEXT("ui:analysis"),TEXT("ui:experiment")};const TCHAR*Names[]={TEXT("场景"),TEXT("分析"),TEXT("实验")};for(int I=0;I<3;I++)H->AddSlot().FillWidth(1).Padding(0,0,I<2?5:0,0)[Button(Keys[I],Names[I],32,10)];return H;}
     TSharedRef<SWidget> MakeContextStrip(){
         auto H=SNew(SHorizontalBox);H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{auto*L=Lab();if(!L||!L->Result)return FString(TEXT("等待仿真结果…"));
             if(L->StationInterior)return L->Selected.ToUpper()+TEXT("  充电 ")+Num(L->InteriorMetric(TEXT("charging")),0)+TEXT(" 辆  ·  等待 ")+Num(L->InteriorMetric(TEXT("waiting")),0)+TEXT(" 辆  ·  功率 ")+Num(L->InteriorMetric(TEXT("power_kw")),1)+TEXT(" kW  ·  完成 ")+Num(L->InteriorMetric(TEXT("completed")),0)+TEXT(" 次");
@@ -1185,7 +1194,7 @@ private:
     }
     TSharedRef<SWidget> MakeToolbar() {
         auto H=SNew(SHorizontalBox);
-        H->AddSlot().AutoWidth()[Button(TEXT("ui:directory"),TEXT("目录"),30,11)];
+
         auto Station=Button(TEXT("interior:overview"),TEXT("全景"),30,11);Station->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Station];
         auto Exit=Button(TEXT("interior:exit"),TEXT("返回城市"),30,11);Exit->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Exit];
         auto Overview=Button(TEXT("overview"),TEXT("总览"),30,11);Overview->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Collapsed:EVisibility::Visible;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Overview];
@@ -1205,7 +1214,7 @@ private:
         V->AddSlot().AutoHeight().Padding(0,0,0,14)[Text([this]{auto*L=Lab();if(!L)return FString();return L->SelectionKind==TEXT("site")?L->SiteState(L->Selected)+TEXT("  /  ")+L->WindowLabel():L->SelectionKind==TEXT("bus")?L->BusState:L->DetailTab==TEXT("energy")?FString(TEXT("能源统计范围：全片区")):L->WindowLabel()+TEXT("  /  需求发生地统计");},10,Mint)];
         auto Tabs=SNew(SHorizontalBox);const TCHAR* Keys[]={TEXT("flow"),TEXT("energy"),TEXT("build")};const TCHAR* Labels[]={TEXT("需求"),TEXT("能源"),TEXT("建设")};
         for(int I=0;I<(IsMoscow()?2:3);I++)Tabs->AddSlot().FillWidth(1).Padding(0,0,5,0)[Button(FString(TEXT("detail:"))+Keys[I],Labels[I],32,11)];
-        Tabs->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->Module==TEXT("analysis")?EVisibility::Visible:EVisibility::Collapsed;}));
+        Tabs->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return EVisibility::Visible;}));
         V->AddSlot().AutoHeight().Padding(0,0,0,12)[Tabs];
         auto Metrics=SNew(SBox).HeightOverride(162)[SNew(SMetricGrid).World(World.Get())];
         Metrics->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return ShowOperation()?EVisibility::Visible:EVisibility::Collapsed;}));V->AddSlot().AutoHeight()[Metrics];
@@ -1271,17 +1280,24 @@ private:
         Legend->AddSlot().FillWidth(1)[Text([this]{auto*L=Lab();if(!L)return FString();if(L->MapMode==TEXT("region"))return FString(TEXT("深色地面：功能分区  ·  小区细边界  ·  虚线：情景电网"));return FString(TEXT("蓝灰 0  →  金黄  →  红 "))+Num(L->HeatMaximum(),2)+(L->HeatEnergy?TEXT(" kWh"):TEXT(" 次"))+TEXT("  · 本结果整周固定色标");},9,Muted)];
         V->AddSlot().AutoHeight().Padding(0,9,0,0)[Legend];return Card(V,FMargin(12,6));}
     TSharedRef<SWidget> MakeTimeline() {
-        auto H=SNew(SHorizontalBox);
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,8,0)[Button(TEXT("play"),[this]{auto*L=Lab();return L&&L->Playing?TEXT("暂停"):TEXT("播放");},28,11)];
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,10,0)[Button(TEXT("ui:replay-clock"),[this]{auto*L=Lab();const TCHAR*Days[]={TEXT("一"),TEXT("二"),TEXT("三"),TEXT("四"),TEXT("五"),TEXT("六"),TEXT("日")};if(L&&L->Moscow)return FString(L->Minute<1440?TEXT("当日 "):TEXT("次日 "))+Clock(L->Minute);return FString(TEXT("周"))+Days[L?FMath::Clamp((int)(L->Minute/1440),0,6):0]+TEXT(" ")+(L?Clock(L->Minute):TEXT("09:00"));},28,11)];
+        auto V=SNew(SVerticalBox);auto H=SNew(SHorizontalBox);
+        H->AddSlot().AutoWidth().Padding(0,0,12,0)[Button(TEXT("play"),[this]{return Lab()&&Lab()->Playing?TEXT("暂停回放"):TEXT("播放回放");},30,11)];
+        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(0,0,18,0)[Text([this]{auto*L=Lab();return L?FString(L->Minute<1440?TEXT("当日 "):TEXT("次日 "))+Clock(L->Minute):TEXT("");},13,Ink)];
+        H->AddSlot().AutoWidth().Padding(0,0,12,0)[Button(TEXT("speed"),[this]{auto*L=Lab();return L?Num(L->Speed,0)+TEXT(" 分/秒"):TEXT("");},30,11)];
+        H->AddSlot().AutoWidth().Padding(0,0,12,0)[Button(TEXT("time:540"),TEXT("早高峰 09:00"),30,10)];
+        H->AddSlot().AutoWidth().Padding(0,0,12,0)[Button(TEXT("time:1080"),TEXT("晚高峰 18:00"),30,10)];
+        auto TimeEntry=SNew(SEditableTextBox).Font(Font(11)).ForegroundColor(Ink).BackgroundColor(C(0x202526)).Padding(FMargin(8,4)).Text_Lambda([this]{return Txt(Lab()?Clock(Lab()->Minute):TEXT("09:00"));})
+            .OnTextCommitted_Lambda([this](const FText&T,ETextCommit::Type Commit){if(Commit!=ETextCommit::OnEnter)return;TArray<FString>A;T.ToString().ParseIntoArray(A,TEXT(":"));if(A.Num()!=2||!A[0].IsNumeric()||!A[1].IsNumeric())return;int H=FCString::Atoi(*A[0]),M=FCString::Atoi(*A[1]);if(H>=0&&H<24&&M>=0&&M<60)Dispatch(FString::Printf(TEXT("time:%d"),H*60+M));});
+        if(CaptureAcceptanceControls)Controls.FindOrAdd(TEXT("replay:time-entry")).Add(TimeEntry);
+        H->AddSlot().AutoWidth().Padding(0,0,12,0)[SNew(SBox).WidthOverride(80).HeightOverride(30)[TimeEntry]];
+        H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{return IsMoscow()?TEXT("24h到站 + 6h排空 · 拖动时间轴查看同一事件状态"):TEXT("代表周回放 · 拖动时间轴查看状态");},10,Muted)];V->AddSlot().AutoHeight()[H];
         auto Progress=SNew(SSlider).Style(&SliderStyle).SliderBarColor(C(0x596463)).SliderHandleColor(Mint).IsFocusable(false)
             .Value_Lambda([this]{auto*L=Lab();return L?(L->Moscow?L->Minute/(L->Horizon()-.01f):FMath::Fmod(L->Minute,1440.f)/1439.99f):0.f;})
-            .Locked_Lambda([this]{auto*L=Lab();return !L||L->Busy;})
-            .OnValueChanged_Lambda([this](float V){if(auto*L=Lab()){L->Playing=false;L->SetMinute(L->Moscow?V*(L->Horizon()-.01f):FMath::FloorToInt(L->Minute/1440)*1440+V*1439.99f);}});
+            .Locked_Lambda([this]{return !Lab()||Lab()->Busy;}).OnValueChanged_Lambda([this](float X){if(auto*L=Lab()){L->Playing=false;L->SetMinute(L->Moscow?X*(L->Horizon()-.01f):FMath::FloorToInt(L->Minute/1440)*1440+X*1439.99f);}});
         if(CaptureAcceptanceControls)Controls.FindOrAdd(TEXT("replay:progress")).Add(Progress);ReplayProgress=Progress;
-        H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[SNew(SBox).HeightOverride(18)[Progress]];
-        H->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(10,0,0,0)[Button(TEXT("ui:replay"),TEXT("•••"),28,12)];
-        return Card(H,FMargin(8,6));
+        V->AddSlot().AutoHeight().Padding(0,10,0,4)[SNew(SBox).HeightOverride(18)[Progress]];auto Ticks=SNew(SHorizontalBox);
+        for(int I=0;I<(IsMoscow()?6:7);I++)Ticks->AddSlot().FillWidth(1).HAlign(I==0?HAlign_Left:I==(IsMoscow()?5:6)?HAlign_Right:HAlign_Center)[Text([this,I]{return FString::Printf(TEXT("%02d:00"),I*(IsMoscow()?6:4));},9,Muted)];
+        V->AddSlot().AutoHeight()[Ticks];return Card(V,FMargin(14,10));
     }
     TSharedRef<SWidget> MakeReplayMenu(){
         auto V=SNew(SVerticalBox);V->AddSlot().AutoHeight().Padding(0,0,0,12)[Text(TEXT("回放设置"),12,Ink)];

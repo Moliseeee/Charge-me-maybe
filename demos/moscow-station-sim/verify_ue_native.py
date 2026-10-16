@@ -16,14 +16,23 @@ def power(row,t):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('captures',type=Path);p.add_argument('data',type=Path);p.add_argument('exe',type=Path);p.add_argument('--report',type=Path,required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('captures',type=Path);p.add_argument('data',type=Path);p.add_argument('exe',type=Path);p.add_argument('--report',type=Path,required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--build-id',default='moscow-perimeter-20261016');a=p.parse_args()
     names=['overview','station','charger','vehicle','rewind','balanced','outage','baseline','final']
     observations=[]
     for name in names:
         f=a.captures/('mos-'+name+'.json');v=read(f);t=v['minute']
-        assert v['build_id']=='moscow-ue5-199-20261015'
+        assert v['build_id']==a.build_id
         image=f.with_suffix('.png').read_bytes();assert image[:8]==b'\x89PNG\r\n\x1a\n'
         assert struct.unpack('>II',image[16:24])==(a.width,a.height)
+        if a.build_id=='moscow-perimeter-20261016':
+            layout=v['layout'];assert layout['layout_variant']=='permanent-perimeter'
+            assert layout['surface_material']=='dark-frosted-glass'
+            assert layout['directory_open'] and layout['inspector_visible']
+            # All four permanent panels must leave a nonempty, unobscured map.
+            left,top,right,bottom=layout['map'];assert right-left>=600 and bottom-top>=400
+            assert layout['directory'][2]<left and layout['inspector'][0]>right
+            assert layout['topbar'][3]<top and layout['player'][1]>bottom
+            assert layout['player'][2]-layout['player'][0]>=layout['design_width']*.9
         result=read(a.data/f'replay_{v["plan"]}_root.json');assert len(v['stations'])==199
         for sid,station in result['station_pack']['stations'].items():
             expected=sum(power(row,t) for row in station['vehicles'])
@@ -38,7 +47,9 @@ def main():
             assert v['city_context']['roads_visible'] and v['city_context']['buildings_visible']
             assert v['station_placement']['embedded']
         if name=='charger':assert v['interior_selection'].endswith('_u1_p1') and v['ui_click']['dispatched']
-        if name=='vehicle':assert v['pick_evidence']['success'] and v['pick_evidence']['key'].startswith('interior:vehicle:')
+        if name=='vehicle':
+            assert v['pick_evidence']['success'] and v['pick_evidence']['key'].startswith('interior:vehicle:')
+            if a.build_id=='moscow-perimeter-20261016':assert v['ui_click']['dispatched'] and v['ui_click']['key'].startswith('model:interior:vehicle:')
         observations.append(dict(view=name,plan=v['plan'],minute=t,sites=199,screenshot_sha256=hashlib.sha256(image).hexdigest()))
     placement=read(a.data/'station_placements.json')
     assert not placement['verification']['blocked_sites']
