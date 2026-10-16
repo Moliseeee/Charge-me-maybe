@@ -1,8 +1,9 @@
-#include "LabInterface.h"
+﻿#include "LabInterface.h"
 #include "LabWorld.h"
 #include "LabEvent.h"
 #include "LabStationInterior.h"
 #include "LabGlassRenderer.h"
+#include "LabLocalization.h"
 #include "Components/PrimitiveComponent.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
@@ -52,14 +53,20 @@ struct FInterfaceState {
     TArray<TSharedPtr<FJsonValue>> Controls;
 };
 TSharedPtr<FInterfaceState> InterfaceState;
-FSlateFontInfo Font(float Size) {
+TSet<FString> PaintedTexts;
+FString PaintString(const FString& Text){FString Result=LabTranslate(Text);PaintedTexts.Add(Result);return Result;}
+FSlateFontInfo Font(float Size,bool Medium=false) {
     static TSharedPtr<FCompositeFont> Face;
     if(!Face) {
-        Face=MakeShared<FCompositeFont>();FTypefaceEntry Entry;Entry.Name=TEXT("Regular");
-        Entry.Font=FFontData(FPaths::ProjectContentDir()/TEXT("Fonts/NotoSansSC-Regular.otf"),EFontHinting::Default,EFontLoadingPolicy::LazyLoad);
-        Face->DefaultTypeface.Fonts.Add(Entry);
+        Face=MakeShared<FCompositeFont>();
+        for(const FString Weight:{FString(TEXT("Regular")),FString(TEXT("Medium"))}){
+            FTypefaceEntry Entry;Entry.Name=FName(*Weight);
+            Entry.Font=FFontData(FPaths::ProjectContentDir()/(TEXT("Fonts/MiSans-")+Weight+TEXT(".ttf")),EFontHinting::Default,EFontLoadingPolicy::LazyLoad);
+            Face->DefaultTypeface.Fonts.Add(Entry);
+        }
     }
-    return FSlateFontInfo(Face,Size,TEXT("Regular"));
+    FSlateFontInfo Info(Face,Size,Medium||Size>=15?TEXT("Medium"):TEXT("Regular"));
+    Info.LetterSpacing=Size>=18?-8:0;return Info;
 }
 ALabWorld* Find(UWorld* W){if(W)for(TActorIterator<ALabWorld>I(W);I;++I)return *I;return nullptr;}
 FSlateRect MapArea(const ALabWorld* L,const FVector2D& Size){return FSlateRect(MapLeft,MapTop,Size.X-MapRight,Size.Y-SidebarBottom);}
@@ -76,14 +83,14 @@ TArray<FSlateRect> FloatingOcclusions(const ALabWorld* L,const FVector2D& Size){
     if(InterfaceState&&InterfaceState->LayersOpen)R.Add(FSlateRect(Size.X-330,84,Size.X-20,500));
     if(InterfaceState&&InterfaceState->CameraOpen)R.Add(FSlateRect(Size.X-238,84,Size.X-20,298));
     if(InterfaceState&&InterfaceState->PlansOpen)R.Add(FSlateRect(Size.X-286,84,Size.X-106,220));
-    if(InterfaceState&&InterfaceState->YearsOpen)R.Add(FSlateRect(Size.X-118,84,Size.X-20,220));
+    if(InterfaceState&&InterfaceState->YearsOpen)R.Add(FSlateRect(Size.X-(L&&L->Moscow?238:118),84,Size.X-20,220));
     return R;
 }
 bool IsFloatingCovered(const ALabWorld* L,const FVector2D& Size,FVector2D P){for(const auto& R:FloatingOcclusions(L,Size))if(R.ContainsPoint(P))return true;return false;}
 FString Clock(float M){return FString::Printf(TEXT("%02d:%02d"),(int)M%1440/60,(int)M%60);}
 FVector Vec(const TSharedPtr<FJsonValue>& V,float Z=0){const auto&A=V->AsArray();return FVector(A[0]->AsNumber()*100,-A[1]->AsNumber()*100,Z);}
 FString Num(float V,int Digits=1){return FString::Printf(TEXT("%.*f"),Digits,V);}
-FText Txt(const FString& T){return FText::FromString(T);}
+FText Txt(const FString& T){return FText::FromString(LabTranslate(T));}
 float At(const TArray<TSharedPtr<FJsonValue>>& A,int I){return A.IsValidIndex(I)?A[I]->AsNumber():0;}
 
 // Shared drawing primitives keep labels, metrics and buttons on one visual system.
@@ -95,10 +102,24 @@ void Stroke(FSlateWindowElementList& Out,int Layer,const FGeometry&G,TArray<FVec
     if(P.Num()>1)FSlateDrawElement::MakeLines(Out,Layer,G.ToPaintGeometry(),P,ESlateDrawEffect::None,Color,true,Width);
 }
 void Label(FSlateWindowElementList& Out,int Layer,const FGeometry&G,const FString&T,FVector2D P,float Size,FLinearColor Col){
-    FSlateDrawElement::MakeText(Out,Layer,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),T,Font(Size),ESlateDrawEffect::None,Col);
+    FSlateDrawElement::MakeText(Out,Layer,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),PaintString(T),Font(Size),ESlateDrawEffect::None,Col);
+}
+// A vector charger pictogram: cabinet, lightning bolt and tethered connector.
+// No font glyphs or numbered badges; it stays crisp at every viewport DPI.
+void ChargingIcon(FSlateWindowElementList& Out,int Layer,const FGeometry&G,FVector2D P,FLinearColor Status,bool Selected,bool Hovered){
+    const FLinearColor Edge=Selected?Mint:Hovered?Ink:C(0x7C929A).CopyWithNewOpacity(.65f);
+    Surface(Out,Layer,G,P+FVector2D(0,2),{28,32},FLinearColor(0,0,0,.24f),FLinearColor::Transparent,10,0);
+    Surface(Out,Layer+1,G,P,{28,32},C(Selected?0x334C50:Hovered?0x304049:0x1B2932),Edge,10,Selected?1.4f:.7f);
+    Surface(Out,Layer+2,G,P+FVector2D(7,6),{11,19},FLinearColor::Transparent,Ink.CopyWithNewOpacity(.92f),2,1.25f);
+    Stroke(Out,Layer+3,G,{P+FVector2D(14,10),P+FVector2D(10,16),P+FVector2D(14,16),P+FVector2D(11,21)},Status,1.6f);
+    Stroke(Out,Layer+3,G,{P+FVector2D(18,11),P+FVector2D(22,14),P+FVector2D(22,23),P+FVector2D(19,23)},Ink.CopyWithNewOpacity(.8f),1.1f);
+    Stroke(Out,Layer+3,G,{P+FVector2D(6,26),P+FVector2D(19,26)},Ink.CopyWithNewOpacity(.85f),1.25f);
+    Surface(Out,Layer+4,G,P+FVector2D(22,2),{5,5},Status,C(0x162129),3,1);
 }
 bool PaintHoverTooltip(FSlateWindowElementList& Out,int Layer,const FGeometry&G,const FString& Caption,const FSlateRect& Target,const FSlateRect& Area,const TArray<FSlateRect>& Avoid,FSlateRect& Result){
-    const FVector2D Size(FMath::Max(72.f,20.f+Caption.Len()*10.f),26.f),Center((Target.Left+Target.Right)*.5f,(Target.Top+Target.Bottom)*.5f);FVector2D Position;float Best=MAX_flt;
+    const FString Localized=LabTranslate(Caption);
+    const FVector2D Measured=FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Localized,Font(10));
+    const FVector2D Size(FMath::Clamp(20.f+(float)Measured.X,72.f,Area.GetSize().X-12),28.f),Center((Target.Left+Target.Right)*.5f,(Target.Top+Target.Bottom)*.5f);FVector2D Position;float Best=MAX_flt;
     auto Try=[&](FVector2D P){P.X=FMath::Clamp(P.X,Area.Left+4,Area.Right-Size.X-4);P.Y=FMath::Clamp(P.Y,Area.Top+4,Area.Bottom-Size.Y-4);
         const FSlateRect R(P.X-3,P.Y-3,P.X+Size.X+3,P.Y+Size.Y+3);for(const auto& Other:Avoid)if(FSlateRect::DoRectanglesIntersect(R,Other))return;
         const float Score=FVector2D::DistSquared(P+Size*.5f,Center);if(Score<Best){Best=Score;Position=P;}};
@@ -170,9 +191,11 @@ public:
             [SNew(SOverlay)
                 +SOverlay::Slot()[Skin]
                 +SOverlay::Slot().Padding(FMargin(A._Row?10:7,3)).HAlign(A._Row?HAlign_Left:HAlign_Center).VAlign(VAlign_Center)
-                    [SNew(STextBlock).Text(A._Caption).Font(Font(A._Size)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
-                        .ShadowOffset(FVector2D(0,1)).ShadowColorAndOpacity(FLinearColor(0,0,0,.6f))
-                        .ColorAndOpacity_Lambda([this]{return IsEnabled()?Ink:Muted.CopyWithNewOpacity(.45f);})]]);
+                    [SNew(SVerticalBox)
+                        +SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text_Lambda([Caption=A._Caption]{FString T=Caption.Get().ToString();int32 N;if(T.FindChar('\n',N))T=T.Left(N);return FText::FromString(T);}).Font(Font(A._Size,true)).OverflowPolicy(ETextOverflowPolicy::Ellipsis)
+                            .ColorAndOpacity_Lambda([this]{return IsEnabled()?Ink:Muted.CopyWithNewOpacity(.45f);})]
+                        +SVerticalBox::Slot().AutoHeight().Padding(0,3,0,0)[SNew(STextBlock).Text_Lambda([Caption=A._Caption]{FString T=Caption.Get().ToString();int32 N;return FText::FromString(T.FindChar('\n',N)?T.Mid(N+1):FString());}).Font(Font(9)).ColorAndOpacity(Muted)
+                            .Visibility_Lambda([Caption=A._Caption]{return Caption.Get().ToString().Contains(TEXT("\n"))?EVisibility::Visible:EVisibility::Collapsed;}).OverflowPolicy(ETextOverflowPolicy::Ellipsis)]]]);
         // SButton/SBorder initialization can disable ticking. The glass hover
         // interpolation needs it enabled after the base widget is constructed.
         SetCanTick(true);
@@ -401,7 +424,7 @@ public:
             }
         }
         if(HoverRecord){TArray<FSlateRect> Avoid=Occupied;Avoid.Append(ModelHitRegions);FSlateRect TooltipRect;if(PaintHoverTooltip(Out,Layer+5,G,HoverCaption,HoverTarget,MapRect,Avoid,TooltipRect)){
-            HoverRecord->SetArrayField(TEXT("hover_rect"),RectValues(TooltipRect));HoverRecord->SetStringField(TEXT("hover_caption"),HoverCaption);HoverRecord->SetStringField(TEXT("painted_state"),HoverState);}}
+            HoverRecord->SetArrayField(TEXT("hover_rect"),RectValues(TooltipRect));HoverRecord->SetStringField(TEXT("hover_caption"),LabTranslate(HoverCaption));HoverRecord->SetStringField(TEXT("painted_state"),HoverState);}}
         Out.PopClip();Evidence->SetArrayField(TEXT("object_candidates"),Candidates);Evidence->SetArrayField(TEXT("object_labels"),Labels);return Layer+8;
     }
     virtual int32 OnPaint(const FPaintArgs&,const FGeometry&G,const FSlateRect&,FSlateWindowElementList&Out,int32 Layer,const FWidgetStyle&,bool) const override {
@@ -438,10 +461,10 @@ public:
         if(InterfaceState&&InterfaceState->LayersOpen)Blocked.Add(FSlateRect(Design.X-330,58,Design.X-20,474));
         if(InterfaceState&&InterfaceState->CameraOpen)Blocked.Add(FSlateRect(Design.X-238,58,Design.X-20,272));
         if(InterfaceState&&InterfaceState->PlansOpen)Blocked.Add(FSlateRect(Design.X-286,58,Design.X-106,194));
-        if(InterfaceState&&InterfaceState->YearsOpen)Blocked.Add(FSlateRect(Design.X-118,58,Design.X-20,194));
+        if(InterfaceState&&InterfaceState->YearsOpen)Blocked.Add(FSlateRect(Design.X-(L->Moscow?238:118),58,Design.X-20,194));
         if(L->ViewDistance()<20000)Blocked.Add(FSlateRect(MapRect.Left+14,MapRect.Top+16,MapRect.Left+214,MapRect.Top+156));
         TArray<TSharedPtr<FJsonValue>> Occlusions;for(const auto& R:Blocked)Occlusions.Add(MakeShared<FJsonValueArray>(RectJson(R)));Evidence->SetArrayField(TEXT("occlusions"),Occlusions);
-        Evidence->SetStringField(TEXT("view_type"),L->StationInterior?TEXT("station"):TEXT("city"));Evidence->SetBoolField(TEXT("near_view"),L->ViewDistance()<20000);Evidence->SetStringField(TEXT("label_variant"),TEXT("status-dot-short-id"));Evidence->SetStringField(TEXT("hovered_label_key"),HoverKey);
+        Evidence->SetStringField(TEXT("view_type"),L->StationInterior?TEXT("station"):TEXT("city"));Evidence->SetBoolField(TEXT("near_view"),L->ViewDistance()<20000);Evidence->SetStringField(TEXT("label_variant"),TEXT("charging-pictogram"));Evidence->SetStringField(TEXT("hovered_label_key"),HoverKey);
         Evidence->SetBoolField(TEXT("station_interior"),L->StationInterior);
         L->LayoutEvidence=Evidence;
         // The world draws the station itself. Geographic labels are map-only.
@@ -451,7 +474,7 @@ public:
         FSlateRect MapHoverTarget;FString MapHoverCaption;Evidence->SetArrayField(TEXT("hover_tooltip_rect"),RectJson(FSlateRect(0,0,0,0)));Evidence->SetStringField(TEXT("hover_tooltip_caption"),TEXT(""));
         auto Line=[&](const TArray<FVector2D>& P,FLinearColor Col,float W=1.f){if(P.Num()>1)FSlateDrawElement::MakeLines(Out,PaintLevel+1,G.ToPaintGeometry(),P,ESlateDrawEffect::None,Col,true,W);};
         auto Box=[&](FVector2D P,FVector2D Size,FLinearColor Col,float Radius=5.f){FSlateRoundedBoxBrush Brush(FLinearColor::White,Radius);FSlateDrawElement::MakeBox(Out,PaintLevel+2,G.ToPaintGeometry(Size,FSlateLayoutTransform(P)),&Brush,ESlateDrawEffect::None,Col);};
-        auto Text=[&](FString T,FVector2D P,float Size,FLinearColor Col){FSlateDrawElement::MakeText(Out,PaintLevel+3,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),T,Font(Size),ESlateDrawEffect::None,Col);};
+        auto Text=[&](FString T,FVector2D P,float Size,FLinearColor Col){FSlateDrawElement::MakeText(Out,PaintLevel+3,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),PaintString(T),Font(Size),ESlateDrawEffect::None,Col);};
         auto Arrow=[&](FVector2D P,FVector2D D,FLinearColor Col,float Size=7.f){D.Normalize();FVector2D N(-D.Y,D.X);Line({P-D*Size+N*Size*.48,P,P-D*Size-N*Size*.48},Col,2.f);};
         auto Halo=[&](FVector2D P,float Radius){
             auto Ring=[&](float R,float Alpha,float Width){TArray<FVector2D> Points;for(int I=0;I<=72;I++){float A=I*2*PI/72;Points.Add(P+FVector2D(FMath::Cos(A)*R,FMath::Sin(A)*R*.58));}Line(Points,Mint.CopyWithNewOpacity(Alpha),Width);};
@@ -564,7 +587,7 @@ public:
             for(float P=0;P<Len;P+=18)Line({A+D*P,A+D*FMath::Min(P+9,Len)},Col,1.8);
             if(Load>.01)for(float P=FMath::Fmod(Phase*26,105.f);P<Len;P+=105)if(Visible(A+D*P))Arrow(A+D*P,D,Col,8);
         }
-        TArray<FSlateRect> Occupied=LabelRects;Occupied.Append(FloatingOcclusions(L,Design));TSet<FIntPoint> MoscowCells;
+        TArray<FSlateRect> Occupied=LabelRects;Occupied.Append(FloatingOcclusions(L,Design));
         PaintLevel=Layer+5;
         if(L->GridVisible)for(int F=0;F<3;F++) {
             FString Id=FString::Printf(TEXT("f%d"),F);const auto* Hub=L->GridHubs().Find(Id);if(!Hub)continue;FVector2D P;
@@ -593,13 +616,15 @@ public:
             }
         }
         // Sorted identifiers and deterministic placement avoid jitter when replay rows change order.
-        for(int I=0;I<(L->Moscow?199:6);I++) {
+        TArray<TSharedPtr<FJsonValue>> StationIcons;
+        const int SiteCount=L->Moscow?199:6,SelectedIndex=L->SelectionKind==TEXT("site")?FCString::Atoi(*L->Selected.Mid(1)):-1;
+        for(int Order=0;Order<SiteCount;Order++) {
+            const int I=SelectedIndex>=0&&SelectedIndex<SiteCount?(Order==0?SelectedIndex:Order<=SelectedIndex?Order-1:Order):Order;
             FString Id=FString::Printf(TEXT("s%d"),I);FVector2D Anchor;if(!Project(L->SitePosition(Id)+FVector(0,0,550),Anchor)||!Visible(Anchor))continue;
             bool Selected=L->SelectionKind==TEXT("site")&&L->Selected==Id;const FLinearColor Col=L->SiteColor(Id);
-            if(L->Moscow&&!Selected&&L->ViewDistance()>800000){Box(Anchor-FVector2D(2,2),FVector2D(4,4),Col,2);FIntPoint Cell(FMath::FloorToInt(Anchor.X/72),FMath::FloorToInt(Anchor.Y/56));if(MoscowCells.Contains(Cell))continue;MoscowCells.Add(Cell);}
             if(Selected)Halo(Anchor,38+18*Pulse);
-            const bool Hovered=HoverKey==Id;const FString Caption=L->Moscow?FString::Printf(TEXT("%03d"),I+1):Id.ToUpper();
-            const FVector2D CardSize(52.f,26.f);
+            const bool Hovered=HoverKey==Id;
+            const FVector2D CardSize(28.f,32.f);
             FVector2D P=Anchor+FVector2D(14,-CardSize.Y);float BestScore=MAX_flt;
             // Search compact screen positions; reserved feeder cards and the legend take precedence.
             for(int X=0;X<7;X++)for(int Y=0;Y<8;Y++) {
@@ -611,16 +636,16 @@ public:
                 for(const FSlateRect& O:Occupied)if(FSlateRect::DoRectanglesIntersect(Rect,O))Score+=100000;
                 if(Score<BestScore){BestScore=Score;P=Candidate;}
             }
-            if(BestScore>=100000)continue;PaintLevel=Layer+10+I*4;
-            Line({Anchor,P+FVector2D(12,CardSize.Y-4)},Muted.CopyWithNewOpacity(.35f),.7f);
+            if(BestScore>=100000)continue;PaintLevel=Layer+10;
+            Line({Anchor,P+FVector2D(14,CardSize.Y-2)},Muted.CopyWithNewOpacity(.35f),.7f);
             Box(Anchor-FVector2D(2,2),FVector2D(4,4),Col,2);
-            Box(P+FVector2D(0,2),CardSize,C(0x000000).CopyWithNewOpacity(.17f),5);
-            Surface(Out,PaintLevel+2,G,P,CardSize,C(Selected?0x333D3B:0x242A2B),Selected?Mint:C(0x46504F),5,.65f);
-            Box(P+FVector2D(8,10),FVector2D(5,5),Col,3);Text(Caption,P+FVector2D(19,5),10,Ink);
+            ChargingIcon(Out,PaintLevel+2,G,P,Col,Selected,Hovered);
             FSlateRect CardRect(P.X,P.Y,P.X+CardSize.X,P.Y+CardSize.Y);Hits.Add(Id,CardRect);Occupied.Add(CardRect);
-            if(Hovered&&!Selected){MapHoverTarget=CardRect;MapHoverCaption=TEXT("站点 ")+Id.ToUpper()+TEXT(" · ")+L->SiteState(Id);}
+            if(Hovered){MapHoverTarget=CardRect;MapHoverCaption=(L->Moscow?FString::Printf(TEXT("MOS %03d"),I+1):Id.ToUpper())+TEXT(" · ")+L->SiteState(Id);}
             Evidence->SetArrayField(Id,RectJson(CardRect));
+            auto Icon=MakeShared<FJsonObject>();Icon->SetStringField(TEXT("id"),Id);Icon->SetStringField(TEXT("style"),TEXT("charging-pictogram"));Icon->SetBoolField(TEXT("selected"),Selected);Icon->SetArrayField(TEXT("rect"),RectJson(CardRect));StationIcons.Add(MakeShared<FJsonValueObject>(Icon));
         }
+        Evidence->SetArrayField(TEXT("station_icons"),StationIcons);
         // Energy chips are anchored to the selected site, using the same actual time-slot series.
         PaintLevel=Layer+40;
         if(L->SelectionKind==TEXT("site")&&InterfaceState&&InterfaceState->Module==TEXT("analysis")&&L->DetailTab==TEXT("energy")) {
@@ -637,7 +662,7 @@ public:
                 if(FMath::Abs(Net)>.01){FVector2D D=(P-A).GetSafeNormal();float PhaseT=FMath::Fmod(Phase*.5f,1.f);Arrow(FMath::Lerp(A,P,Net>0?PhaseT:1-PhaseT),Net>0?D:-D,Mint,9);}
             }
         }
-        if(!MapHoverCaption.IsEmpty()){FSlateRect TooltipRect;if(PaintHoverTooltip(Out,Layer+44,G,MapHoverCaption,MapHoverTarget,MapRect,Occupied,TooltipRect)){Evidence->SetArrayField(TEXT("hover_tooltip_rect"),RectJson(TooltipRect));Evidence->SetStringField(TEXT("hover_tooltip_caption"),MapHoverCaption);}}
+        if(!MapHoverCaption.IsEmpty()){FSlateRect TooltipRect;if(PaintHoverTooltip(Out,Layer+44,G,MapHoverCaption,MapHoverTarget,MapRect,Occupied,TooltipRect)){Evidence->SetArrayField(TEXT("hover_tooltip_rect"),RectJson(TooltipRect));Evidence->SetStringField(TEXT("hover_tooltip_caption"),LabTranslate(MapHoverCaption));}}
         Out.PopClip();return Layer+47;
     }
 private:
@@ -674,7 +699,7 @@ public:
         for(int S=0;S<Count;S++)for(int I=0;I<336;I++)Maximum=FMath::Max(Maximum,Values[S][I]);
         Maximum*=1.12;const auto Size=G.GetLocalSize();float Left=38,Top=38,W=Size.X-48,H=Size.Y-79;
         auto Line=[&](TArray<FVector2D>P,FLinearColor Col,float Width=1){FSlateDrawElement::MakeLines(O,Layer+1,G.ToPaintGeometry(),P,ESlateDrawEffect::None,Col,true,Width);};
-        auto Text=[&](FString T,FVector2D P,FLinearColor Col,float S=8){FSlateDrawElement::MakeText(O,Layer+3,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),T,Font(S),ESlateDrawEffect::None,Col);};
+        auto Text=[&](FString T,FVector2D P,FLinearColor Col,float S=8){FSlateDrawElement::MakeText(O,Layer+3,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),PaintString(T),Font(S),ESlateDrawEffect::None,Col);};
         if(Maximum<1.e-7){Text(TEXT("该代表周暂无运行量"),{20,Size.Y*.38f},Ink,12);Text(TEXT("零值已保留，不生成虚构曲线"),{20,Size.Y*.60f},Muted,9);return Layer+4;}
         const TCHAR* PowerNames[]={TEXT("充电"),TEXT("网购"),TEXT("光伏")};const TCHAR* FlowNames[]={Origins?TEXT("需求"):TEXT("到站"),Origins?TEXT("服务"):TEXT("完成")};
         for(int S=0;S<Count;S++){Line({{Left+S*72,10},{Left+S*72+12,10}},Colors[S],3);Text(Energy?PowerNames[S]:FlowNames[S],{Left+S*72+16,1},Colors[S]);}
@@ -716,8 +741,8 @@ public:
         FSlateRoundedBoxBrush Brush(FLinearColor::White,2.f);float Width=G.GetLocalSize().X;
         if(Total<1.e-7){Label(O,Layer+1,G,TEXT("所选时段无已分配来流"),{4,12},10,Muted);return Layer+2;}
         for(int R=0;R<3;R++){
-            auto Text=[&](FString T,FVector2D P,FLinearColor C){FSlateDrawElement::MakeText(O,Layer+1,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),T,Font(9),ESlateDrawEffect::None,C);};
-            Text(FString::Printf(TEXT("大区 %02d"),R+1),{0,R*27.f},Region(R));Text(Num(Values[R],2)+TEXT(" 次"),{Width-58,R*27.f},Ink);
+            auto Text=[&](FString T,FVector2D P,FLinearColor C){FSlateDrawElement::MakeText(O,Layer+1,G.ToPaintGeometry(FVector2D(1,1),FSlateLayoutTransform(P)),PaintString(T),Font(9),ESlateDrawEffect::None,C);};
+            Text(FString::Printf(TEXT("大区 %02d"),R+1),{0,R*27.f},Region(R));Text(Num(Values[R],2)+(LabEnglish()?TEXT(""):TEXT(" 次")),{Width-58,R*27.f},Ink);
             FVector2D P(66,R*27.f+6),S(Width-135,5);FSlateDrawElement::MakeBox(O,Layer,G.ToPaintGeometry(S,FSlateLayoutTransform(P)),&Brush,ESlateDrawEffect::None,C(0x2D4351));
             S.X*=Values[R]/FMath::Max(.001f,Total);FSlateDrawElement::MakeBox(O,Layer,G.ToPaintGeometry(S,FSlateLayoutTransform(P)),&Brush,ESlateDrawEffect::None,Region(R));
         }return Layer+2;
@@ -785,8 +810,8 @@ class SExhibit : public SCompoundWidget {
 public:
     SLATE_BEGIN_ARGS(SExhibit){} SLATE_ARGUMENT(UWorld*,World) SLATE_END_ARGS()
     void Construct(const FArguments&A) {
-        World=A._World;
-        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
+        World=A._World;LoadLabLanguage();
+        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
         State=MakeShared<FInterfaceState>();InterfaceState=State;
         SetCanTick(true);
         Panel=FSlateRoundedBoxBrush(C(0x242A2B),7.f,C(0x46504F),.65f);
@@ -826,7 +851,7 @@ public:
         auto Plans=MakePlanMenu();Plans->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->PlansOpen?EVisibility::Visible:EVisibility::Collapsed;}));
         Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-106,84,180,136))[Plans];
         auto Years=MakeYearMenu();Years->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return State->YearsOpen?EVisibility::Visible:EVisibility::Collapsed;}));
-        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,84,98,136))[Years];
+        Root->AddSlot().Anchors(FAnchors(1,0)).Alignment(FVector2D(1,0)).Offset(FMargin(-20,84,IsMoscow()?218:98,136))[Years];
         ChildSlot[SNew(SDPIScaler).DPIScale_Lambda([this]{return LayoutScale;})[Content]];
     }
     virtual void Tick(const FGeometry&G,double Time,float Dt) override {
@@ -839,6 +864,7 @@ public:
         RefreshInteriorLists();
     }
     virtual int32 OnPaint(const FPaintArgs&A,const FGeometry&G,const FSlateRect&R,FSlateWindowElementList&Out,int32 Layer,const FWidgetStyle&WidgetStyle,bool Enabled)const override {
+        PaintedTexts.Reset();
         const int32 PaintedLayer=SCompoundWidget::OnPaint(A,G,R,Out,Layer,WidgetStyle,Enabled);
         // Child geometry and the hit-test grid are available after actual Slate painting.
         if(CaptureAcceptanceControls){
@@ -846,9 +872,17 @@ public:
             if(auto*L=Lab();L&&L->LayoutEvidence.IsValid()){
                 L->LayoutEvidence->SetArrayField(TEXT("controls"),State->Controls);
                 L->LayoutEvidence->SetStringField(TEXT("inspector_selection"),L->InteriorSelection);
-                L->LayoutEvidence->SetStringField(TEXT("inspector_readout"),InspectorVisible()&&L->StationInterior?InteriorSelectionInfo():FString());
-                L->LayoutEvidence->SetStringField(TEXT("inspector_object_title"),InspectorVisible()&&L->StationInterior?InteriorObjectName(L->InteriorSelection):FString());
-                L->LayoutEvidence->SetStringField(TEXT("inspector_id_readout"),InspectorVisible()&&L->StationInterior&&!L->InteriorSelection.IsEmpty()?TEXT("编号 ")+L->InteriorSelection.ToUpper():FString());
+                L->LayoutEvidence->SetStringField(TEXT("inspector_readout"),InspectorVisible()&&L->StationInterior?LabTranslate(InteriorSelectionInfo()):FString());
+                L->LayoutEvidence->SetStringField(TEXT("inspector_object_title"),InspectorVisible()&&L->StationInterior?LabTranslate(InteriorObjectName(L->InteriorSelection)):FString());
+                L->LayoutEvidence->SetStringField(TEXT("inspector_id_readout"),InspectorVisible()&&L->StationInterior&&!L->InteriorSelection.IsEmpty()?LabTranslate(TEXT("编号 ")+L->InteriorSelection.ToUpper()):FString());
+                L->LayoutEvidence->SetStringField(TEXT("language"),LabEnglish()?TEXT("en"):TEXT("zh"));L->LayoutEvidence->SetStringField(TEXT("font_family"),TEXT("MiSans"));
+                TSet<FString> Texts=PaintedTexts;
+                TFunction<void(const SWidget&)> Collect=[&](const SWidget& Widget){
+                    if(!Widget.GetVisibility().IsVisible())return;
+                    if(Widget.GetType()==FName(TEXT("STextBlock")))Texts.Add(static_cast<const STextBlock&>(Widget).GetText().ToString());
+                    FChildren* Children=const_cast<SWidget&>(Widget).GetChildren();if(Children)for(int32 I=0;I<Children->Num();I++)Collect(*Children->GetChildAt(I));
+                };Collect(*this);
+                TArray<TSharedPtr<FJsonValue>> Values;for(const auto& Value:Texts)if(!Value.IsEmpty())Values.Add(MakeShared<FJsonValueString>(Value));L->LayoutEvidence->SetArrayField(TEXT("rendered_text"),Values);
             }
         }
         return PaintedLayer;
@@ -965,7 +999,8 @@ private:
     void Dispatch(const FString&K){
         auto*L=Lab();if(!L)return;
         if(K.StartsWith(TEXT("ui:"))){L->LastAction=K;
-            if(K==TEXT("ui:directory")){State->DirectoryOpen=true;CloseMenus();}
+            if(K==TEXT("ui:language")){ToggleLabLanguage();Invalidate(EInvalidateWidgetReason::Layout);}
+            else if(K==TEXT("ui:directory")){State->DirectoryOpen=true;CloseMenus();}
             else if(K==TEXT("ui:inspector-close"))InspectorDismissed=true;
             else if(K==TEXT("ui:scene")){if(State->Module!=TEXT("scene"))InspectorDismissed=true;State->Module=TEXT("scene");L->ExperimentOpen=false;CloseMenus();}
             else if(K==TEXT("ui:analysis")){State->Module=TEXT("analysis");L->ExperimentOpen=false;InspectorDismissed=false;CloseMenus();}
@@ -1029,7 +1064,7 @@ private:
     TSharedRef<SWidget> Button(const FString& K,TFunction<FString()>Fn,float Height=36,float Size=12) {
         const bool Row=K.StartsWith(TEXT("site:"))||K.StartsWith(TEXT("interior:charger:"))||K.StartsWith(TEXT("interior:vehicle:"));
         auto Control=SNew(SFlatButton).Quiet(Row||K==TEXT("ui:scene")||K==TEXT("ui:analysis")||K==TEXT("ui:experiment")).Row(Row).Caption_Lambda([Fn]{return Txt(Fn());}).Selected_Lambda([this,K]{return Active(K);}).Size(Size)
-            .ToolTipText(Txt(K.StartsWith(TEXT("site:"))?TEXT("已投运站点直接进入站内特写；未投运站点查看建设信息"):K==TEXT("grid")?TEXT("情景电气连接，虚线不代表实际电缆走向"):K==TEXT("traffic")?TEXT("当前小时或当日出发请求；线宽平方根映射，箭头仅表示流向"):TEXT("")))
+            .ToolTipText_Lambda([K]{return Txt(K.StartsWith(TEXT("site:"))?TEXT("已投运站点直接进入站内特写；未投运站点查看建设信息"):K==TEXT("grid")?TEXT("情景电气连接，虚线不代表实际电缆走向"):K==TEXT("traffic")?TEXT("当前小时或当日出发请求；线宽平方根映射，箭头仅表示流向"):K==TEXT("ui:language")?TEXT("中文 / English · MiSans UI"):TEXT(""));})
             .IsEnabled_Lambda([this,K]{auto*L=Lab();if(!L)return false;if(K.StartsWith(TEXT("ui:")))return K!=TEXT("ui:related-vehicle")||!OccupantOfBay(SelectedInteriorBay()).IsEmpty();if(K==TEXT("cancel"))return L->Busy;
                 if(K==TEXT("interior:enter"))return !L->Busy&&L->SelectionKind==TEXT("site")&&L->SiteOperational(L->Selected)&&L->StationDetail.IsValid();
                 if(K.StartsWith(TEXT("interior:")))return L->StationInterior;
@@ -1107,8 +1142,11 @@ private:
     }
     TSharedRef<SWidget> MakeInteriorLeft(){
         auto V=SNew(SVerticalBox);
-        auto Title=Text([this]{return Field(InteriorDetail(),TEXT("label"),TEXT("充电站"));},16);Title->SetAutoWrapText(true);
+        auto Title=Text([this]{auto*L=Lab();return L&&L->Moscow?FString::Printf(TEXT("MOS %03d"),FCString::Atoi(*L->Selected.Mid(1))+1):Field(InteriorDetail(),TEXT("label"),TEXT("充电站"));},18);
         V->AddSlot().AutoHeight().Padding(0,0,0,4)[Title];
+        auto Source=Text([this]{FString Label=Field(InteriorDetail(),TEXT("label"),TEXT(""));int32 Slash;if(Label.FindChar('/',Slash))return FString(TEXT("OSM "))+Label.Mid(Slash+1).TrimStartAndEnd();return FString();},9,Muted);
+        Source->SetToolTipText(TAttribute<FText>::CreateLambda([this]{return FText::FromString(Field(InteriorDetail(),TEXT("label"),TEXT("")));}));
+        V->AddSlot().AutoHeight().Padding(0,0,0,8)[Source];
         auto FacilitiesHeading=Text(TEXT("充电设施 · 点击桩位"),11,Muted),VehiclesHeading=Text(TEXT("在站车辆 · 点击跟随"),11,Muted);
         V->AddSlot().AutoHeight().Padding(0,8,0,10)[FacilitiesHeading];InteriorBayList=SNew(SVerticalBox);
         TWeakPtr<SVerticalBox> WeakBody=V;TWeakPtr<STextBlock> WeakTitle=Title,WeakFacilities=FacilitiesHeading,WeakVehicles=VehiclesHeading;
@@ -1138,7 +1176,7 @@ private:
         auto Object=SNew(SVerticalBox);
         Object->AddSlot().AutoHeight().Padding(0,0,0,10)[Text([this]{auto*L=Lab();return L?InteriorObjectName(L->InteriorSelection):FString();},16,Ink)];
         auto Selection=Text([this]{return InteriorSelectionInfo();},11,Ink);Selection->SetAutoWrapText(true);Object->AddSlot().AutoHeight()[Selection];
-        auto Focus=SNew(SFlatButton).Caption(Txt(TEXT("桩位特写"))).Selected(false).Size(11)
+        auto Focus=SNew(SFlatButton).Caption_Lambda([]{return Txt(TEXT("桩位特写"));}).Selected(false).Size(11)
             .IsEnabled_Lambda([this]{return InInterior()&&!SelectedInteriorBay().IsEmpty();})
             .OnClicked_Lambda([this]{const FString Bay=SelectedInteriorBay();if(!Bay.IsEmpty())Dispatch(TEXT("interior:bay:")+Bay);return FReply::Handled();});
         if(CaptureAcceptanceControls)Controls.FindOrAdd(TEXT("interior:bay-focus")).Add(Focus);
@@ -1198,9 +1236,10 @@ private:
     bool IsMoscow()const{return (Lab()&&Lab()->Moscow)||FParse::Param(FCommandLine::Get(),TEXT("LabMoscow"));}
     TSharedRef<SWidget> MakeHeader() {
         auto V=SNew(SVerticalBox);auto H=SNew(SHorizontalBox);
-        H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{return IsMoscow()?TEXT("MOSCOW / 充电网络仿真"):TEXT("HARBIN / 充电网络仿真");},19,Ink)];
-        H->AddSlot().AutoWidth().Padding(8,0)[Button(TEXT("ui:plans"),[this]{auto*L=Lab();return L&&L->Moscow?L->ScenarioLabel()+TEXT(" ▾"):TEXT("建设方案 ▾");},30,11)];
-        H->AddSlot().AutoWidth().Padding(0,0,8,0)[Button(TEXT("ui:years"),[this]{return IsMoscow()?TEXT("199站 / 347台 ▾"):TEXT("年份 ▾");},30,11)];
+        H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{return IsMoscow()?TEXT("MOSCOW / 充电网络仿真"):TEXT("HARBIN / 充电网络仿真");},18,Ink)];
+        H->AddSlot().AutoWidth().Padding(8,0)[Button(TEXT("ui:plans"),[this]{auto*L=Lab();return L&&L->Moscow?L->ScenarioLabel()+TEXT(" ∨"):TEXT("建设方案 ∨");},30,11)];
+        H->AddSlot().AutoWidth().Padding(0,0,8,0)[Button(TEXT("ui:years"),[this]{return IsMoscow()?TEXT("199站 / 347台 ∨"):TEXT("年份 ∨");},30,11)];
+        H->AddSlot().AutoWidth().Padding(0,0,8,0)[SNew(SBox).WidthOverride(62)[Button(TEXT("ui:language"),[]{return LabEnglish()?TEXT("中文"):TEXT("EN");},30,11)]];
         H->AddSlot().AutoWidth()[Button(TEXT("fullscreen"),TEXT("全屏 F11"),30,11)];V->AddSlot().AutoHeight()[H];
         auto Metrics=SNew(SHorizontalBox);const TCHAR*Names[]={TEXT("请求服务率"),TEXT("电量服务率"),TEXT("当前等待"),TEXT("网购功率")};
         for(int I=0;I<4;I++)Metrics->AddSlot().AutoWidth().Padding(0,8,24,0)[Text([this,I,Names]{auto*L=Lab();if(!L||!L->Result)return FString(TEXT("准备数据…"));FString Value=I<2?Num(L->Result->GetObjectField(TEXT("summary"))->GetNumberField(I==0?TEXT("request_service_rate"):TEXT("energy_service_rate"))*100,2)+TEXT(" %"):Num(Total(I==2?TEXT("waiting"):TEXT("grid")),I==2?0:1)+(I==2?TEXT(" 辆"):TEXT(" kW"));return FString(Names[I])+TEXT("  ")+Value;},11,I<2?Mint:Ink)];
@@ -1233,7 +1272,7 @@ private:
     TSharedRef<SWidget> MakeLeft() {
         auto V=SNew(SVerticalBox);auto Tabs=SNew(SHorizontalBox);const TCHAR*Groups[]={TEXT("sites"),TEXT("regions"),TEXT("bus")};const TCHAR*Labels[]={TEXT("站点"),TEXT("片区"),TEXT("公交")};for(int I=0;I<(IsMoscow()?2:3);I++)Tabs->AddSlot().FillWidth(1).Padding(0,0,I<2?5:0,0)[Button(FString(TEXT("ui:objects-"))+Groups[I],Labels[I],30,11)];V->AddSlot().AutoHeight().Padding(0,0,0,12)[Tabs];
         auto Sites=SNew(SVerticalBox);Sites->AddSlot().AutoHeight().Padding(0,0,0,10)[Text(TEXT("已投运站点直接进入站内"),11,Muted)];
-        for(int I=0;I<(IsMoscow()?199:6);I++){const FString Id=FString::Printf(TEXT("s%d"),I);Sites->AddSlot().AutoHeight().Padding(0,0,0,7)[Button(TEXT("site:")+Id,[this,Id]{auto*L=Lab();return (IsMoscow()?FString::Printf(TEXT("MOS %03d"),FCString::Atoi(*Id.Mid(1))+1):Id.ToUpper())+TEXT("  ·  ")+(L?L->SiteState(Id):TEXT("加载"));},38,12)];}
+        for(int I=0;I<(IsMoscow()?199:6);I++){const FString Id=FString::Printf(TEXT("s%d"),I);Sites->AddSlot().AutoHeight().Padding(0,0,0,7)[Button(TEXT("site:")+Id,[this,Id]{auto*L=Lab();return (IsMoscow()?FString::Printf(TEXT("MOS %03d"),FCString::Atoi(*Id.Mid(1))+1):Id.ToUpper())+TEXT("\n")+(L?L->SiteState(Id):TEXT("加载"));},46,11)];}
         Sites->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return DirectoryGroup==TEXT("sites")?EVisibility::Visible:EVisibility::Collapsed;}));
         auto Regions=SNew(SVerticalBox);for(int R=0;R<3;R++){
             Regions->AddSlot().AutoHeight().Padding(0,0,0,5)[Button(FString::Printf(TEXT("region:%d"),R),(IsMoscow()?FString::Printf(TEXT("显示纬度带 %02d"),R+1):FString::Printf(TEXT("功能大区 %02d"),R+1)),30,11)];auto Cells=SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(5,5));
@@ -1250,7 +1289,7 @@ private:
         auto Station=Button(TEXT("interior:overview"),TEXT("全景"),30,11);Station->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Station];
         auto Exit=Button(TEXT("interior:exit"),TEXT("返回城市"),30,11);Exit->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Visible:EVisibility::Collapsed;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Exit];
         auto Overview=Button(TEXT("overview"),TEXT("总览"),30,11);Overview->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{return InInterior()?EVisibility::Collapsed:EVisibility::Visible;}));H->AddSlot().AutoWidth().Padding(6,0,0,0)[Overview];
-        H->AddSlot().AutoWidth().Padding(6,0,0,0)[Button(TEXT("ui:layers"),TEXT("图层 ▾"),30,11)];H->AddSlot().AutoWidth().Padding(6,0,0,0)[Button(TEXT("ui:camera"),TEXT("镜头 ▾"),30,11)];
+        H->AddSlot().AutoWidth().Padding(6,0,0,0)[Button(TEXT("ui:layers"),TEXT("图层 ∨"),30,11)];H->AddSlot().AutoWidth().Padding(6,0,0,0)[Button(TEXT("ui:camera"),TEXT("镜头 ∨"),30,11)];
         return H;
     }
     FString ContextTitle()const {auto*L=Lab();if(!L)return TEXT("运行状态");if(L->SelectionKind==TEXT("bus"))return TEXT("H01 电动公交");if(L->SelectionKind==TEXT("site"))return L->Selected.ToUpper()+TEXT("  充电站");if(L->Cell>=0)return FString::Printf(TEXT("小区 %02d  需求与去向"),L->Cell);if(L->Region>=0)return FString::Printf(TEXT("大区 %02d  服务分担"),L->Region+1);return TEXT("全片区  运行总览");}
@@ -1259,7 +1298,7 @@ private:
     bool ShowOperation()const{auto*L=Lab();return L&&L->SelectionKind!=TEXT("bus")&&!ShowConstruction();}
     TSharedRef<SWidget> MakeRight() {
         auto V=SNew(SVerticalBox);
-        V->AddSlot().AutoHeight().Padding(0,0,0,6)[Text([this]{return ContextTitle();},19)];
+        V->AddSlot().AutoHeight().Padding(0,0,0,6)[Text([this]{return ContextTitle();},17)];
         auto Enter=Button(TEXT("interior:enter"),[this]{auto*L=Lab();return L&&L->SiteOperational(L->Selected)?L->StationDetail?FString(TEXT("进入站内")):FString(TEXT("站内数据加载中")):FString(TEXT("尚未投运"));},36,12);
         Enter->SetVisibility(TAttribute<EVisibility>::CreateLambda([this]{auto*L=Lab();return L&&L->SelectionKind==TEXT("site")?EVisibility::Visible:EVisibility::Collapsed;}));
         V->AddSlot().AutoHeight().Padding(0,0,0,12)[Enter];

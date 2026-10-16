@@ -743,6 +743,51 @@ void ALabWorld::Tick(float Dt) {
         }
         if(++BackdropFrame>=450){UE_LOG(LogTemp,Display,TEXT("Backdrop QA complete"));FPlatformMisc::RequestExit(false);}
     }
+    if(Moscow&&(FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA")))){
+        MoscowTestElapsed+=Dt;
+        if(MoscowTestElapsed>2.5f){MoscowTestElapsed=0;const int32 Stage=MoscowTestStage++;
+            auto Click=[this](const FString& Key){if(!ClickLabInterface(GetWorld(),Key))UE_LOG(LogTemp,Error,TEXT("Bilingual QA click failed: %s"),*Key);};
+            if(FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))){
+                if(Stage==0){Playing=false;SetMinute(1110);Action(TEXT("overview"));}
+                if(Stage==1)SaveStationEvidence(TEXT("ui-restarted"));
+                if(Stage==2)FPlatformMisc::RequestExit(false);
+            }else{
+                if(Stage==0){Playing=false;SetMinute(1110);Action(TEXT("overview"));}
+                if(Stage==1)SaveStationEvidence(TEXT("ui-zh-city"));
+                if(Stage==2&&LayoutEvidence){
+                    FString Site=TEXT("s23");if(!LayoutEvidence->HasField(Site)){const auto& Icons=LayoutEvidence->GetArrayField(TEXT("station_icons"));if(!Icons.IsEmpty())Site=Icons[0]->AsObject()->GetStringField(TEXT("id"));}
+                    if(!HoverLabInterface(GetWorld(),TEXT("map:")+Site))UE_LOG(LogTemp,Error,TEXT("Bilingual QA icon hover failed"));
+                }
+                if(Stage==3)SaveStationEvidence(TEXT("ui-zh-icon-hover"));
+                if(Stage==4&&UIHoverEvidence)Click(UIHoverEvidence->GetStringField(TEXT("key")));
+                if(Stage==5)SaveStationEvidence(TEXT("ui-icon-click"));
+                if(Stage==6)OpenStation(TEXT("s23"));
+                if(Stage==7)SaveStationEvidence(TEXT("ui-zh-station"));
+                if(Stage==8)Click(TEXT("ui:language"));
+                if(Stage==9)SaveStationEvidence(TEXT("ui-en-station"));
+                if(Stage==10)Click(TEXT("label:interior:charger:s23_u1_p1"));
+                if(Stage==11)SaveStationEvidence(TEXT("ui-en-charger"));
+                if(Stage==12)Action(TEXT("interior:overview"));
+                if(Stage==13)for(const auto&M:InteriorObjectMarkers())if(M.Vehicle&&ClickLabInterface(GetWorld(),TEXT("model:interior:vehicle:")+M.Id))break;
+                if(Stage==14)SaveStationEvidence(TEXT("ui-en-vehicle"));
+                if(Stage==15)Click(TEXT("interior:exit"));
+                if(Stage==16)SaveStationEvidence(TEXT("ui-en-city"));
+                if(Stage==17)Click(TEXT("ui:layers"));
+                if(Stage==18)SaveStationEvidence(TEXT("ui-en-layers"));
+                if(Stage==19)Click(TEXT("ui:camera"));
+                if(Stage==20)SaveStationEvidence(TEXT("ui-en-camera"));
+                if(Stage==21)Click(TEXT("ui:plans"));
+                if(Stage==22)SaveStationEvidence(TEXT("ui-en-plans"));
+                if(Stage==23)Click(TEXT("ui:experiment"));
+                if(Stage==24)SaveStationEvidence(TEXT("ui-en-experiment"));
+                if(Stage==25){Click(TEXT("ui:scene"));Click(TEXT("ui:language"));}
+                if(Stage==26)SaveStationEvidence(TEXT("ui-zh-return"));
+                if(Stage==27)Click(TEXT("ui:language"));
+                if(Stage==28)SaveStationEvidence(TEXT("ui-en-persist"));
+                if(Stage==29)FPlatformMisc::RequestExit(false);
+            }
+        }
+    }
     if(Moscow&&FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))){
         MoscowTestElapsed+=Dt;
         if(MoscowTestElapsed>(FParse::Param(FCommandLine::Get(),TEXT("LabQuickQA"))?2.5f:4.f)){MoscowTestElapsed=0;int32 Stage=MoscowTestStage++;

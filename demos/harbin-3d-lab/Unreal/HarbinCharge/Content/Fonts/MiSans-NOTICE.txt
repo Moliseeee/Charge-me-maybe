@@ -1,0 +1,16 @@
+MiSans UI typeface, Regular and Medium. Copyright Xiaomi Inc.
+Official source: https://hyperos.mi.com/font/zh/download/
+Fonts are unmodified, embedded with this application, and not sold separately.
+The publisher license is supplied as MiSans-license.pdf.
+{
+  "Regular": {
+    "archive_entry": "MiSans/ttf/MiSans-Regular.ttf",
+    "sha256": "9c120f0a849bc0aa5048daae2a3c0f6eecd828b5b33fce682a9622833f5feea6",
+    "size": 8122324
+  },
+  "Medium": {
+    "archive_entry": "MiSans/ttf/MiSans-Medium.ttf",
+    "sha256": "b03e98374e971594b0b7a9706d0704241f76e1b88556cdda79c5039ef8a638d1",
+    "size": 8103840
+  }
+}

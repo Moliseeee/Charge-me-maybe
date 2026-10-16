@@ -16,7 +16,7 @@ def power(row,t):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('captures',type=Path);p.add_argument('data',type=Path);p.add_argument('exe',type=Path);p.add_argument('--report',type=Path,required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--build-id',default='moscow-liquid-20261016');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('captures',type=Path);p.add_argument('data',type=Path);p.add_argument('exe',type=Path);p.add_argument('--report',type=Path,required=True);p.add_argument('--width',type=int,default=1920);p.add_argument('--height',type=int,default=1080);p.add_argument('--build-id',default='moscow-bilingual-20261016');a=p.parse_args()
     names=['overview','station','charger','vehicle','rewind','balanced','outage','baseline','final']
     if (a.captures/'mos-glass-hover.json').exists():names+=['glass-hover','glass-playing','glass-seek']
     observations=[]
@@ -25,9 +25,9 @@ def main():
         assert v['build_id']==a.build_id
         image=f.with_suffix('.png').read_bytes();assert image[:8]==b'\x89PNG\r\n\x1a\n'
         assert struct.unpack('>II',image[16:24])==(a.width,a.height)
-        if a.build_id in ('moscow-perimeter-20261016','moscow-liquid-20261016'):
+        if a.build_id in ('moscow-perimeter-20261016','moscow-liquid-20261016','moscow-bilingual-20261016'):
             layout=v['layout'];assert layout['layout_variant']=='permanent-perimeter'
-            assert layout['surface_material']==('liquid-lens-custom' if a.build_id=='moscow-liquid-20261016' else 'dark-frosted-glass')
+            assert layout['surface_material']==('liquid-lens-custom' if a.build_id in ('moscow-liquid-20261016','moscow-bilingual-20261016') else 'dark-frosted-glass')
             assert layout['directory_open'] and layout['inspector_visible']
             # All four permanent panels must leave a nonempty, unobscured map.
             left,top,right,bottom=layout['map'];assert right-left>=600 and bottom-top>=400
@@ -50,7 +50,7 @@ def main():
         if name=='charger':assert v['interior_selection'].endswith('_u1_p1') and v['ui_click']['dispatched']
         if name=='vehicle':
             assert v['pick_evidence']['success'] and v['pick_evidence']['key'].startswith('interior:vehicle:')
-            if a.build_id in ('moscow-perimeter-20261016','moscow-liquid-20261016'):assert v['ui_click']['dispatched'] and v['ui_click']['key'].startswith('model:interior:vehicle:')
+            if a.build_id in ('moscow-perimeter-20261016','moscow-liquid-20261016','moscow-bilingual-20261016'):assert v['ui_click']['dispatched'] and v['ui_click']['key'].startswith('model:interior:vehicle:')
         if name=='glass-hover':
             assert v['ui_hover']['dispatched'] and v['ui_hover']['key']=='play'
             assert any(c['key']=='play' and c.get('hovered') and c.get('glass_hover',0)>.8 for c in v['layout']['controls'])

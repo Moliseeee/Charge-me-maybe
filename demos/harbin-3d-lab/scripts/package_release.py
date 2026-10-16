@@ -59,6 +59,11 @@ def main():
             continue
         files['Windows/' + rel] = path
     required = ['HarbinCharge.exe', 'HarbinCharge/Binaries/Win64/HarbinCharge.exe',
+                'HarbinCharge/Content/Fonts/MiSans-Regular.ttf',
+                'HarbinCharge/Content/Fonts/MiSans-Medium.ttf',
+                'HarbinCharge/Content/Fonts/MiSans-NOTICE.txt',
+                'HarbinCharge/Content/Fonts/MiSans-license.pdf',
+                'HarbinCharge/Content/Localization/en.json',
                 'Computation/HarbinRuntime.exe', 'Computation/_internal/python313.dll',
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.ucas',
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.utoc',
