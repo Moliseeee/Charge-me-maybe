@@ -1,0 +1,20 @@
+{
+  "archive": "Moscow-UE5-Visual-20261022-Windows-x64.zip",
+  "archive_sha256": "0bcfafa02c0a268c0271e59c6c001c2f66d523791c285e7f58b3fc0915f41fb3",
+  "manifest_records_verified": 1344,
+  "source_commit": "dab967d704b823c7c1ef6d1b99c7902462a43a2e",
+  "fresh_extraction_integrity": "passed",
+  "entry": "Windows/MoscowVisual.exe",
+  "game_exe_sha256": "441e5211dd659b243fceaa7858913f50663a6cad895b66e64e072bec3d123111",
+  "default_entry_startup": "passed, no LabMoscow argument supplied to launcher",
+  "startup_native_capture_seconds": 5.007752,
+  "startup_native_frames": 6,
+  "resolution": [
+    1280,
+    720
+  ],
+  "full_native_acceptance": "same packaged game binary, 43 views each at 1280x720 and 1920x1080",
+  "video_sha256": "1cd2d7d0d43149ea3dc35cb5db65ebc7b3337704d2b4c9a6944389b6f49877c8",
+  "video_duration_seconds": 153.125,
+  "other_computers_tested": false
+}
