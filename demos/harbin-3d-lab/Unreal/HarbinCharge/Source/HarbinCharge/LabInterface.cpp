@@ -824,7 +824,6 @@ private:TWeakObjectPtr<UWorld> World;
 #include "LabPlanningUI.inl"
 #include "LabFiveUI.inl"
 #include "LabExploreUI.inl"
-#include "LabVisualUI.inl"
 
 class SExhibit : public SCompoundWidget {
 public:
@@ -1444,21 +1443,18 @@ private:
         V->AddSlot().AutoHeight().Padding(0,12,0,0)[Text([this]()->FString{auto*L=Lab();if(!L||!L->Result)return TEXT("");auto P=L->Result->GetObjectField(TEXT("parameters"));double M=1;P->TryGetNumberField(TEXT("multiplier"),M);return TEXT("当前显示结果：需求 × ")+Num(M)+TEXT("；参数修改需点击运行。暂停站点仅停止新请求，已在充电的会话继续。");},10,Muted)];return Card(V,FMargin(18,14));}
 };
 }
-namespace { TWeakPtr<LabUI::SExhibit> ActiveLabInterface; TWeakPtr<LabUI::SPlanningCanvas> ActivePlanningInterface; TWeakPtr<LabUI::SFiveHost> ActiveFiveInterface; TWeakPtr<LabUI::SExploreCanvas> ActiveExploreInterface; TWeakPtr<LabUI::SVisualCanvas> ActiveVisualInterface; }
+namespace { TWeakPtr<LabUI::SExhibit> ActiveLabInterface; TWeakPtr<LabUI::SPlanningCanvas> ActivePlanningInterface; TWeakPtr<LabUI::SFiveHost> ActiveFiveInterface; TWeakPtr<LabUI::SExploreCanvas> ActiveExploreInterface; }
 TSharedRef<SWidget> MakeLabInterface(UWorld*W){
     auto Interface=SNew(LabUI::SExhibit).World(W);ActiveLabInterface=Interface;
     auto Planning=SNew(LabUI::SPlanningHost).World(W);ActivePlanningInterface=Planning->Canvas;
     auto Five=SNew(LabUI::SFiveHost).World(W);ActiveFiveInterface=Five;
     auto Explore=SNew(LabUI::SExploreHost).World(W);ActiveExploreInterface=Explore->Canvas;
-    auto Visual=SNew(LabUI::SVisualHost).World(W);ActiveVisualInterface=Visual->Canvas;
     Interface->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&(L->PlanningView||L->FiveMode)?EVisibility::Collapsed:EVisibility::Visible;}));
     Planning->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->PlanningView&&!L->FiveMode?EVisibility::Visible:EVisibility::Collapsed;}));
     Five->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->FiveMode&&!L->ExploreMode?EVisibility::Visible:EVisibility::Collapsed;}));
-    Explore->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->ExploreMode&&(!L->VisualStory||L->FiveStep==3)?EVisibility::Visible:EVisibility::Collapsed;}));
-    Visual->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->VisualStory&&L->FiveStep!=3?EVisibility::Visible:EVisibility::Collapsed;}));
-    return SNew(SOverlay)+SOverlay::Slot()[Interface]+SOverlay::Slot()[Planning]+SOverlay::Slot()[Five]+SOverlay::Slot()[Explore]+SOverlay::Slot()[Visual];
+    Explore->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->ExploreMode?EVisibility::Visible:EVisibility::Collapsed;}));
+    return SNew(SOverlay)+SOverlay::Slot()[Interface]+SOverlay::Slot()[Planning]+SOverlay::Slot()[Five]+SOverlay::Slot()[Explore];
 }
-bool ClickVisualInterface(UWorld*W,const FString&Key){auto*L=LabUI::Find(W);if(L&&L->VisualStory&&L->FiveStep==3)return ClickExploreInterface(W,Key==TEXT("visual:blank")?TEXT("explore:resume"):Key);auto P=ActiveVisualInterface.Pin();return P&&P->PointerTest(Key);}
 bool ClickExploreInterface(UWorld*W,const FString&Key){auto P=ActiveExploreInterface.Pin();return P&&P->PointerTest(Key);}
 bool ClickFiveInterface(UWorld*W,int32 Step){auto P=ActiveFiveInterface.Pin();return P&&P->PointerTest(Step);}
 bool ClickLabInterface(UWorld* World,const FString& Key){auto Interface=ActiveLabInterface.Pin();return Interface&&Interface->ClickForAcceptance(World,Key);}

@@ -52,12 +52,6 @@ struct FLabChainStation {
 };
 struct FLabChainEdge { int32 Cell=0,Dest=0; double Amount=0,Travel=0; };
 struct FLabFivePose { FVector Focus=FVector::ZeroVector; float Distance=16000000,Yaw=90,Pitch=64; };
-struct FLabVisualGrid {
-    FString Name,Status;
-    FVector Position=FVector::ZeroVector;
-    double Allowed=0,Used=0;
-    TArray<int32> Stations;
-};
 
 UCLASS()
 class HARBINCHARGE_API ALabWorld : public AActor {
@@ -169,17 +163,7 @@ public:
     TArray<TPair<FString,FString>> ExploreRows()const;
     float ExploreFraction()const;
     TSharedPtr<FJsonObject> ExploreEvidence()const;
-    bool VisualStory=false;
-    int32 VisualGrid=-1;
-    TArray<FLabVisualGrid> VisualGrids;
-    TArray<int32> VisualGridScope,VisualRejected;
-    float VisualLength(int32 Step)const;
-    int32 VisualUnits(int32 Station)const;
-    double VisualGridUse(int32 GridIndex)const;
-    FVector VisualGridPosition(int32 GridIndex)const;
-    void LoadVisualStory();void TickVisualStory(float Dt);void VisualAction(const FString& Key);
-    TSharedPtr<FJsonObject> VisualEvidence()const;
-    const TCHAR* BuildId() const { return Moscow?(VisualStory?TEXT("moscow-restored-20261022"):ExploreMode?TEXT("moscow-interactive-20261022"):FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
+    const TCHAR* BuildId() const { return Moscow?(ExploreMode?TEXT("moscow-interactive-20261022"):FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -198,17 +182,6 @@ public:
     int32 Region=-1,Cell=-1;
     UPROPERTY() UCameraComponent* Camera;
 private:
-    UPROPERTY() UInstancedStaticMeshComponent* VisualGridLinks;
-    UPROPERTY() UInstancedStaticMeshComponent* VisualGridRings;
-    UPROPERTY() UInstancedStaticMeshComponent* VisualGridFill;
-    UPROPERTY() UInstancedStaticMeshComponent* VisualGridBodies;
-    UPROPERTY() UInstancedStaticMeshComponent* VisualCabinets;
-    FLabFivePose VisualDistrict,VisualReach,VisualGather;
-    int32 VisualCue=0,VisualQAAction=0,VisualFrames=0;
-    float VisualWait=0;
-    bool VisualFrozen=false;
-    FString VisualQueued;
-    FLabFivePose VisualPose()const;void VisualScope();void UpdateVisualGeometry();void TickVisualQA(float Dt);
     UPROPERTY() UProceduralMeshComponent* ExploreHeat;
     UPROPERTY() UMaterialInstanceDynamic* ExploreHeatMaterial;
     UPROPERTY() UProceduralMeshComponent* ExploreRegions;

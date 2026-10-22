@@ -74,15 +74,11 @@ def main():
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.pak']
     if 'five_step_story.json' in DATA:required.append('MoscowFiveSteps.exe')
     if 'explore_context.json' in DATA:required.append('MoscowInteractive.exe')
-    if (source/'MoscowVisual.exe').exists():required.append('MoscowVisual.exe')
     for name in required + ['Computation/output/' + n for n in sorted(DATA)]:
         if 'Windows/' + name not in files:
             raise SystemExit('Required runtime file missing: ' + name)
     if moscow:
-        if (source/'MoscowVisual.exe').exists():
-            files['Windows/恢复说明栏与选址定容.md']=args.repo/'demos/moscow-station-sim/docs/恢复说明栏与选址定容.md'
-            files['Windows/restored-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/restored-acceptance.json'
-        elif 'explore_context.json' in DATA:
+        if 'explore_context.json' in DATA:
             files['Windows/连续交互预览说明.md']=args.repo/'demos/moscow-station-sim/docs/连续交互预览说明.md'
             files['Windows/interactive-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/interactive-acceptance.json'
         elif 'five_step_story.json' in DATA:
@@ -116,7 +112,6 @@ def main():
                 'excluded_runtime_state_count': len(excluded), 'files': []}
     if 'planning_regions.json' in DATA:manifest['model']='native demand-to-region reveal and fixed-plan operating events'
     if 'explore_context.json' in DATA:manifest['model']='continuous native object inspection, reconstructed fixed-plan allocation and synthetic operating events'
-    if (source/'MoscowVisual.exe').exists():manifest['model']='restored demand gathering step and right inspector; other visual steps and continuous station motion retained'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as archive:
         for index, (name, path) in enumerate(sorted(files.items())):

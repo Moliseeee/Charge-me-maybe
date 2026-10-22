@@ -1118,7 +1118,6 @@ void ALabWorld::SaveVisualEvidence(const FString& Name) {
     J->SetObjectField(TEXT("planning"),PlanningEvidence());
     if(FiveMode)J->SetObjectField(TEXT("five"),FiveEvidence());
     if(ExploreMode)J->SetObjectField(TEXT("explore"),ExploreEvidence());
-    if(VisualStory)J->SetObjectField(TEXT("visual"),VisualEvidence());
     J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("detail_tab"),DetailTab);J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
     auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetBoolField(TEXT("stable_backdrop"),!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop")));CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
     TArray<TSharedPtr<FJsonValue>> FocusValues;for(double Coordinate:{Focus.X,Focus.Y,Focus.Z})FocusValues.Add(MakeShared<FJsonValueNumber>(Coordinate));CameraEvidence->SetArrayField(TEXT("focus_cm"),FocusValues);J->SetObjectField(TEXT("camera"),CameraEvidence);

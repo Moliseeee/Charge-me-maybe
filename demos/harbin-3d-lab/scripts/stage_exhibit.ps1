@@ -73,18 +73,20 @@ if (Test-Path -LiteralPath (Join-Path $dest 'output\five_step_story.json')) {
     Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
 }
 if (Test-Path -LiteralPath (Join-Path $dest 'output\explore_context.json')) {
-    Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowVisual.exe') -Force
     Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowInteractive.exe') -Force
     @'
-莫斯科充电规划 · 选址定容回退与右侧说明恢复版
-完整解压后双击 MoscowInteractive.exe。保留整个Windows文件夹，无需UE或Python。
-仍为五个步骤，恢复右侧解说、关联对象及实时状态信息。选址定容恢复上一版需求分流、汇聚、设备展开与进站镜头。
-其他步骤、热力与大区材质、站内车辆连续运行保持本轮修改前的实现；主线仍约152秒。
-选址定容不再显示蓝色电网圆环与容量连线；可达候选步骤保留原有内容。
-点热区、大区、候选、站点、车和充电接口查看；右侧返回接续主线，五个主按钮可重播对应步骤。
-固定199站347柜694枪；分配为LP重构，运行来自高峰原站peak_fixed合成事件。
-本版只回退展示，未重新计算选址、容量或调度；需求线表示分配关系，不是实际驾驶轨迹。
-历史说明区模式可用 -LabExploreLegacy 启动；历史五按钮分段模式为 -LabFiveLegacy。
+莫斯科充电规划 · 连续交互预览版
+完整解压后双击 MoscowInteractive.exe。保留整个Windows文件夹。
+默认自动衔接五步：需求热力10秒、大区划分12秒、可达候选12秒、需求汇聚/设备展开26秒、站内运行40秒。
+前四步合计60秒；进入站内后继续运行事件回放。五个主按钮可随时跳到相应步骤。
+点地图热区/需求单元、大区、候选图标、需求连线或已选站查看关联；右侧对象列表同样可点击。
+点选后主镜头让出控制，右侧解释当前对象。返回连续演示从中断处继续，不重置整个过程。
+站内充电接口和车辆可点，右侧可追查来源单元、关联接口、同柜另一把枪和等待队列。
+演示默认TAZ627：199.4kWh/日分到MOS136约80.0、MOS147约119.4。MOS147全体19个来源共1350kWh/日，5台双枪柜、10枪。
+全部2503单元可读取其实际可达/分配关系；可达集合使用初筛合格且道路路时不超过18分钟的完整集合。8个突出点只是示范对比。
+热力地面是原始单元需求的平滑显示；流线为服务关系，不是实际道路车辆轨迹。
+数据为固定装机、LP重构分配及合成高峰原站事件；没有重新求解规划，不编造逐轮淘汰原因。站内布局为示意。
+原五按钮分段版本保留在旧交付目录；本程序可用 -LabFiveLegacy 启动历史模式。
 '@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
     Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
 }

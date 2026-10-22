@@ -47,11 +47,10 @@ void ALabStationInterior::SetEquipmentReveal(int32 Count){
     Count=FMath::Clamp(Count,0,EquipmentGroups.Num());if(Count==RevealedEquipment)return;RevealedEquipment=Count;
     TSet<UInstancedStaticMeshComponent*> Dirty;
     for(int G=0;G<EquipmentGroups.Num();++G){const bool Show=G<Count;auto& Group=EquipmentGroups[G];
-        for(int P=0;P<Group.Parts.Num();++P)if(Group.Parts[P]){Group.Parts[P]->SetVisibility(Show&&Group.Visible[P]);if(VisualMotion)if(auto*Primitive=Cast<UPrimitiveComponent>(Group.Parts[P]))for(auto ComponentTag:Primitive->ComponentTags)if(ComponentTag.ToString().StartsWith(TEXT("interior:"))){Primitive->SetCollisionEnabled(Show?ECollisionEnabled::QueryOnly:ECollisionEnabled::NoCollision);break;}}
+        for(int P=0;P<Group.Parts.Num();++P)if(Group.Parts[P])Group.Parts[P]->SetVisibility(Show&&Group.Visible[P]);
         for(auto& R:Group.Instances){auto T=R.Transform;if(!Show)T.SetScale3D(FVector::ZeroVector);R.Mesh->UpdateInstanceTransform(R.Index,T,false,false,true);Dirty.Add(R.Mesh);}
     }
     for(auto* M:Dirty)M->MarkRenderStateDirty();
-    if(VisualMotion)UpdateVisualSimulation(VisualMinute);
 }
 
 TSharedPtr<FJsonObject> ALabStationInterior::EquipmentEvidence()const{

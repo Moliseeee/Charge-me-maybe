@@ -20,7 +20,7 @@ void ALabWorld::BuildExploreHeat(){
         FLinearColor Color=V<.42f?FMath::Lerp(FLinearColor(.025,.10,.15),FLinearColor(.08,.52,.49),V/.42f):V<.77f?FMath::Lerp(FLinearColor(.08,.52,.49),FLinearColor(1,.66,.24),(V-.42f)/.35f):FMath::Lerp(FLinearColor(1,.66,.24),FLinearColor(1,.28,.13),(V-.77f)/.23f);
         Color.R*=.16f;Color.G*=.16f;Color.B*=.16f;Color.A=FMath::Clamp(V*.85f,0.f,.56f);HeatColors.Add(Color);
         double Best=MAX_dbl;int FieldRegion=0;for(auto&C:PlanningCells){double D=FVector::DistSquared2D(P,C.Position);if(D<Best){Best=D;FieldRegion=C.Region;}}
-        auto RC=RegionPalette[FieldRegion%6]*(VisualStory?.5f:.32f);RC.A=Best<180000.*180000.? (VisualStory?.32f:.18f):0.f;RegionColors.Add(RC);
+        auto RC=RegionPalette[FieldRegion%6]*.32f;RC.A=Best<180000.*180000.? .18f:0.f;RegionColors.Add(RC);
         if(X<N&&Y<N){int A=Y*Stride+X;Triangles.Append({A,A+1,A+Stride,A+1,A+Stride+1,A+Stride});}
     }
     auto* Material=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Materials/M_PresentationField.M_PresentationField"));
