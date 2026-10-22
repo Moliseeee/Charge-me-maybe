@@ -18,7 +18,7 @@ Copy-Item -LiteralPath (Join-Path $runtime 'HarbinRuntime.exe') -Destination $de
 Copy-Item -LiteralPath (Join-Path $runtime '_internal') -Destination $dest -Recurse -Force
 # Only immutable model inputs/replays are distributed. Never copy local session keys or jobs.
 foreach ($data in Get-ChildItem -LiteralPath (Join-Path $labRoot 'output') -Filter '*.json') {
-    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|station_demo_|station_placements\.json$)') {
+    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|planning_chain\.json$|station_demo_|station_placements\.json$)') {
         Copy-Item -LiteralPath $data.FullName -Destination (Join-Path $dest ('output\' + $data.Name)) -Force
     }
 }
@@ -34,7 +34,7 @@ if (Test-Path -LiteralPath (Join-Path $labRoot 'output\adapter-provenance.json')
 if (Test-Path -LiteralPath (Join-Path $dest 'output\planning_regions.json')) {
     Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowPlanning.exe') -Force
     @'
-莫斯科需求热力到大区划分 原生UE5演示
+莫斯科充电规划全链条 原生UE5演示
 完整解压后双击 MoscowPlanning.exe。无需安装UE5、Python或联网。
 默认自动展开，底部支持暂停、正放、倒放、从头和进度拖动。
 点地图或左侧目录选择大区，再点“重播所选”：仅该区域重播，其他区域保持最终状态。
@@ -44,6 +44,11 @@ if (Test-Path -LiteralPath (Join-Path $dest 'output\planning_regions.json')) {
 2503单元、5个主连通大区及4单元独立分量。需求按人口权重分摊，非实测。
 属性MST和连通树均衡切分为启发式，不声称全局最优。边界为泰森展示边界，非行政区。
 归属展开属于解释性BFS，不是实时求解进度。演示进度独立于车辆仿真时间。
-本段不改199站配置，不包含新公交、多年建设或城市道路逐车仿真。
+顶部切换热力分区、可达候选、需求分配、选址定容、运行反馈和输入依据。
+“讲解全流程”自动展开至运行反馈；每段可暂停倒放，选择单元/候选/站点可追查。
+分配页可比较全天与三个时段；采用声明的时段分摊，底图保持每日热力尺度。
+容量页选择站点后进入同一站内；反馈页可比较高峰原站与引导、定位问题时刻。
+分配是固定站级吞吐的LP重构，非原始MILP逐边解。连线仅为服务关系，不是行驶路径。
+输入依据页列明公交、多年、道路路径和规划重算接口缺口；不伪造缺失结果。
 '@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
 }

@@ -45,6 +45,7 @@ def main():
     global DATA
     if moscow:DATA={'scene.json','station_placements.json','adapter-provenance.json','mos_case.json','engine-source.py'} | {f'replay_{p}_root.json' for p in ('baseline','peak_fixed','peak_balanced','outage')}
     if (source/'Computation/output/planning_regions.json').is_file():DATA.add('planning_regions.json')
+    if (source/'Computation/output/planning_chain.json').is_file():DATA.add('planning_chain.json')
 
     files = {}
     excluded = []
@@ -76,6 +77,8 @@ def main():
         files['Windows/UE5接入与验收.md']=args.repo/'demos/moscow-station-sim/docs/UE5接入与验收.md'
         if 'planning_regions.json' in DATA:
             files['Windows/需求到大区原生演示.md']=args.repo/'demos/moscow-station-sim/docs/需求到大区原生演示.md'
+        if 'planning_chain.json' in DATA:
+            files['Windows/规划全链条原生演示.md']=args.repo/'demos/moscow-station-sim/docs/规划全链条原生演示.md'
     else:
         files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'
         files['Windows/20261012_精简浮动界面验收.md'] = ROOT / 'docs/20261012_精简浮动界面验收.md'

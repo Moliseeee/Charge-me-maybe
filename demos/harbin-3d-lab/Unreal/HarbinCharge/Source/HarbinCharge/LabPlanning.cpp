@@ -29,10 +29,11 @@ void ALabWorld::LoadPlanning(){
         float U=I/9.f;auto Color=U<.5?FMath::Lerp(FLinearColor(.06,.18,.23),FLinearColor(.85,.58,.19),U*2):FMath::Lerp(FLinearColor(.85,.58,.19),FLinearColor(.9,.17,.11),(U-.5)*2);
         auto* M=Instances(FString::Printf(TEXT("PlanningHeat_%d"),I),Color);M->SetCastShadow(false);PlanningHeat.Add(M);}
     for(auto& C:PlanningCells)C.Instance=PlanningHeat[C.Bucket]->AddInstance(FTransform(FRotator::ZeroRotator,C.Position,FVector(330,330,2)));
+    LoadChain();
     const bool QA=FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"));
     PlanningAction(FParse::Param(FCommandLine::Get(),TEXT("LabOperations"))||QA?TEXT("planning:close"):TEXT("planning:open"));
 }
-float ALabWorld::PlanningCellProgress(const FLabPlanningCell& C)const{return PlanningLocal&&C.Region!=PlanningSelected?1.f:PlanningProgress;}
+float ALabWorld::PlanningCellProgress(const FLabPlanningCell& C)const{return ChainChapter>0?1.f:PlanningLocal&&C.Region!=PlanningSelected?1.f:PlanningProgress;}
 float ALabWorld::PlanningReveal(const FLabPlanningCell& C)const{return FMath::Clamp(((PlanningCellProgress(C)-.38f)/.42f-C.Rank*.85f)*8.f,0.f,1.f);}
 void ALabWorld::SetPlanningProgress(float V){PlanningProgress=FMath::Clamp(V,0.f,1.f);PlanningLastProgress=-1;}
 void ALabWorld::PlanningAction(const FString& Key){
@@ -42,7 +43,7 @@ void ALabWorld::PlanningAction(const FString& Key){
         if(StationInterior)ExitStation();PlanningView=true;Playing=false;PlanningRunning=true;PlanningLastProgress=-1;
         Focus=RenderFocus=FVector::ZeroVector;Distance=RenderDistance=16000000;Pitch=RenderPitch=64;Yaw=RenderYaw=90;CameraMoving=false;
         TInlineComponentArray<UPrimitiveComponent*> Components;GetComponents(Components);
-        for(auto* P:Components){FString N=P->GetName();if(N.StartsWith(TEXT("Cell_"))||N.StartsWith(TEXT("s0"))||N.StartsWith(TEXT("s1"))||N.StartsWith(TEXT("s2"))||N.StartsWith(TEXT("s3"))||N.StartsWith(TEXT("s4"))||N.StartsWith(TEXT("s5"))){if(!PlanningHidden.Contains(P))PlanningHidden.Add(P,P->IsVisible());P->SetVisibility(false);}}
+        for(auto* P:Components){FString N=P->GetName();if(N.StartsWith(TEXT("Cell_"))||(N.Len()>1&&N[0]=='s'&&FChar::IsDigit(N[1]))){if(!PlanningHidden.Contains(P))PlanningHidden.Add(P,P->IsVisible());P->SetVisibility(false);}}
         for(auto* M:PlanningHeat)M->SetVisibility(true);UpdateCamera();
     }else if(Key==TEXT("planning:close")){
         PlanningView=false;PlanningRunning=false;for(auto* M:PlanningHeat)M->SetVisibility(false);for(auto& P:PlanningHidden)if(IsValid(P.Key))P.Key->SetVisibility(P.Value);PlanningHidden.Reset();UpdateState();
@@ -57,7 +58,7 @@ void ALabWorld::PlanningAction(const FString& Key){
     UE_LOG(LogTemp,Display,TEXT("Planning action: %s progress=%.5f selected=%d local=%d"),*Key,PlanningProgress,PlanningSelected,PlanningLocal);
 }
 TSharedPtr<FJsonObject> ALabWorld::PlanningEvidence()const{
-    auto J=MakeShared<FJsonObject>();J->SetBoolField(TEXT("view"),PlanningView);J->SetBoolField(TEXT("running"),PlanningRunning);J->SetBoolField(TEXT("local"),PlanningLocal);J->SetNumberField(TEXT("progress"),PlanningProgress);J->SetNumberField(TEXT("direction"),PlanningDirection);J->SetNumberField(TEXT("selected"),PlanningSelected);J->SetNumberField(TEXT("total_kwh"),PlanningTotal);
+    auto J=MakeShared<FJsonObject>();J->SetObjectField(TEXT("chain"),ChainEvidence());J->SetBoolField(TEXT("view"),PlanningView);J->SetBoolField(TEXT("running"),PlanningRunning);J->SetBoolField(TEXT("local"),PlanningLocal);J->SetNumberField(TEXT("progress"),PlanningProgress);J->SetNumberField(TEXT("direction"),PlanningDirection);J->SetNumberField(TEXT("selected"),PlanningSelected);J->SetNumberField(TEXT("total_kwh"),PlanningTotal);
     TArray<TSharedPtr<FJsonValue>> Regions;
     for(int R=0;R<PlanningRegions.Num();R++){auto O=MakeShared<FJsonObject>();int N=0;double D=0;for(const auto& C:PlanningCells)if(C.Region==R&&PlanningReveal(C)>.999f){N++;D+=C.Demand;}
         O->SetNumberField(TEXT("id"),R);O->SetNumberField(TEXT("count"),PlanningRegions[R].Count);O->SetNumberField(TEXT("demand_kwh"),PlanningRegions[R].Demand);O->SetNumberField(TEXT("revealed_count"),N);O->SetNumberField(TEXT("revealed_kwh"),D);Regions.Add(MakeShared<FJsonValueObject>(O));}
@@ -70,7 +71,7 @@ TSharedPtr<FJsonObject> ALabWorld::PlanningEvidence()const{
 void ALabWorld::TickPlanning(float Dt){
     if(!PlanningView&&!FParse::Param(FCommandLine::Get(),TEXT("LabPlanningQA")))return;
     if(PlanningView){
-    if(PlanningRunning){SetPlanningProgress(PlanningProgress+PlanningDirection*Dt/24.f);if(PlanningProgress<=0||PlanningProgress>=1)PlanningRunning=false;}
+    if(PlanningRunning){SetPlanningProgress(PlanningProgress+PlanningDirection*Dt/(ChainChapter>0?14.f:24.f));if(PlanningProgress<=0||PlanningProgress>=1)PlanningRunning=false;}
     if(FMath::Abs(PlanningLastProgress-PlanningProgress)>.0001f){PlanningLastProgress=PlanningProgress;
         for(const auto& C:PlanningCells){const float T=PlanningCellProgress(C),Growth=FMath::Clamp(T/.18f,0.f,1.f);const float Height=8+Growth*(40+220*C.Heat);
             PlanningHeat[C.Bucket]->UpdateInstanceTransform(C.Instance,FTransform(FRotator::ZeroRotator,C.Position+FVector(0,0,Height*50),FVector(330*(.2f+.8f*Growth),330*(.2f+.8f*Growth),Height)),false,false,true);}

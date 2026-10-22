@@ -1,0 +1,8 @@
+{
+  "file": "planning_chain.json",
+  "sha256": "e608ad7bf72a5a69169b20a9679b5b9a1742fc0058051630c1cc15cd31cdc607",
+  "candidates": 3305,
+  "stations": 199,
+  "allocation_edges": 1968,
+  "reach_edges": 18370
+}

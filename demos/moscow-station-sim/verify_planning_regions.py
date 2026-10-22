@@ -56,7 +56,7 @@ def validate_captures(folder,data,width,height,log):
     for name in names:
         path=folder/f'planning-{name}.json';v=read(path);state=v['planning'];frames[name]=v
         assert state['heat_instances']==2503
-        assert v['build_id']=='moscow-regions-20261022'
+        assert v['build_id'] in ('moscow-regions-20261022','moscow-chain-20261022')
         image=path.with_suffix('.png').read_bytes();assert image[:8]==bytes([137,80,78,71,13,10,26,10]) and struct.unpack('>II',image[16:24])==(width,height)
         if name=='operations':
             assert not state['view'] and len(v['stations'])==199

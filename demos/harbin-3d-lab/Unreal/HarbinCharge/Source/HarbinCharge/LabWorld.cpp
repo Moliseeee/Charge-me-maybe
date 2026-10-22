@@ -544,6 +544,7 @@ FString ALabWorld::InteriorBayState(const FString& Id)const{const FString* State
 FString ALabWorld::InteriorVehicleState(const FString& Id)const{const FString* State=InteriorVehicleStates.Find(Id);return State?*State:TEXT("未提供");}
 float ALabWorld::InteriorMetric(const FString& Field)const{const float* Value=InteriorMetrics.Find(Field);return Value?*Value:0;}
 void ALabWorld::Action(const FString& Key) {
+    if(Key.StartsWith(TEXT("chain:"))){ChainAction(Key);return;}
     if(Key.StartsWith(TEXT("planning:"))){PlanningAction(Key);return;}
     LastAction=Key;
     UE_LOG(LogTemp,Display,TEXT("Harbin action: %s"),*Key);
@@ -761,6 +762,7 @@ void ALabWorld::Tick(float Dt) {
     UpdateSelectionVisuals();
     UpdateCamera();
     TickPlanning(Dt);
+    TickChain(Dt);
     if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))){
         Playing=false;TrafficVisible=false;BoundariesVisible=false;SelectionKind=TEXT("overview");Region=Cell=-1;
         if(BackdropFrame==0){Minute=1110;UpdateState();}

@@ -37,6 +37,19 @@ struct FLabPlanningRegion {
     bool Isolated=false;
     TArray<TArray<FVector>> Rings;
 };
+struct FLabChainCandidate {
+    FString Uid;
+    FVector Position;
+    int32 Station=-1,Grid=0;
+    bool Eligible=false,Screened=false,Active=false;
+};
+struct FLabChainStation {
+    FString Id,Uid,Label,Grid;
+    FVector Position;
+    int32 Candidate=0,Units=0,Ports=0;
+    double Allocated=0,Capacity=0,AllowedMVA=0;
+};
+struct FLabChainEdge { int32 Cell=0,Dest=0; double Amount=0,Travel=0; };
 
 UCLASS()
 class HARBINCHARGE_API ALabWorld : public AActor {
@@ -110,7 +123,20 @@ public:
     float PlanningCellProgress(const FLabPlanningCell& Cell)const;
     float PlanningReveal(const FLabPlanningCell& Cell)const;
     TSharedPtr<FJsonObject> PlanningEvidence()const;
-    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-regions-20261022"):TEXT("harbin-energyfix-20261016"); }
+    int32 ChainChapter=0,ChainCell=-1,ChainStation=-1,ChainCandidate=-1,ChainScenario=1,ChainHour=-1,ChainEdge=-1;
+    bool ChainGuide=false,ChainShowAllCandidates=false,ChainPickCells=false;
+    TSharedPtr<FJsonObject> ChainData;
+    TArray<FLabChainCandidate> ChainCandidates;
+    TArray<FLabChainStation> ChainStations;
+    TArray<FLabChainEdge> ChainReach,ChainFixed,ChainAllocation;
+    TArray<double> ChainAllocated,ChainUnassigned;
+    void LoadChain();
+    void ChainAction(const FString& Key);
+    void TickChain(float Dt);
+    bool ChainInScope(int32 CellIndex)const;
+    float ChainReveal(int32 CellIndex,float Rank)const;
+    TSharedPtr<FJsonObject> ChainEvidence()const;
+    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-chain-20261022"):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -130,6 +156,9 @@ public:
     UPROPERTY() UCameraComponent* Camera;
 private:
     UPROPERTY() TArray<UInstancedStaticMeshComponent*> PlanningHeat;
+    UPROPERTY() UInstancedStaticMeshComponent* ChainCapacityMesh;
+    float ChainQAElapsed=0;
+    int32 ChainQAStage=0;
     TMap<UPrimitiveComponent*,bool> PlanningHidden;
     float PlanningLastProgress=-1,PlanningQAElapsed=0;
     int32 PlanningQAStage=0;

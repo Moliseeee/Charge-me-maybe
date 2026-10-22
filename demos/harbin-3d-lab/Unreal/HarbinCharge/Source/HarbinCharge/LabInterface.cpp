@@ -1,4 +1,4 @@
-﻿#include "LabInterface.h"
+#include "LabInterface.h"
 #include "LabWorld.h"
 #include "LabEvent.h"
 #include "LabStationInterior.h"
@@ -828,7 +828,7 @@ public:
     SLATE_BEGIN_ARGS(SExhibit){} SLATE_ARGUMENT(UWorld*,World) SLATE_END_ARGS()
     void Construct(const FArguments&A) {
         World=A._World;LoadLabLanguage();
-        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabPlanningQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
+        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabChainQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPlanningQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
         State=MakeShared<FInterfaceState>();InterfaceState=State;
         SetCanTick(true);
         Panel=FSlateRoundedBoxBrush(C(0x242A2B),7.f,C(0x46504F),.65f);

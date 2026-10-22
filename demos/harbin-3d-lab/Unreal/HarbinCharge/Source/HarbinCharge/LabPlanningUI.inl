@@ -17,11 +17,15 @@ public:
             const float FontSize=11;const auto Measure=FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T,Font(FontSize));
             Text(T,P+FVector2D((Ext.X-Measure.X)*.5f,(Ext.Y-Measure.Y)*.5f),FontSize,Enabled?(Active?Mint:Ink):Muted.CopyWithNewOpacity(.35));
             if(Enabled)HitBoxes.Add(Key,FSlateRect(P.X,P.Y,P.X+Ext.X,P.Y+Ext.Y));};
-        Text(TEXT("MOSCOW / ")+PlanningText(TEXT("需求与大区推演"),TEXT("Demand to regions")),{22,17},22);
-        Text(PlanningText(TEXT("同一需求 · 连通分区 · 可暂停、倒放与局部重播"),TEXT("One demand dataset · connected regions · pause / reverse / local replay")),{23,51},10,Muted);
+        Text(TEXT("MOSCOW / ")+PlanningText(TEXT("规划推演"),TEXT("Planning")),{22,17},19);
+        Text(PlanningText(TEXT("可追查 · 可暂停 · 可倒放"),TEXT("Inspect · pause · reverse")),{23,48},10,Muted);
+        if(L->ChainData){const TCHAR* Z[]={TEXT("热力分区"),TEXT("可达候选"),TEXT("需求分配"),TEXT("选址定容"),TEXT("运行反馈"),TEXT("输入依据")};const TCHAR* E[]={TEXT("Regions"),TEXT("Reach"),TEXT("Allocation"),TEXT("Capacity"),TEXT("Feedback"),TEXT("Inputs")};
+            for(int I=0;I<6;I++)Button(FString::Printf(TEXT("chain:chapter:%d"),I),PlanningText(Z[I],E[I]),{270+I*112.f,22},{104,30},L->ChainChapter==I);
+        }
         Button(TEXT("planning:close"),PlanningText(TEXT("站内运行"),TEXT("Operations")),{W-270,21},{105,32});
         Button(TEXT("planning:language"),LabEnglish()?TEXT("中文"):TEXT("EN"),{W-155,21},{60,32});
         Button(TEXT("planning:fullscreen"),TEXT("F11"),{W-85,21},{60,32});
+        #include "LabPlanningChainUI.inl"
         Text(PlanningText(TEXT("模型关系"),TEXT("MODEL RELATIONSHIP")),{33,111},11,Muted);
         const TCHAR* ZH[]={TEXT("需求显现"),TEXT("邻接与切分"),TEXT("单元归属"),TEXT("边界形成"),TEXT("区域汇总")};
         const TCHAR* EN[]={TEXT("Demand"),TEXT("Adjacency & cuts"),TEXT("Membership"),TEXT("Boundaries"),TEXT("Regional totals")};
@@ -52,7 +56,8 @@ public:
         Text(PlanningText(TEXT("说明性展开，不是求解进度"),TEXT("Explanatory reveal, not solver progress")),{W-263,467},9,Muted);
         Text(PlanningText(TEXT("人口权重假设 · 非实测需求"),TEXT("Population proxy, not observed demand")),{W-263,489},9,Muted);
         Text(PlanningText(TEXT("泰森展示边界 · 非行政区"),TEXT("Voronoi display, not administrative borders")),{W-263,511},9,Muted);
-        Text(PlanningText(TEXT("已选区域独立重播，其余保持最终状态"),TEXT("Replay selected region; retain other regions")),{Map.Left+8,100},10,Muted);
+        Text(L->PlanningLocal?PlanningText(TEXT("已选区域独立重播，其余保持最终状态"),TEXT("Replay selected region; retain other regions")):PlanningText(TEXT("保留原始热力，逐步展开计算大区"),TEXT("Retain demand heat; reveal computed regions")),{Map.Left+8,100},10,Muted);
+        if(L->ChainData){Button(TEXT("chain:guide"),PlanningText(TEXT("讲解全流程"),TEXT("Guided tour")),{32,554},{100,25},L->ChainGuide);Button(TEXT("chain:next"),PlanningText(TEXT("下一环节"),TEXT("Next")),{138,554},{98,25});}
         // Geometry is projected from the same UE5 world/camera as the 3D heat columns.
         auto* PC=L->GetWorld()->GetFirstPlayerController();int VW,VH;PC->GetViewportSize(VW,VH);
         auto Project=[&](FVector V,FVector2D& P){if(!PC->ProjectWorldLocationToScreen(V,P))return false;P.X*=W/VW;P.Y*=H/VH;return !P.ContainsNaN();};
@@ -110,13 +115,15 @@ public:
         else if(Key==TEXT("planning:fullscreen"))L->Action(TEXT("fullscreen"));
         else if(Key.StartsWith(TEXT("planning:stage:"))){const float Stops[]={0,.25,.55,.82,1};L->PlanningRunning=false;L->SetPlanningProgress(Stops[FMath::Clamp(FCString::Atoi(*Key.Mid(15)),0,4)]);L->LastAction=Key;}
         else if(Key.StartsWith(TEXT("planning:label:")))L->PlanningAction(TEXT("planning:select:")+Key.Mid(15));
+        else if(Key.StartsWith(TEXT("chain:")))L->ChainAction(Key);
         else L->PlanningAction(Key);
     }
     virtual FReply OnMouseButtonDown(const FGeometry&G,const FPointerEvent&E)override{
         if(E.GetEffectingButton()!=EKeys::LeftMouseButton)return FReply::Unhandled();
         const auto P=G.AbsoluteToLocal(E.GetScreenSpacePosition());
         if(SeekRect.ContainsPoint(P)){Seeking=true;Seek(P);return FReply::Handled().CaptureMouse(SharedThis(this));}
-        for(const auto& H:HitBoxes)if(!H.Key.StartsWith(TEXT("planning:map:"))&&H.Value.ContainsPoint(P)){Dispatch(H.Key);return FReply::Handled();}
+        const auto* Picking=Find(World.Get());
+        for(const auto& H:HitBoxes)if(!H.Key.StartsWith(TEXT("planning:map:"))&&H.Key!=TEXT("chain:mapcell")&&H.Key!=TEXT("chain:mapstation")&&!(Picking&&Picking->ChainPickCells&&(H.Key.StartsWith(TEXT("chain:station:"))||H.Key.StartsWith(TEXT("chain:candidate:"))))&&H.Value.ContainsPoint(P)){Dispatch(H.Key);return FReply::Handled();}
         if(MapRect.ContainsPoint(P)){MapDown=P;LastMap=P;MapDragging=true;return FReply::Handled().CaptureMouse(SharedThis(this));}
         return FReply::Unhandled();
     }
@@ -130,7 +137,11 @@ public:
         if(Seeking){Seek(P);Seeking=false;return FReply::Handled().ReleaseMouseCapture();}
         if(MapDragging){MapDragging=false;if((P-MapDown).Size()<5){auto*L=Find(World.Get());auto*PC=L->GetWorld()->GetFirstPlayerController();int W,H;PC->GetViewportSize(W,H);FVector Origin,Direction;
                 if(PC->DeprojectScreenPositionToWorld(P.X*W/G.GetLocalSize().X,P.Y*H/G.GetLocalSize().Y,Origin,Direction)&&FMath::Abs(Direction.Z)>.01){const auto Q=Origin+Direction*((1000-Origin.Z)/Direction.Z);float Best=TNumericLimits<float>::Max();int Region=-1;
-                    for(const auto& C:L->PlanningCells){const float D=FVector::DistSquared2D(Q,C.Position);if(D<Best){Best=D;Region=C.Region;}}if(Region>=0&&Best<40000000000.f)Dispatch(FString::Printf(TEXT("planning:select:%d"),Region));}}
+                    if(L->ChainChapter>0&&L->ChainData){int Pick=-1;float ScreenBest=18.f;const bool Candidate=L->ChainChapter==1;
+                        if(!L->ChainPickCells)for(int I=0;I<(Candidate?L->ChainCandidates.Num():L->ChainStations.Num());I++){const auto V=Candidate?L->ChainCandidates[I].Position:L->ChainStations[I].Position;FVector2D Screen;if(!PC->ProjectWorldLocationToScreen(V,Screen))continue;Screen.X*=G.GetLocalSize().X/W;Screen.Y*=G.GetLocalSize().Y/H;const float D=(Screen-P).Size();if(D<ScreenBest){ScreenBest=D;Pick=I;}}
+                        if(Pick>=0)Dispatch(Candidate?FString::Printf(TEXT("chain:candidate:%d"),Pick):FString::Printf(TEXT("chain:station:%d"),Pick));
+                        else{int Cell=-1;for(int I=0;I<L->PlanningCells.Num();I++){float D=FVector::DistSquared2D(Q,L->PlanningCells[I].Position);if(D<Best){Best=D;Cell=I;}}if(Cell>=0&&Best<40000000000.f)Dispatch(FString::Printf(TEXT("chain:cell:%d"),Cell));}
+                    }else{for(const auto& C:L->PlanningCells){const float D=FVector::DistSquared2D(Q,C.Position);if(D<Best){Best=D;Region=C.Region;}}if(Region>=0&&Best<40000000000.f)Dispatch(FString::Printf(TEXT("planning:select:%d"),Region));}}}
             return FReply::Handled().ReleaseMouseCapture();}
         return FReply::Handled();
     }

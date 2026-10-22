@@ -1,8 +1,8 @@
-﻿param([string]$Program)
+param([string]$Program)
 $ErrorActionPreference='Stop'
 $labRoot=Split-Path -Parent $PSScriptRoot
 if (!$Program) {
-    $moscowProgram=Join-Path $labRoot 'dist\MoscowUE5-Regions-20261022-v3\Windows\HarbinCharge.exe'
+    $moscowProgram=Join-Path $labRoot 'dist\MoscowUE5-Chain-20261022-v5\Windows\HarbinCharge.exe'
     $refinedProgram=Join-Path $labRoot 'dist\HarbinExhibitRefined\Windows\HarbinCharge.exe'
     $sidebarProgram=Join-Path $labRoot 'dist\HarbinExhibitSidebar\Windows\HarbinCharge.exe'
     $objectsProgram=Join-Path $labRoot 'dist\HarbinExhibitStationObjects\Windows\HarbinCharge.exe'
