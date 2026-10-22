@@ -104,7 +104,7 @@ FLabFivePose ALabWorld::ExplorePose()const{
     return ExploreReturning?MixE(ExploreFrom,P,ExploreTransition/1.5f):P;
 }
 
-void ALabWorld::ApplyExplorePose(const FLabFivePose&P){ExploreCurrent=P;const float Y=FMath::DegreesToRadians(P.Yaw),A=FMath::DegreesToRadians(P.Pitch);const FVector Back(FMath::Cos(A)*FMath::Cos(Y),FMath::Cos(A)*FMath::Sin(Y),FMath::Sin(A));const FVector Right=(-Back).Rotation().RotateVector(FVector::RightVector);Focus=RenderFocus=P.Focus+Right*(P.Distance*FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5f))*(VisualStory?0.f:.26f));Distance=RenderDistance=P.Distance;Yaw=RenderYaw=P.Yaw;Pitch=RenderPitch=P.Pitch;CameraMoving=false;UpdateCamera();}
+void ALabWorld::ApplyExplorePose(const FLabFivePose&P){ExploreCurrent=P;const float Y=FMath::DegreesToRadians(P.Yaw),A=FMath::DegreesToRadians(P.Pitch);const FVector Back(FMath::Cos(A)*FMath::Cos(Y),FMath::Cos(A)*FMath::Sin(Y),FMath::Sin(A));const FVector Right=(-Back).Rotation().RotateVector(FVector::RightVector);Focus=RenderFocus=P.Focus+Right*(P.Distance*FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5f))*.26f);Distance=RenderDistance=P.Distance;Yaw=RenderYaw=P.Yaw;Pitch=RenderPitch=P.Pitch;CameraMoving=false;UpdateCamera();}
 
 void ALabWorld::TickExplore(float Dt){
     if(VisualStory){TickVisualStory(Dt);return;}
@@ -135,7 +135,7 @@ void ALabWorld::TickExplore(float Dt){
     if(FParse::Param(FCommandLine::Get(),TEXT("LabExploreRecord"))){const FString Dir=FPaths::ProjectSavedDir()/TEXT("PresentationCapture");float CaptureFPS=24;FParse::Value(FCommandLine::Get(),TEXT("LabExploreRecordFps="),CaptureFPS);if(ExploreRecordFrame==0)IFileManager::Get().MakeDirectory(*Dir,true);if(ExploreClock>=ExploreRecordFrame/FMath::Max(1.f,CaptureFPS)){ExploreRecordTimes.Add(ExploreClock);FScreenshotRequest::RequestScreenshot(Dir/FString::Printf(TEXT("frame-%05d.png"),ExploreRecordFrame++),true,false);}if(ExploreClock>=64){FString CSV=TEXT("frame,seconds\n");for(int I=0;I<ExploreRecordTimes.Num();++I)CSV+=FString::Printf(TEXT("%d,%.6f\n"),I,ExploreRecordTimes[I]);FFileHelper::SaveStringToFile(CSV,*(Dir/TEXT("timings.csv")),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);UE_LOG(LogTemp,Display,TEXT("Explore native recording complete frames=%d"),ExploreRecordFrame);FPlatformMisc::RequestExit(false);}}
 }
 
-float ALabWorld::ExploreFraction()const{return FiveTime/Lengths[FiveStep];}
+float ALabWorld::ExploreFraction()const{return FiveTime/(VisualStory?VisualLength(FiveStep):Lengths[FiveStep]);}
 FString ALabWorld::ExploreHeading()const{
     if(ExploreInspect){if(ExploreKind==TEXT("cell"))return FString::Printf(TEXT("TAZ %d · 需求单元"),PlanningCells[FiveSource].Id);if(ExploreKind==TEXT("region"))return RegionE(ExploreRegion)+TEXT(" · 需求大区");if(ExploreKind==TEXT("candidate"))return ChainCandidates[ExploreCandidate].Station>=0?ChainStations[ChainCandidates[ExploreCandidate].Station].Label:TEXT("候选 ")+FString::FromInt(ExploreCandidate);if(ExploreKind==TEXT("station")||ExploreKind==TEXT("interior"))return ChainStations[ExploreStation].Label+TEXT(" · 充电站");if(ExploreKind==TEXT("edge"))return TEXT("来源 → 去向");if(ExploreKind==TEXT("vehicle"))return ExploreObject+TEXT(" · 车辆");if(ExploreKind==TEXT("charger"))return ExploreObject.Mid(ExploreObject.Find(TEXT("_u"))+1).ToUpper()+TEXT(" · 充电接口");if(ExploreKind==TEXT("queue"))return TEXT("站内等待队列");}
     const TCHAR*T[]={TEXT("需求在哪里发生"),TEXT("需求如何组成大区"),TEXT("哪些站点能够承接"),TEXT("需求汇聚，再配置设备"),TEXT("进入同一站点运行")};return T[FiveStep];
@@ -154,7 +154,7 @@ FString ALabWorld::ExploreDescription()const{
     if(FiveStep==1)return TEXT("需求热点保留在原处。相邻单元形成归属，边界逐渐显现，再进入代表需求所在的大区。");
     if(FiveStep==2)return FString::Printf(TEXT("当前单元有%d个合格可达候选，小点均可点。突出%d个进行对照，%d个站承接需求。"),ExploreReachable.Num(),FiveChoices.Num(),ExploreChosen.Num());
     if(FiveStep>=3&&ExploreChosen.IsEmpty()&&!ExploreInspect)return TEXT("当前单元没有已分配的站点，不展开无关设备。可返回热力图或点击其他需求单元继续查看。");
-    if(FiveStep==3){if(FiveTime<6)return FString::Printf(TEXT("先看TAZ %d的%.1f kWh如何分流。每股需求对应实际去向与分配量。"),C.Id,C.Demand);if(FiveTime<17)return TEXT("其他来源逐步加入。对同一站的来流累加，区域之间仍保留真实的跨区分配关系。");auto&S=ChainStations[FiveHero];return FString::Printf(TEXT("%s承接%.0f kWh/日。当前算例按每台270kWh/日配置，展开%d台双枪柜。"),*S.Label,S.Allocated,S.Units);}
+    if(FiveStep==3){const float T=VisualStory?FiveTime*26.f/36.f:FiveTime;if(T<6)return FString::Printf(TEXT("先看TAZ %d的%.1f kWh如何分流。每股需求对应实际去向与分配量。"),C.Id,C.Demand);if(T<17)return TEXT("其他来源逐步加入。对同一站的来流累加，区域之间仍保留真实的跨区分配关系。");auto&S=ChainStations[FiveHero];return FString::Printf(TEXT("%s承接%.0f kWh/日。当前算例按每台270kWh/日配置，展开%d台双枪柜。"),*S.Label,S.Allocated,S.Units);}
     return TEXT("同一站、同一套设备继续运行。点击车辆、充电接口或队列查看细节，运行事件仍继续变化。");
 }
 FString ALabWorld::ExploreBasis()const{

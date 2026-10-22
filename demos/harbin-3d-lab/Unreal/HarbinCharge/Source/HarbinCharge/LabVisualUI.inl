@@ -5,11 +5,15 @@ public:
     virtual FVector2D ComputeDesiredSize(float)const override{return {1280,720};}
     virtual int32 OnPaint(const FPaintArgs&,const FGeometry&G,const FSlateRect&,FSlateWindowElementList&O,int32 L,const FWidgetStyle&,bool)const override{
         auto*W=Find(World.Get());if(!W||!W->VisualStory)return L;auto*PC=World->GetFirstPlayerController();int VW,VH;PC->GetViewportSize(VW,VH);if(VW<1||VH<1)return L;
-        auto S=G.GetLocalSize();Width=S.X;Height=S.Y;Boxes.Reset();Buttons.Reset();TArray<TSharedPtr<FJsonValue>> Texts;
+        auto S=G.GetLocalSize();Width=S.X;Height=S.Y;const float Right=Width-344,StoryTime=W->FiveTime;Boxes.Reset();Buttons.Reset();TArray<TSharedPtr<FJsonValue>> Texts;
+        auto&HitBoxes=Buttons;
+        auto Text=[&](const FString&T,FVector2D P,float Size=12,FLinearColor Color=Ink){Label(O,L+12,G,T,P,Size,Color);auto M=FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(T,Font(Size));auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("text"),T);J->SetNumberField(TEXT("x"),P.X);J->SetNumberField(TEXT("y"),P.Y);J->SetNumberField(TEXT("width"),M.X);J->SetNumberField(TEXT("height"),M.Y);Texts.Add(MakeShared<FJsonValueObject>(J));};
+        auto Wrap=[&](const FString&T,FVector2D P,float Max,float Size,FLinearColor Color,int Lines){FString Row;int N=0;auto Flush=[&]{Text(Row,P+FVector2D(0,N*(Size+7)),Size,Color);N++;Row.Reset();};for(int I=0;I<T.Len()&&N<Lines;I++){if(T[I]=='\n'){Flush();continue;}auto Next=Row+T.Mid(I,1);if(FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Next,Font(Size)).X>Max&&!Row.IsEmpty()){Flush();if(N>=Lines)break;}Row+=T.Mid(I,1);}if(!Row.IsEmpty()&&N<Lines)Flush();return N*(Size+7);};
+        auto Panel=[&](FVector2D P,FVector2D E,FLinearColor Fill,FLinearColor Border=FLinearColor::Transparent,float Radius=10){if(E.X<.2||E.Y<.2)return;Surface(O,L+9,G,P,E,Fill,Border,Radius,.7f);};
         auto Line=[&](FVector2D A,FVector2D B,FLinearColor Color,float Thickness=1){if(A.ContainsNaN()||B.ContainsNaN()||(A-B).SizeSquared()<.25)return;TArray<FVector2D>P{A,B};FSlateDrawElement::MakeLines(O,L+2,G.ToPaintGeometry(),P,ESlateDrawEffect::None,Color,true,Thickness);};
         auto Box=[&](FVector2D P,FVector2D E,FLinearColor Fill,FLinearColor Border=FLinearColor::Transparent,float Radius=6){if(E.X<.2||E.Y<.2)return;Surface(O,L+4,G,P,E,Fill,Border,Radius,.8f);};
         auto Circle=[&](FVector2D P,float R,FLinearColor Color,bool Fill=false){Box(P-FVector2D(R),FVector2D(R*2),Fill?Color:Color.CopyWithNewOpacity(.025f),Fill?FLinearColor::Transparent:Color,R);};
-        auto Project=[&](FVector P,FVector2D&V){if(!PC->ProjectWorldLocationToScreen(P,V))return false;V*=FVector2D(Width/VW,Height/VH);return V.X>10&&V.X<Width-10&&V.Y>10&&V.Y<Height-85;};
+        auto Project=[&](FVector P,FVector2D&V){if(!PC->ProjectWorldLocationToScreen(P,V))return false;V*=FVector2D(Width/VW,Height/VH);return V.X>10&&V.X<Right-10&&V.Y>10&&V.Y<Height-85;};
         auto Target=[&](FString Key,FVector2D P,float Radius){Boxes.Add(Key,FSlateRect(P.X-Radius,P.Y-Radius,P.X+Radius,P.Y+Radius));};
         auto Pump=[&](FVector2D P,FLinearColor Color,float R){Circle(P,R,Color);Line(P+FVector2D(-4,5),P+FVector2D(-4,-6),Color,1.8f);Line(P+FVector2D(-4,-6),P+FVector2D(3,-6),Color,1.8f);Line(P+FVector2D(3,-6),P+FVector2D(3,5),Color,1.8f);Line(P+FVector2D(-6,6),P+FVector2D(5,6),Color,1.8f);Line(P+FVector2D(4,-3),P+FVector2D(7,1),Color,1.5f);};
         auto Bolt=[&](FVector2D P,FLinearColor Color){Line(P+FVector2D(2,-10),P+FVector2D(-5,1),Color,2);Line(P+FVector2D(-5,1),P+FVector2D(4,-1),Color,2);Line(P+FVector2D(4,-1),P+FVector2D(-2,10),Color,2);};
@@ -46,12 +50,12 @@ public:
             }
         }
         if(!HoverKey.IsEmpty()&&Boxes.Contains(HoverKey)){auto R=Boxes[HoverKey];Circle({(R.Left+R.Right)*.5f,(R.Top+R.Bottom)*.5f},FMath::Min(18.f,(R.Right-R.Left)*.5f+4),LabUI::C(0xD8E5E4).CopyWithNewOpacity(.55f));}
-        // The only interface text is the five step names; there is no inspector,
-        // legend, numeric card, tooltip, title or narration overlay.
+        // Preserve the visual steps and their five buttons; restore the shared inspector.
         const TCHAR*Names[]={TEXT("需求热力"),TEXT("大区划分"),TEXT("可达候选"),TEXT("选址定容"),TEXT("站内运行")};
-        const float BW=144,Gap=10,Left=(Width-(BW*5+Gap*4))*.5f,Y=Height-66;
+        const float BW=144,Gap=10,Left=(Right-(BW*5+Gap*4))*.5f,Y=Height-66;
         for(int I=0;I<5;++I){auto P=FVector2D(Left+I*(BW+Gap),Y);bool Active=I==W->FiveStep;Box(P,{BW,44},LabUI::C(Active?0x1C393A:0x14212C).CopyWithNewOpacity(.92f),LabUI::C(Active?0x79B9AD:0x35444F),13);auto Measure=FSlateApplication::Get().GetRenderer()->GetFontMeasureService()->Measure(Names[I],Font(12));Label(O,L+8,G,Names[I],P+FVector2D((BW-Measure.X)*.5f,13),12,Active?LabUI::C(0xD2EEE3):LabUI::C(0xBFCBD2));auto R=MakeShared<FJsonObject>();R->SetStringField(TEXT("text"),Names[I]);R->SetNumberField(TEXT("x"),P.X);R->SetNumberField(TEXT("y"),P.Y);Texts.Add(MakeShared<FJsonValueObject>(R));Buttons.Add(FString::Printf(TEXT("explore:step:%d"),I),FSlateRect(P.X,P.Y,P.X+BW,P.Y+44));if(Active)Box(P+FVector2D(16,40),{(BW-32)*FMath::Clamp(W->FiveTime/W->VisualLength(I),0.f,1.f),2},LabUI::C(0x92CDB8),FLinearColor::Transparent,1);}
-        auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("variant"),TEXT("five-buttons-full-scene"));J->SetNumberField(TEXT("main_steps"),5);J->SetNumberField(TEXT("panels"),0);J->SetNumberField(TEXT("map_right"),Width);J->SetNumberField(TEXT("design_width"),Width);J->SetNumberField(TEXT("design_height"),Height);J->SetNumberField(TEXT("map_targets"),Boxes.Num());J->SetArrayField(TEXT("rendered_text"),Texts);W->LayoutEvidence=J;return L+10;
+        #include "LabExploreInspector.inl"
+        auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("variant"),TEXT("visual-with-restored-inspector"));J->SetNumberField(TEXT("main_steps"),5);J->SetNumberField(TEXT("panels"),1);J->SetNumberField(TEXT("map_right"),Right);J->SetNumberField(TEXT("design_width"),Width);J->SetNumberField(TEXT("design_height"),Height);J->SetNumberField(TEXT("map_targets"),Boxes.Num());J->SetArrayField(TEXT("rendered_text"),Texts);W->LayoutEvidence=J;return L+10;
     }
     virtual FReply OnMouseMove(const FGeometry&G,const FPointerEvent&E)override{HoverKey=Hit(G.AbsoluteToLocal(E.GetScreenSpacePosition()));return FReply::Handled();}
     virtual FReply OnMouseButtonDown(const FGeometry&G,const FPointerEvent&E)override{if(E.GetEffectingButton()!=EKeys::LeftMouseButton)return FReply::Unhandled();Down=G.AbsoluteToLocal(E.GetScreenSpacePosition());return FReply::Handled().CaptureMouse(SharedThis(this));}

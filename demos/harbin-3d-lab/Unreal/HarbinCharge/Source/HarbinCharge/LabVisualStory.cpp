@@ -74,7 +74,7 @@ FLabFivePose ALabWorld::VisualPose()const{
     if(FiveStep==2)P=BlendV(VisualDistrict,VisualReach,RampV(T,0,9));
     FLabFivePose Whole=VisualReach;if(FivePrepared&&InteriorActor){Whole.Focus=InteriorActor->OverviewFocus();Whole.Distance=12500;Whole.Yaw=InteriorActor->GetActorRotation().Yaw-90;Whole.Pitch=55;}
     if(FiveStep>=3&&ExploreChosen.IsEmpty())return VisualReach;
-    if(FiveStep==3){P=BlendV(VisualReach,VisualGather,RampV(T,7,15));auto Centred=VisualGather;Centred.Focus=Whole.Focus;P=BlendV(P,Centred,RampV(T,21,25));if(T>=25)P=BlendV(Centred,Whole,RampV(T,25,31));}
+    if(FiveStep==3){const float Previous=T*26.f/36.f;P=BlendV(VisualReach,ExploreGatherPose,RampV(Previous,6,13));auto Centred=ExploreGatherPose;Centred.Focus=Whole.Focus;P=BlendV(P,Centred,RampV(Previous,16,19));if(Previous>=19)P=BlendV(Centred,Whole,RampV(Previous,19,23));}
     if(FiveStep==4&&FivePrepared&&ExploreOperation){const auto Car=ExploreOperation->GetStringField(TEXT("id")),Bay=ExploreOperation->GetStringField(TEXT("bay_id"));
         auto Follow=Whole;Follow.Focus=InteriorActor->VehicleFocus(Car);Follow.Distance=5600;Follow.Pitch=48;Follow.Yaw+=12;
         auto BayView=Whole;BayView.Focus=InteriorActor->BayFocus(Bay);BayView.Distance=3600;BayView.Pitch=42;BayView.Yaw+=22;
@@ -87,7 +87,7 @@ FLabFivePose ALabWorld::VisualPose()const{
 void ALabWorld::UpdateVisualGeometry(){
     int LinkCount=0,RingCount=0,FillCount=0,BodyCount=0,CabinetCount=0;
     float Fade=FMath::Clamp((ExploreCurrent.Distance-50000)/350000,0.f,1.f),Reveal=ExploreInspect?1:FiveStep<2?0:FiveStep==2?RampV(FiveTime,2,7):1;
-    const bool MapView=Fade>.02f&&(FiveStep>=2||ExploreInspect)&&!(ExploreInspect&&ExploreKind==TEXT("region"));
+    const bool MapView=FiveStep!=3&&Fade>.02f&&(FiveStep>=2||ExploreInspect)&&!(ExploreInspect&&ExploreKind==TEXT("region"));
     const float Size=ExploreCurrent.Distance*.00007f*Fade,Radius=ExploreCurrent.Distance*.022f;
     TArray<int> Scope=VisualGridScope;if(FiveStep==3&&!ExploreInspect&&!ExploreChosen.IsEmpty())Scope={ChainCandidates[ChainStations[FiveHero].Candidate].Grid};
     if(MapView)for(int G:Scope){if(!VisualGrids.IsValidIndex(G))continue;auto Center=VisualGridPosition(G);auto&GridData=VisualGrids[G];
@@ -108,19 +108,21 @@ void ALabWorld::TickVisualStory(float Dt){
     if(QA&&VisualQAAction==0&&!VisualFrozen){float Absolute=FiveTime;for(int I=0;I<FiveStep;++I)Absolute+=VisualLength(I);auto Cues=CuesV();if(Cues.IsValidIndex(VisualCue))Advance=FMath::Min(Advance,FMath::Max(0.f,Cues[VisualCue]-Absolute));}
     if(ExploreReturning&&ExploreTransition>=1.5f)ExploreReturning=false;
     if(!ExploreInspect&&!VisualFrozen){FiveTime+=Advance;if(FiveTime>=VisualLength(FiveStep)&&FiveStep<4){FiveTime-=VisualLength(FiveStep);FiveStep++;if(FiveStep==3)FiveEquipment=0;if(FiveStep==4&&!ExploreChosen.IsEmpty()){ExploreEnter(FiveHero);ExploreOpClock=0;}UE_LOG(LogTemp,Display,TEXT("Visual continuous transition %d"),FiveStep);}FiveTime=FMath::Min(FiveTime,VisualLength(FiveStep));}FiveDuration=VisualLength(FiveStep);
-    if(FiveStep==3&&!ExploreInspect&&!ExploreChosen.IsEmpty()&&FiveTime>=20){if(!FivePrepared||Selected!=ChainStations[FiveHero].Id)ExploreEnter(FiveHero);if(FivePrepared){SetMinute(0);StationInterior=true;InteriorActor->SetActorHiddenInGame(false);FiveEquipment=FMath::FloorToInt(ChainStations[FiveHero].Units*RampV(FiveTime,31,35)+.0001f);InteriorActor->SetEquipmentReveal(FiveEquipment);}}
+    if(FiveStep==3&&!ExploreInspect&&!ExploreChosen.IsEmpty()&&FiveTime*26.f/36.f>=16){if(!FivePrepared||Selected!=ChainStations[FiveHero].Id)ExploreEnter(FiveHero);if(FivePrepared){SetMinute(0);StationInterior=true;InteriorActor->SetActorHiddenInGame(false);FiveEquipment=FMath::FloorToInt(ChainStations[FiveHero].Units*RampV(FiveTime*26.f/36.f,23,25.8f)+.0001f);InteriorActor->SetEquipmentReveal(FiveEquipment);}}
     if(FivePrepared&&StationInterior&&(FiveStep==4||ExploreInspect)&&ExploreOperation){if(!VisualFrozen)ExploreOpClock+=Advance;auto O=ExploreOperation;float A=O->GetNumberField(TEXT("arrival_min")),E=O->GetNumberField(TEXT("enter_min")),S=O->GetNumberField(TEXT("start_min")),C=O->GetNumberField(TEXT("end_min")),L=O->GetNumberField(TEXT("leave_min"));const float Times[]={0,8,14,25,38,48,58,64,70,76},Minutes[]={A-.40f,FMath::Min(A+.05f,E),FMath::Max(A,FMath::Min(A+.55f,E-.05f)),FMath::Max(A,E-.03f),FMath::Max(E,S-.20f),S+.07f,S+(C-S)*.35f,C+.03f,FMath::Max(C+.03f,L-.10f),L+1.05f};int I=0;while(I<8&&ExploreOpClock>Times[I+1])I++;float Value=ExploreOpClock<=76?FMath::Lerp(Minutes[I],Minutes[I+1],EaseV((ExploreOpClock-Times[I])/(Times[I+1]-Times[I]))):L+1.05f+(ExploreOpClock-76)*.25f;SetMinute(FMath::Min(Value,1800.f));}
     if(ExploreInspect&&ExploreKind==TEXT("vehicle")&&InteriorActor)for(auto&M:InteriorActor->ObjectMarkers())if(M.Vehicle&&M.Id==ExploreObject){ExploreTarget.Focus=InteriorActor->VehicleFocus(ExploreObject);break;}
     float Macro=FMath::Clamp((ExploreCurrent.Distance-40000)/280000,0.f,1.f);
     if(ExploreHeatMaterial)ExploreHeatMaterial->SetScalarParameterValue(TEXT("Strength"),(FiveStep==0?RampV(FiveTime,.1f,5):1)*Macro*(FiveStep>=2?.68f:.86f)*(.96f+.04f*FMath::Sin(ExploreClock*1.2f)));
     if(ExploreRegionMaterial)ExploreRegionMaterial->SetScalarParameterValue(TEXT("Strength"),(FiveStep>=2?1:FiveStep==1?RampV(FiveTime,1,7):0)*Macro);
     for(auto*M:PlanningHeat)M->SetVisibility(false);for(auto*M:FiveMembership)M->SetVisibility(false);FiveMarkers->SetVisibility(false);if(ChainCapacityMesh)ChainCapacityMesh->SetVisibility(false);if(Cars)Cars->SetVisibility(false);for(auto&P:PlanningHidden)if(IsValid(P.Key))P.Key->SetVisibility(false);
-    ExploreVisibleEdges.Reset();float FlowTime=ExploreInspect?17:FiveTime;
-    if((FiveStep==3&&!ExploreInspect&&FiveTime<30)||(ExploreInspect&&(ExploreKind==TEXT("cell")||ExploreKind==TEXT("edge")))){ExploreVisibleEdges=FiveSourceEdges;if(FlowTime>=7)for(int E:FiveEdges)ExploreVisibleEdges.AddUnique(E);if(ExploreKind==TEXT("edge")&&ExploreInspect)ExploreVisibleEdges={ExploreEdge};}
-    int Links=0,Particles=0;FiveGathered.Reset();float Width=ExploreCurrent.Distance*.000032f*Macro;
-    for(int N=0;N<ExploreVisibleEdges.Num();++N){int I=ExploreVisibleEdges[N];auto&E=ChainAllocation[I];bool Source=FiveSourceEdges.Contains(I);float Start=Source?0:7+(N%4)*.5f,Reveal=ExploreInspect?1:RampV(FlowTime,Start,Start+3);auto A=PlanningCells[E.Cell].Position,B=ChainStations[E.Dest].Position;
-        for(int J=0;J<36;++J){float U=J/36.f;if(U>=Reveal)break;StrokeV(FiveLinks,Links,FiveCurve(A,B,U),FiveCurve(A,B,FMath::Min(Reveal,(J+1)/36.f)),Width*(Source?1.1f:.38f));}
-        for(int J=0;J<(Source?9:3);++J){float U=FMath::Fmod(ExploreClock*.16f+J/(Source?9.f:3.f)+N*.13f,1.f);if(U<Reveal)PutV(FiveParticles,Particles,FTransform(FRotator::ZeroRotator,FiveCurve(A,B,U),FVector(Width*(Source?2.7f:1.8f))));}
+    ExploreVisibleEdges.Reset();const bool PreviousStep=FiveStep==3;float FlowTime=ExploreInspect?14:PreviousStep?FiveTime*26.f/36.f:FiveTime;
+    if(auto*M=Cast<UMaterialInstanceDynamic>(FiveLinks->GetMaterial(0)))M->SetVectorParameterValue(TEXT("Tint"),PreviousStep?FLinearColor(.08f,.57f,.49f):FLinearColor(.52f,.30f,.10f));
+    if(auto*M=Cast<UMaterialInstanceDynamic>(FiveParticles->GetMaterial(0))){M->SetVectorParameterValue(TEXT("Tint"),PreviousStep?FLinearColor(.18f,1.f,.83f):FLinearColor(1.f,.63f,.21f));M->SetScalarParameterValue(TEXT("Glow"),PreviousStep?1.8f:1.2f);}
+    if((FiveStep==3&&!ExploreInspect&&FlowTime<22)||(ExploreInspect&&(ExploreKind==TEXT("cell")||ExploreKind==TEXT("edge")))){ExploreVisibleEdges=FiveSourceEdges;if(FlowTime>=(PreviousStep?6:7))for(int E:FiveEdges)ExploreVisibleEdges.AddUnique(E);if(ExploreKind==TEXT("edge")&&ExploreInspect)ExploreVisibleEdges={ExploreEdge};}
+    int Links=0,Particles=0;FiveGathered.Reset();float Width=PreviousStep?ExploreCurrent.Distance*FMath::Tan(FMath::DegreesToRadians(21.f))/1280*6/100:ExploreCurrent.Distance*.000032f*Macro;
+    for(int N=0;N<ExploreVisibleEdges.Num();++N){int I=ExploreVisibleEdges[N];auto&E=ChainAllocation[I];bool Source=FiveSourceEdges.Contains(I);float Start=Source?0:(PreviousStep?6+(N%4)*.6f:7+(N%4)*.5f),Reveal=ExploreInspect?1:RampV(FlowTime,Start,Start+3);auto A=PlanningCells[E.Cell].Position,B=ChainStations[E.Dest].Position;
+        for(int J=0;J<36;++J){float U=J/36.f;if(U>=Reveal)break;StrokeV(FiveLinks,Links,FiveCurve(A,B,U),FiveCurve(A,B,FMath::Min(Reveal,(J+1)/36.f)),Width*(PreviousStep?(Source?1.35f:.45f):(Source?1.1f:.38f)));}
+        for(int J=0;J<(Source?(PreviousStep?8:9):3);++J){float U=FMath::Fmod(ExploreClock*(PreviousStep?.20f:.16f)+J/(Source?(PreviousStep?8.f:9.f):3.f)+N*(PreviousStep?.12f:.13f),1.f);if(U<Reveal)PutV(FiveParticles,Particles,FTransform(FRotator::ZeroRotator,FiveCurve(A,B,U),FVector(Width*(PreviousStep?(Source?3.6f:2.1f):(Source?2.7f:1.8f)))));}
         FiveGathered.FindOrAdd(E.Dest)+=E.Amount*(ExploreInspect?1:RampV(FlowTime,Start+1,Start+7));
     }SetCountV(FiveLinks,Links);SetCountV(FiveParticles,Particles);
     ApplyExplorePose(VisualPose());UpdateVisualGeometry();

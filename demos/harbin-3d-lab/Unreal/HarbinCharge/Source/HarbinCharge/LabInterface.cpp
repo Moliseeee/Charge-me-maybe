@@ -1454,11 +1454,11 @@ TSharedRef<SWidget> MakeLabInterface(UWorld*W){
     Interface->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&(L->PlanningView||L->FiveMode)?EVisibility::Collapsed:EVisibility::Visible;}));
     Planning->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->PlanningView&&!L->FiveMode?EVisibility::Visible:EVisibility::Collapsed;}));
     Five->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->FiveMode&&!L->ExploreMode?EVisibility::Visible:EVisibility::Collapsed;}));
-    Explore->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->ExploreMode&&!L->VisualStory?EVisibility::Visible:EVisibility::Collapsed;}));
-    Visual->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->VisualStory?EVisibility::Visible:EVisibility::Collapsed;}));
+    Explore->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->ExploreMode&&(!L->VisualStory||L->FiveStep==3)?EVisibility::Visible:EVisibility::Collapsed;}));
+    Visual->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->VisualStory&&L->FiveStep!=3?EVisibility::Visible:EVisibility::Collapsed;}));
     return SNew(SOverlay)+SOverlay::Slot()[Interface]+SOverlay::Slot()[Planning]+SOverlay::Slot()[Five]+SOverlay::Slot()[Explore]+SOverlay::Slot()[Visual];
 }
-bool ClickVisualInterface(UWorld*W,const FString&Key){auto P=ActiveVisualInterface.Pin();return P&&P->PointerTest(Key);}
+bool ClickVisualInterface(UWorld*W,const FString&Key){auto*L=LabUI::Find(W);if(L&&L->VisualStory&&L->FiveStep==3)return ClickExploreInterface(W,Key==TEXT("visual:blank")?TEXT("explore:resume"):Key);auto P=ActiveVisualInterface.Pin();return P&&P->PointerTest(Key);}
 bool ClickExploreInterface(UWorld*W,const FString&Key){auto P=ActiveExploreInterface.Pin();return P&&P->PointerTest(Key);}
 bool ClickFiveInterface(UWorld*W,int32 Step){auto P=ActiveFiveInterface.Pin();return P&&P->PointerTest(Step);}
 bool ClickLabInterface(UWorld* World,const FString& Key){auto Interface=ActiveLabInterface.Pin();return Interface&&Interface->ClickForAcceptance(World,Key);}

@@ -76,18 +76,15 @@ if (Test-Path -LiteralPath (Join-Path $dest 'output\explore_context.json')) {
     Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowVisual.exe') -Force
     Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowInteractive.exe') -Force
     @'
-莫斯科充电规划 · 五按钮纯画面版
-完整解压后双击 MoscowVisual.exe。保留整个Windows文件夹，无需UE或Python。
-画面仅五个主按钮，无右侧说明、字幕、数字卡片或文字标签。默认连续播放约152秒，随后继续已有运行事件。
-需求热力10秒 → 大区划分14秒 → 可达候选16秒 → 需求汇聚/电网容量/设备展开36秒 → 站内运行76秒。
-暖色表示需求分配，冷蓝色表示容量预算关联。电网圆环以实际装机占用比例增长，同组站点共用同一份预算。
-点热区、大区、候选或电网节点查看关联；点站点进入站内；点车/枪通过镜头、轮廓、SOC条和功率弧显示状态。
-点击空白处返回被中断的主线；也可用五个主按钮重新播放相应步骤。重复点当前选中的车/枪或电网节点同样返回。
-站内车辆连续经过入口、队列、入位、连接、充电、占位、收枪与出口；关键事件和功率/SOC来自同一合成记录。
-固定199站347柜694枪；分配为LP重构，电网为规划容量代理，关联线不代表真实馈线，需求线不代表道路驾驶轨迹。
-本片解释既有规划与高峰原站peak_fixed压力事件，不声称实时联合求解；日规划与2倍高峰运行是不同口径。
-容量预算不人为画满，不虚构逐轮淘汰；无公交、多年规划、真实潮流或实测站内几何。
-历史有说明区模式可用 -LabExploreLegacy 启动；历史五按钮分段模式为 -LabFiveLegacy。
+莫斯科充电规划 · 选址定容回退与右侧说明恢复版
+完整解压后双击 MoscowInteractive.exe。保留整个Windows文件夹，无需UE或Python。
+仍为五个步骤，恢复右侧解说、关联对象及实时状态信息。选址定容恢复上一版需求分流、汇聚、设备展开与进站镜头。
+其他步骤、热力与大区材质、站内车辆连续运行保持本轮修改前的实现；主线仍约152秒。
+选址定容不再显示蓝色电网圆环与容量连线；可达候选步骤保留原有内容。
+点热区、大区、候选、站点、车和充电接口查看；右侧返回接续主线，五个主按钮可重播对应步骤。
+固定199站347柜694枪；分配为LP重构，运行来自高峰原站peak_fixed合成事件。
+本版只回退展示，未重新计算选址、容量或调度；需求线表示分配关系，不是实际驾驶轨迹。
+历史说明区模式可用 -LabExploreLegacy 启动；历史五按钮分段模式为 -LabFiveLegacy。
 '@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
     Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
 }

@@ -179,7 +179,7 @@ public:
     FVector VisualGridPosition(int32 GridIndex)const;
     void LoadVisualStory();void TickVisualStory(float Dt);void VisualAction(const FString& Key);
     TSharedPtr<FJsonObject> VisualEvidence()const;
-    const TCHAR* BuildId() const { return Moscow?(VisualStory?TEXT("moscow-visual-20261022"):ExploreMode?TEXT("moscow-interactive-20261022"):FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
+    const TCHAR* BuildId() const { return Moscow?(VisualStory?TEXT("moscow-restored-20261022"):ExploreMode?TEXT("moscow-interactive-20261022"):FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;

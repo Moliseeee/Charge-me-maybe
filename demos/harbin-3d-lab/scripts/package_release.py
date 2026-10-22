@@ -80,8 +80,8 @@ def main():
             raise SystemExit('Required runtime file missing: ' + name)
     if moscow:
         if (source/'MoscowVisual.exe').exists():
-            files['Windows/五按钮纯画面演示.md']=args.repo/'demos/moscow-station-sim/docs/五按钮纯画面演示.md'
-            files['Windows/visual-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/visual-acceptance.json'
+            files['Windows/恢复说明栏与选址定容.md']=args.repo/'demos/moscow-station-sim/docs/恢复说明栏与选址定容.md'
+            files['Windows/restored-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/restored-acceptance.json'
         elif 'explore_context.json' in DATA:
             files['Windows/连续交互预览说明.md']=args.repo/'demos/moscow-station-sim/docs/连续交互预览说明.md'
             files['Windows/interactive-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/interactive-acceptance.json'
@@ -116,7 +116,7 @@ def main():
                 'excluded_runtime_state_count': len(excluded), 'files': []}
     if 'planning_regions.json' in DATA:manifest['model']='native demand-to-region reveal and fixed-plan operating events'
     if 'explore_context.json' in DATA:manifest['model']='continuous native object inspection, reconstructed fixed-plan allocation and synthetic operating events'
-    if (source/'MoscowVisual.exe').exists():manifest['model']='five-button full-scene native visual story; synchronized fixed allocation, shared grid budget and continuous station vehicle motion'
+    if (source/'MoscowVisual.exe').exists():manifest['model']='restored demand gathering step and right inspector; other visual steps and continuous station motion retained'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as archive:
         for index, (name, path) in enumerate(sorted(files.items())):
