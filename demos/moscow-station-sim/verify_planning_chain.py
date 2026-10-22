@@ -89,6 +89,17 @@ def verify_captures(folder,d,w,h,log,runtime):
  assert frames['return']['planning']['view'] and frames['return']['planning']['chain']['station']==s
  for i,name in enumerate(('guide-reach','guide-allocation','guide-capacity','guide-feedback'),1):
   c=frames[name]['planning']['chain'];assert c['chapter']==i and c['guide'] and c['cell']==c['station']==-1
+ # Numeric state alone cannot prove text reached the framebuffer. These quiet
+ # panel regions contain no bright geometry; check actual glyph pixels after
+ # switching language and after reusing the same labels in another chapter.
+ from PIL import Image
+ scale=w/1280
+ for name in ('en','guide-feedback'):
+  pixels=np.asarray(Image.open(folder/('chain-'+name+'.png')).convert('RGB'))
+  for label,rect,minimum in [('daily',(1017,135,1245,165),80),('fullscreen',(1195,21,1255,53),25),('regions-tab',(270,22,374,52),60),('region-row',(32,140,236,164),60)]:
+   x0,y0,x1,y1=(round(v*scale) for v in rect);crop=pixels[y0:y1,x0:x1].astype(float)
+   ink=(crop[:,:,0]>145)&(crop[:,:,1]>155)&(crop[:,:,2]>155)
+   assert ink.sum()>minimum*scale*scale,(name,label,'native English glyphs missing')
  text=log.read_text('utf-8',errors='replace')
  for forbidden in ('Fatal error','Assertion failed','Array index out of bounds','Chain QA click failed'):assert forbidden not in text,forbidden
  return [dict(view=name,sha256=hashlib.sha256((folder/('chain-'+name+'.png')).read_bytes()).hexdigest()) for name in names]
@@ -96,5 +107,7 @@ def verify_captures(folder,d,w,h,log,runtime):
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('data',type=Path);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--captures',type=Path);p.add_argument('--log',type=Path);p.add_argument('--width',type=int,default=1280);p.add_argument('--height',type=int,default=720);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
  data=verify_data(a.data,a.runtime);report={'passed':True,'candidate_edges':18370,'allocation_edges':len(data['allocation']),'fixed_assets':[199,347,694],'daily_conservation':True,'paired_peak_inputs':True}
- if a.captures:report['native_views']=verify_captures(a.captures,data,a.width,a.height,a.log,a.runtime)
+ if a.captures:
+  report['native_views']=verify_captures(a.captures,data,a.width,a.height,a.log,a.runtime)
+  report['english_glyph_pixels_verified']=True
  a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2),encoding='utf-8');print('Chain verified:',len(report.get('native_views',[])),'native views')
