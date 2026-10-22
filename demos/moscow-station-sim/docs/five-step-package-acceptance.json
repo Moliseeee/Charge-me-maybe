@@ -1,0 +1,19 @@
+{
+  "archive": "Moscow-UE5-FiveSteps-20261022-Windows-x64.zip",
+  "archive_sha256": "fc78df8f53757ebc173837187446561fa7484865f4d2a4aa5614a77375badcf2",
+  "files_verified_after_extraction": 1340,
+  "source_commit": "792ce6076ac57f9f2e0c0d8828b118fa339ac395",
+  "native_extracted_launcher": "MoscowFiveSteps.exe",
+  "startup": "Chinese path, default DX11, automatic Moscow detection, no LabMoscow argument supplied",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "cold_start_step": 5,
+  "native_capture_count": 20,
+  "camera_and_event_state_match_full_chain": "passed",
+  "five_buttons_and_power_state": "passed",
+  "process_exited_normally": true,
+  "log_review": "No fatal, assertion or story data errors; optional developer profiler DLL notices and unused default sound concurrency notice reviewed.",
+  "other_computers": "not tested"
+}
