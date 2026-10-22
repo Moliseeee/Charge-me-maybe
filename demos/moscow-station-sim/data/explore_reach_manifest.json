@@ -1,0 +1,9 @@
+{
+  "file": "explore_reach.bin",
+  "sha256": "a52b2b729628d0d3f5bb0bde1a043509b00e5c48edfd2358c045274299f73b44",
+  "matrix_sha256": "a130b00d7f7e5a5798c8e383b760ec348f59b20d19dafb54f1a271a5a4ae3267",
+  "cells": 2503,
+  "edges": 416652,
+  "rule": "screened and road time <=18min, no nearest8 truncation",
+  "source_627_count": 222
+}

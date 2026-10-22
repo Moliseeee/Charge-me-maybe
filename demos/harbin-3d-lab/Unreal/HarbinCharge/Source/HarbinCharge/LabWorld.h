@@ -16,6 +16,7 @@ class USkyLightComponent;
 class UPrimitiveComponent;
 class UFont;
 class SWidget;
+class UProceduralMeshComponent;
 class ALabStationInterior;
 struct FLabInteriorMarker;
 
@@ -148,7 +149,21 @@ public:
     void TickFive(float Dt);
     TSharedPtr<FJsonObject> FiveEvidence()const;
     FVector FiveCurve(FVector A,FVector B,float U)const;
-    const TCHAR* BuildId() const { return Moscow?(FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
+    bool ExploreMode=false,ExploreInspect=false,ExploreReturning=false;
+    int32 ExploreCell=-1,ExploreRegion=-1,ExploreCandidate=-1,ExploreStation=-1,ExploreEdge=-1;
+    FString ExploreKind,ExploreObject,ExploreHover;
+    float ExploreClock=0,ExploreOpClock=0,ExploreTransition=0,ExploreChange=0;
+    TArray<int32> ExploreReachable,ExploreChosen,ExploreVisibleEdges;
+    TArray<float> ExploreTravel;
+    TSharedPtr<FJsonObject> ExploreOperation;
+    TSharedPtr<FJsonObject> ExploreContext;
+    void LoadExplore();void TickExplore(float Dt);void ExploreAction(const FString& Key);
+    void ExploreSource(int32 Index);void ExploreEnter(int32 Index);
+    FString ExploreHeading()const;FString ExploreDescription()const;FString ExploreBasis()const;
+    TArray<TPair<FString,FString>> ExploreRows()const;
+    float ExploreFraction()const;
+    TSharedPtr<FJsonObject> ExploreEvidence()const;
+    const TCHAR* BuildId() const { return Moscow?(ExploreMode?TEXT("moscow-interactive-20261022"):FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -167,6 +182,24 @@ public:
     int32 Region=-1,Cell=-1;
     UPROPERTY() UCameraComponent* Camera;
 private:
+    UPROPERTY() UProceduralMeshComponent* ExploreHeat;
+    UPROPERTY() UMaterialInstanceDynamic* ExploreHeatMaterial;
+    UPROPERTY() UProceduralMeshComponent* ExploreRegions;
+    UPROPERTY() UMaterialInstanceDynamic* ExploreRegionMaterial;
+    FLabFivePose ExploreWide,ExploreArea,ExploreReachPose,ExploreGatherPose,ExploreFrom,ExploreTarget;
+    TArray<FLabFivePose> ExploreShots;
+    FLabFivePose ExploreCurrent;
+    TArray<int32> ExploreReachOffsets;
+    TArray<FLabChainEdge> ExploreReachRecords;
+    TSharedPtr<FJsonObject> ExploreReturn;
+    int32 ExploreQACue=0,ExploreQAAction=0;
+    float ExploreQAWait=0;
+    bool ExploreQAFrozen=false;
+    int32 ExploreRecordFrame=0;
+    TArray<float> ExploreRecordTimes;
+    FString ExploreQAQueued;
+    void BuildExploreHeat();FLabFivePose ExplorePose()const;void ApplyExplorePose(const FLabFivePose& Pose);
+    void TickExploreQA(float Dt);
     UPROPERTY() UInstancedStaticMeshComponent* FiveMarkers;
     UPROPERTY() UInstancedStaticMeshComponent* FiveParticles;
     UPROPERTY() UInstancedStaticMeshComponent* FiveLinks;

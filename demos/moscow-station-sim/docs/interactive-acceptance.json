@@ -1,0 +1,89 @@
+{
+  "build": "MoscowUE5-Interactive-20261022-v11",
+  "build_id": "moscow-interactive-20261022",
+  "entry": "Windows/MoscowInteractive.exe",
+  "game_exe_sha256": "50ddee6c9502352e33377fb1be28ff09d1e2f0c1357804ca4b6e6d6f2341c44b",
+  "launcher_sha256": "ef1259b40617d89aeb5fb7a1216df642062373586805d795687e63f94eab6900",
+  "native": [
+    {
+      "resolution": "1280x720",
+      "native_views": 34,
+      "automatic_cues": 21,
+      "status": "passed",
+      "clock_rate_in_test": 4,
+      "report_sha256": "576641960e59333e6a2c9b042c6024e17348d2de8bb9dd979b510d1ef1461f9a",
+      "click_paths": [
+        "demand cell on map",
+        "region",
+        "different cell",
+        "unselected candidate on map",
+        "selected candidate on map",
+        "different installed station",
+        "charger on map",
+        "vehicle on map",
+        "allocation edge on map",
+        "return and resume"
+      ],
+      "edge_cases": [
+        "unallocated source: capacity and operation stages do not open unrelated station; displayed allocation and equipment zero"
+      ]
+    },
+    {
+      "resolution": "1920x1080",
+      "native_views": 34,
+      "automatic_cues": 21,
+      "status": "passed",
+      "clock_rate_in_test": 4,
+      "report_sha256": "576641960e59333e6a2c9b042c6024e17348d2de8bb9dd979b510d1ef1461f9a",
+      "click_paths": [
+        "demand cell on map",
+        "region",
+        "different cell",
+        "unselected candidate on map",
+        "selected candidate on map",
+        "different installed station",
+        "charger on map",
+        "vehicle on map",
+        "allocation edge on map",
+        "return and resume"
+      ],
+      "edge_cases": [
+        "unallocated source: capacity and operation stages do not open unrelated station; displayed allocation and equipment zero"
+      ]
+    }
+  ],
+  "data_audit": {
+    "status": "passed",
+    "all_cells": 2503,
+    "complete_reach_edges": 416652,
+    "vehicle_origin_records": 5473,
+    "unallocated_cells": 62,
+    "reach_binary_sha256": "a52b2b729628d0d3f5bb0bde1a043509b00e5c48edfd2358c045274299f73b44",
+    "context_sha256": "5cdad8cf718cbb013a20c8e0845368338816c72b0323f5e156f875da04286fca",
+    "rule": "screened and road travel time <=18min; no nearest8 truncation"
+  },
+  "restored_data_audit": "passed in new independent directory",
+  "simulation_sha256_unchanged": "e0659839bf819ad186a0e0f863dd4a4abbf6e5dbc95c07e79044b66b340f3edc",
+  "normal_speed_capture": {
+    "build": "MoscowUE5-Interactive-20261022-v11",
+    "exe_sha256": "50ddee6c9502352e33377fb1be28ff09d1e2f0c1357804ca4b6e6d6f2341c44b",
+    "frames": 529,
+    "first_seconds": 0.026913,
+    "last_seconds": 64.008507,
+    "mode": "native UE screenshots with timestamp-preserving encoding; capture overhead is not a performance benchmark",
+    "accelerated": false,
+    "target_capture_fps": 24,
+    "video_sha256": "1d71e2080c68c0205b769b7d736886261e337eb3bbe5cd27d1960d4b1a0deb97",
+    "duration_seconds": 64.083333,
+    "video_bytes": 9853092,
+    "output_resolution": "1280x720",
+    "encoded_rate": "24fps via frame repetition; native capture cadence is variable, timestamps preserved",
+    "reviewed": "native heat field, early source split, full incoming demand, pan onto same station before zoom, equipment reveal and station arrival"
+  },
+  "scope": "Continuous first-four-stage preview with existing station events. Archived fixed assets, reconstructed LP allocation and synthetic peak_fixed events. No new optimisation solve or road driving trajectories. Station layout illustrative.",
+  "evidence_note": "Use explore fields, active layout values and station_interior for current view. Legacy five diagnostic snapshot can retain mesh counters for a hidden previous interior actor.",
+  "remaining_verification": [
+    "Other computers and graphics drivers",
+    "Long-duration stability and minimum-hardware performance"
+  ]
+}

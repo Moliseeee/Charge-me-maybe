@@ -52,6 +52,7 @@ void ALabWorld::LoadFiveStory(){
     FiveCity=FitFive(All,90,64);FiveDistrict=FitFive(Local,83,58);FiveReachPose=FitFive(Reach,76,55);FiveDistrict.Focus=FMath::Lerp(FiveDistrict.Focus,PlanningCells[FiveSource].Position,.60f);FiveDistrict.Distance=FMath::Min(FiveDistrict.Distance,FiveCity.Distance*.48f);
     Focus=RenderFocus=FiveCity.Focus;Distance=RenderDistance=FiveCity.Distance;Yaw=RenderYaw=90;Pitch=RenderPitch=64;CameraMoving=false;FiveRunning=false;FiveTime=0;
     TickFive(0);FiveRunning=true;UE_LOG(LogTemp,Display,TEXT("Five-step native mode ready: source=%d hero=%s"),PlanningCells[FiveSource].Id,*ChainStations[FiveHero].Label);
+    if(!FParse::Param(FCommandLine::Get(),TEXT("LabFiveLegacy"))&&!FParse::Param(FCommandLine::Get(),TEXT("LabFiveQA")))LoadExplore();
 }
 
 void ALabWorld::PlayFive(int32 S){

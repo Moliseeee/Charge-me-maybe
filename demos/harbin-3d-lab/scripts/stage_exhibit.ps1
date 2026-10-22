@@ -18,11 +18,12 @@ Copy-Item -LiteralPath (Join-Path $runtime 'HarbinRuntime.exe') -Destination $de
 Copy-Item -LiteralPath (Join-Path $runtime '_internal') -Destination $dest -Recurse -Force
 # Only immutable model inputs/replays are distributed. Never copy local session keys or jobs.
 foreach ($data in Get-ChildItem -LiteralPath (Join-Path $labRoot 'output') -Filter '*.json') {
-    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|planning_chain\.json$|five_step_story\.json$|station_demo_|station_placements\.json$)') {
+    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|planning_chain\.json$|five_step_story\.json$|explore_context\.json$|station_demo_|station_placements\.json$)') {
         Copy-Item -LiteralPath $data.FullName -Destination (Join-Path $dest ('output\' + $data.Name)) -Force
     }
 }
 Copy-Item -LiteralPath (Join-Path $labRoot 'docs\展会演示说明.txt') -Destination $PackageRoot -Force
+if (Test-Path -LiteralPath (Join-Path $labRoot 'output\explore_reach.bin')) { Copy-Item -LiteralPath (Join-Path $labRoot 'output\explore_reach.bin') -Destination (Join-Path $dest 'output\explore_reach.bin') -Force }
 Write-Output "Portable components staged at $PackageRoot. Launch HarbinCharge.exe; no source-tree paths are required."
 
 if (Test-Path -LiteralPath (Join-Path $labRoot 'output\adapter-provenance.json')) {
@@ -68,6 +69,24 @@ if (Test-Path -LiteralPath (Join-Path $dest 'output\five_step_story.json')) {
 站内运行用高峰原站peak_fixed的同一事件记录；代表车V03838来自TAZ627。
 装机为既有199站/347台/694枪方案；需求、排队与SOC是合成条件。站内场地与设备布局为示意。
 本版本不含公交规划结果、多年方案和实时重算，未把缺失的数据伪装为已完成计算。
+'@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
+    Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
+}
+if (Test-Path -LiteralPath (Join-Path $dest 'output\explore_context.json')) {
+    Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowInteractive.exe') -Force
+    @'
+莫斯科充电规划 · 连续交互预览版
+完整解压后双击 MoscowInteractive.exe。保留整个Windows文件夹。
+默认自动衔接五步：需求热力10秒、大区划分12秒、可达候选12秒、需求汇聚/设备展开26秒、站内运行40秒。
+前四步合计60秒；进入站内后继续运行事件回放。五个主按钮可随时跳到相应步骤。
+点地图热区/需求单元、大区、候选图标、需求连线或已选站查看关联；右侧对象列表同样可点击。
+点选后主镜头让出控制，右侧解释当前对象。返回连续演示从中断处继续，不重置整个过程。
+站内充电接口和车辆可点，右侧可追查来源单元、关联接口、同柜另一把枪和等待队列。
+演示默认TAZ627：199.4kWh/日分到MOS136约80.0、MOS147约119.4。MOS147全体19个来源共1350kWh/日，5台双枪柜、10枪。
+全部2503单元可读取其实际可达/分配关系；可达集合使用初筛合格且道路路时不超过18分钟的完整集合。8个突出点只是示范对比。
+热力地面是原始单元需求的平滑显示；流线为服务关系，不是实际道路车辆轨迹。
+数据为固定装机、LP重构分配及合成高峰原站事件；没有重新求解规划，不编造逐轮淘汰原因。站内布局为示意。
+原五按钮分段版本保留在旧交付目录；本程序可用 -LabFiveLegacy 启动历史模式。
 '@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
     Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
 }
