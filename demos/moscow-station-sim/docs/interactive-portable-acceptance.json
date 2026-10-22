@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "b29facb3ecb22a2e8fd42070ec686ce42a1f2325e819a8122fcc12776b3a32cf",
+  "manifest_records_verified": 1343,
+  "source_commit": "41b12d6fabed23865754df05088ee106d30f57ff",
+  "fresh_extraction_integrity": "passed",
+  "default_launcher": "MoscowInteractive.exe; no LabMoscow argument supplied",
+  "portable_native_resolution": "1920x1080",
+  "portable_native_views": 34,
+  "portable_native_status": "passed",
+  "portable_report_sha256": "576641960e59333e6a2c9b042c6024e17348d2de8bb9dd979b510d1ef1461f9a",
+  "game_exe_sha256": "50ddee6c9502352e33377fb1be28ff09d1e2f0c1357804ca4b6e6d6f2341c44b",
+  "package_bytes": 358985408,
+  "other_computers_tested": false,
+  "archive": "Moscow-UE5-Interactive-20261022-Windows-x64.zip"
+}
