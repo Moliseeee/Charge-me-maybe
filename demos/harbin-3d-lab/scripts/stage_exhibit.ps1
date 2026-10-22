@@ -1,4 +1,4 @@
-param([string]$PackageRoot)
+﻿param([string]$PackageRoot)
 $ErrorActionPreference = 'Stop'
 $labRoot = Split-Path -Parent $PSScriptRoot
 if (!$PackageRoot) { $PackageRoot = Join-Path $labRoot 'dist\HarbinExhibit\Windows' }
@@ -18,7 +18,7 @@ Copy-Item -LiteralPath (Join-Path $runtime 'HarbinRuntime.exe') -Destination $de
 Copy-Item -LiteralPath (Join-Path $runtime '_internal') -Destination $dest -Recurse -Force
 # Only immutable model inputs/replays are distributed. Never copy local session keys or jobs.
 foreach ($data in Get-ChildItem -LiteralPath (Join-Path $labRoot 'output') -Filter '*.json') {
-    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|station_demo_|station_placements\.json$)') {
+    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|station_demo_|station_placements\.json$)') {
         Copy-Item -LiteralPath $data.FullName -Destination (Join-Path $dest ('output\' + $data.Name)) -Force
     }
 }
@@ -30,4 +30,20 @@ if (Test-Path -LiteralPath (Join-Path $labRoot 'output\adapter-provenance.json')
         Copy-Item -LiteralPath (Join-Path $labRoot ('output\'+$file)) -Destination (Join-Path $dest ('output\'+$file)) -Force
     }
     '莫斯科199站 UE5 仿真。完整解压后双击 HarbinCharge.exe。内含本地计算，无需安装 UE/Python。四情景：基准、高峰原站、邻站引导、故障引导。点击站点进入站内，桩/车可点；右键旋转、滚轮缩放，底部回放。站址与装机来自199站方案，需求和SOC为合成条件。两枪共享150kW，显示终端布局示意。OD直线是来流示意，不是真实行车轨迹。地理为OSM；建筑高度和场地布局未实测。30小时回放包括24小时到站请求与排空尾段。' | Set-Content -LiteralPath (Join-Path $PackageRoot '展会演示说明.txt') -Encoding utf8
+}
+if (Test-Path -LiteralPath (Join-Path $dest 'output\planning_regions.json')) {
+    Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowPlanning.exe') -Force
+    @'
+莫斯科需求热力到大区划分 原生UE5演示
+完整解压后双击 MoscowPlanning.exe。无需安装UE5、Python或联网。
+默认自动展开，底部支持暂停、正放、倒放、从头和进度拖动。
+点地图或左侧目录选择大区，再点“重播所选”：仅该区域重播，其他区域保持最终状态。
+“全域结果”取消局部模式并显示最终结果。“地图复位”恢复总览。
+右键拖动旋转，滚轮缩放，左键拖动平移。右上角可切换中英文和F11全屏。
+“站内运行”进入既有199站四情景；左侧“规划”返回本演示。
+2503单元、5个主连通大区及4单元独立分量。需求按人口权重分摊，非实测。
+属性MST和连通树均衡切分为启发式，不声称全局最优。边界为泰森展示边界，非行政区。
+归属展开属于解释性BFS，不是实时求解进度。演示进度独立于车辆仿真时间。
+本段不改199站配置，不包含新公交、多年建设或城市道路逐车仿真。
+'@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
 }

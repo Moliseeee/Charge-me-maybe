@@ -821,12 +821,14 @@ public:
 private:TWeakObjectPtr<UWorld> World;
 };
 
+#include "LabPlanningUI.inl"
+
 class SExhibit : public SCompoundWidget {
 public:
     SLATE_BEGIN_ARGS(SExhibit){} SLATE_ARGUMENT(UWorld*,World) SLATE_END_ARGS()
     void Construct(const FArguments&A) {
         World=A._World;LoadLabLanguage();
-        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
+        CaptureAcceptanceControls=FParse::Param(FCommandLine::Get(),TEXT("LabPlanningQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabEnergyQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBilingualQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabLanguageRestartQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationClickQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationZoomQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabStationObjectQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabSidebarQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabRefinedQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabMoscowQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))||FParse::Param(FCommandLine::Get(),TEXT("LabPerimeterQA"));
         State=MakeShared<FInterfaceState>();InterfaceState=State;
         SetCanTick(true);
         Panel=FSlateRoundedBoxBrush(C(0x242A2B),7.f,C(0x46504F),.65f);
@@ -1260,7 +1262,7 @@ private:
         for(int I=0;I<4;I++)Metrics->AddSlot().AutoWidth().Padding(0,8,24,0)[Text([this,I,Names]{auto*L=Lab();if(!L||!L->Result)return FString(TEXT("准备数据…"));FString Value=I<2?Num(L->Result->GetObjectField(TEXT("summary"))->GetNumberField(I==0?TEXT("request_service_rate"):TEXT("energy_service_rate"))*100,2)+TEXT(" %"):Num(Total(I==2?TEXT("waiting"):TEXT("grid")),I==2?0:1)+(I==2?TEXT(" 辆"):TEXT(" kW"));return FString(Names[I])+TEXT("  ")+Value;},11,I<2?Mint:Ink)];
         Metrics->AddSlot().FillWidth(1).VAlign(VAlign_Bottom)[Text([this]{auto*L=Lab();return L?L->Status:TEXT("");},9,Muted)];V->AddSlot().AutoHeight()[Metrics];return V;
     }
-    TSharedRef<SWidget> MakePrimaryNavigation(){auto H=SNew(SHorizontalBox);const TCHAR*Keys[]={TEXT("ui:scene"),TEXT("ui:analysis"),TEXT("ui:experiment")};const TCHAR*Names[]={TEXT("场景"),TEXT("分析"),TEXT("实验")};for(int I=0;I<3;I++)H->AddSlot().FillWidth(1).Padding(0,0,I<2?5:0,0)[Button(Keys[I],Names[I],32,10)];return H;}
+    TSharedRef<SWidget> MakePrimaryNavigation(){auto H=SNew(SHorizontalBox);const TCHAR*Keys[]={TEXT("planning:open"),TEXT("ui:scene"),TEXT("ui:analysis"),TEXT("ui:experiment")};const TCHAR*Names[]={TEXT("规划"),TEXT("场景"),TEXT("分析"),TEXT("实验")};for(int I=IsMoscow()?0:1;I<4;I++)H->AddSlot().FillWidth(1).Padding(0,0,I<2?5:0,0)[Button(Keys[I],Names[I],32,10)];return H;}
     TSharedRef<SWidget> MakeContextStrip(){
         auto H=SNew(SHorizontalBox);H->AddSlot().FillWidth(1).VAlign(VAlign_Center)[Text([this]{auto*L=Lab();if(!L||!L->Result)return FString(TEXT("等待仿真结果…"));
             if(L->StationInterior)return L->Selected.ToUpper()+TEXT("  充电 ")+Num(L->InteriorMetric(TEXT("charging")),0)+TEXT(" 辆  ·  等待 ")+Num(L->InteriorMetric(TEXT("waiting")),0)+TEXT(" 辆  ·  功率 ")+Num(L->InteriorMetric(TEXT("power_kw")),1)+TEXT(" kW  ·  完成 ")+Num(L->InteriorMetric(TEXT("completed")),0)+TEXT(" 次");
@@ -1439,8 +1441,17 @@ private:
         V->AddSlot().AutoHeight().Padding(0,12,0,0)[Text([this]()->FString{auto*L=Lab();if(!L||!L->Result)return TEXT("");auto P=L->Result->GetObjectField(TEXT("parameters"));double M=1;P->TryGetNumberField(TEXT("multiplier"),M);return TEXT("当前显示结果：需求 × ")+Num(M)+TEXT("；参数修改需点击运行。暂停站点仅停止新请求，已在充电的会话继续。");},10,Muted)];return Card(V,FMargin(18,14));}
 };
 }
-namespace { TWeakPtr<LabUI::SExhibit> ActiveLabInterface; }
-TSharedRef<SWidget> MakeLabInterface(UWorld*W){auto Interface=SNew(LabUI::SExhibit).World(W);ActiveLabInterface=Interface;return Interface;}
+namespace { TWeakPtr<LabUI::SExhibit> ActiveLabInterface; TWeakPtr<LabUI::SPlanningCanvas> ActivePlanningInterface; }
+TSharedRef<SWidget> MakeLabInterface(UWorld*W){
+    auto Interface=SNew(LabUI::SExhibit).World(W);ActiveLabInterface=Interface;
+    auto Planning=SNew(LabUI::SPlanningHost).World(W);ActivePlanningInterface=Planning->Canvas;
+    Interface->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->PlanningView?EVisibility::Collapsed:EVisibility::Visible;}));
+    Planning->SetVisibility(TAttribute<EVisibility>::CreateLambda([W]{auto*L=LabUI::Find(W);return L&&L->PlanningView?EVisibility::Visible:EVisibility::Collapsed;}));
+    return SNew(SOverlay)+SOverlay::Slot()[Interface]+SOverlay::Slot()[Planning];
+}
 bool ClickLabInterface(UWorld* World,const FString& Key){auto Interface=ActiveLabInterface.Pin();return Interface&&Interface->ClickForAcceptance(World,Key);}
 bool HoverLabInterface(UWorld* World,const FString& Key){auto Interface=ActiveLabInterface.Pin();return Interface&&Interface->HoverForAcceptance(World,Key);}
 bool DragLabInterface(UWorld* World,const FString& Key,float Normalized){auto Interface=ActiveLabInterface.Pin();return Interface&&Interface->DragForAcceptance(World,Key,Normalized);}
+
+bool ClickPlanningInterface(UWorld*World,const FString&Key){auto P=ActivePlanningInterface.Pin();return P&&P->PointerTest(Key);}
+bool DragPlanningInterface(UWorld*World,float Normalized){auto P=ActivePlanningInterface.Pin();return P&&P->PointerTest(TEXT("planning:seek"),Normalized);}

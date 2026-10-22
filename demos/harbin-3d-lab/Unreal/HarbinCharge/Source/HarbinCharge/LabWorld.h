@@ -25,6 +25,19 @@ struct FLabMapFlow {
     float Amount=0, Strength=0;
 };
 
+struct FLabPlanningCell {
+    int32 Id=0,Region=0,Bucket=0,Instance=0;
+    FVector Position;
+    float Demand=0,Rank=0,Heat=0;
+};
+struct FLabPlanningRegion {
+    FVector Centre;
+    int32 Count=0;
+    double Demand=0;
+    bool Isolated=false;
+    TArray<TArray<FVector>> Rings;
+};
+
 UCLASS()
 class HARBINCHARGE_API ALabWorld : public AActor {
     GENERATED_BODY()
@@ -83,7 +96,21 @@ public:
     TSharedPtr<FJsonObject> UIDragEvidence;
     TSharedPtr<FJsonObject> PickEvidence;
     FString LastAction,LastStationOpen;
-    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-energyfix-20261016"):TEXT("harbin-energyfix-20261016"); }
+    bool PlanningView=false,PlanningRunning=false,PlanningLocal=false;
+    float PlanningProgress=0,PlanningDirection=1;
+    int32 PlanningSelected=-1;
+    TArray<FLabPlanningCell> PlanningCells;
+    TArray<FLabPlanningRegion> PlanningRegions;
+    TArray<TPair<int32,int32>> PlanningTree,PlanningCuts;
+    double PlanningTotal=0;
+    void LoadPlanning();
+    void TickPlanning(float Dt);
+    void PlanningAction(const FString& Key);
+    void SetPlanningProgress(float Value);
+    float PlanningCellProgress(const FLabPlanningCell& Cell)const;
+    float PlanningReveal(const FLabPlanningCell& Cell)const;
+    TSharedPtr<FJsonObject> PlanningEvidence()const;
+    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-regions-20261022"):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -102,6 +129,10 @@ public:
     int32 Region=-1,Cell=-1;
     UPROPERTY() UCameraComponent* Camera;
 private:
+    UPROPERTY() TArray<UInstancedStaticMeshComponent*> PlanningHeat;
+    TMap<UPrimitiveComponent*,bool> PlanningHidden;
+    float PlanningLastProgress=-1,PlanningQAElapsed=0;
+    int32 PlanningQAStage=0;
     UPROPERTY() ALabStationInterior* InteriorActor;
     UPROPERTY() UDirectionalLightComponent* InteriorFill;
     UPROPERTY() USkyLightComponent* AmbientSky;

@@ -44,6 +44,7 @@ def main():
     moscow=(source/'Computation/output/adapter-provenance.json').exists()
     global DATA
     if moscow:DATA={'scene.json','station_placements.json','adapter-provenance.json','mos_case.json','engine-source.py'} | {f'replay_{p}_root.json' for p in ('baseline','peak_fixed','peak_balanced','outage')}
+    if (source/'Computation/output/planning_regions.json').is_file():DATA.add('planning_regions.json')
 
     files = {}
     excluded = []
@@ -73,6 +74,8 @@ def main():
             raise SystemExit('Required runtime file missing: ' + name)
     if moscow:
         files['Windows/UE5接入与验收.md']=args.repo/'demos/moscow-station-sim/docs/UE5接入与验收.md'
+        if 'planning_regions.json' in DATA:
+            files['Windows/需求到大区原生演示.md']=args.repo/'demos/moscow-station-sim/docs/需求到大区原生演示.md'
     else:
         files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'
         files['Windows/20261012_精简浮动界面验收.md'] = ROOT / 'docs/20261012_精简浮动界面验收.md'
@@ -94,6 +97,7 @@ def main():
     manifest = {'release': args.release, 'source_commit': args.source_commit,
                 'configuration': 'Win64 Development', 'model': 'aggregate public flow',
                 'excluded_runtime_state_count': len(excluded), 'files': []}
+    if 'planning_regions.json' in DATA:manifest['model']='native demand-to-region reveal and fixed-plan operating events'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as archive:
         for index, (name, path) in enumerate(sorted(files.items())):

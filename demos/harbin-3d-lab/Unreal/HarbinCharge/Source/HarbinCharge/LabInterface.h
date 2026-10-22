@@ -7,3 +7,5 @@ TSharedRef<SWidget> MakeLabInterface(UWorld* World);
 bool ClickLabInterface(UWorld* World,const FString& Key);
 bool HoverLabInterface(UWorld* World,const FString& Key);
 bool DragLabInterface(UWorld* World,const FString& Key,float Normalized);
+bool ClickPlanningInterface(UWorld* World,const FString& Key);
+bool DragPlanningInterface(UWorld* World,float Normalized);

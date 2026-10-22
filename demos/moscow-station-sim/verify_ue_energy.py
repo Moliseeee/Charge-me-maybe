@@ -25,7 +25,7 @@ def main():
     for name in names:
         path = a.captures / f'energy-{name}.json'
         v = read(path)
-        assert v['build_id'] == 'moscow-energyfix-20261016'
+        assert v['build_id'] in ('moscow-energyfix-20261016','moscow-regions-20261022')
         image = path.with_suffix('.png').read_bytes()
         assert struct.unpack('>II', image[16:24]) == (a.width, a.height)
         energy = name not in ('before', 'flow-return')

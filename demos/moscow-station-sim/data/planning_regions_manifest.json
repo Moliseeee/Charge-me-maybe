@@ -1,0 +1,7 @@
+{
+  "file": "planning_regions.json",
+  "sha256": "2e00ba2dc029cf23a5a4ebe94c1fec250bd32a61df9caf334f5d31f6c773a612",
+  "cells": 2503,
+  "regions": 6,
+  "scope": "5 main connected regions plus isolated 4-cell component; population demand proxy"
+}

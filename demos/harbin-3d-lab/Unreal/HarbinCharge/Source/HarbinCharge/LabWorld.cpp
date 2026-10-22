@@ -148,6 +148,7 @@ void ALabWorld::BeginPlay() {
     } else Status=TEXT("离线回放模式：尚未找到本地计算程序");
     UpdateCamera();
     Playing=FParse::Param(FCommandLine::Get(),TEXT("LabAutoplay"));
+    LoadPlanning();
     UE_LOG(LogTemp,Display,TEXT("Harbin scene ready: %d cells, %d buildings, %d sites"),Scene->GetArrayField(TEXT("zones")).Num(),Scene->GetArrayField(TEXT("buildings")).Num(),StationMarkers.Num());
 }
 void ALabWorld::EndPlay(const EEndPlayReason::Type Reason) {
@@ -543,6 +544,7 @@ FString ALabWorld::InteriorBayState(const FString& Id)const{const FString* State
 FString ALabWorld::InteriorVehicleState(const FString& Id)const{const FString* State=InteriorVehicleStates.Find(Id);return State?*State:TEXT("未提供");}
 float ALabWorld::InteriorMetric(const FString& Field)const{const float* Value=InteriorMetrics.Find(Field);return Value?*Value:0;}
 void ALabWorld::Action(const FString& Key) {
+    if(Key.StartsWith(TEXT("planning:"))){PlanningAction(Key);return;}
     LastAction=Key;
     UE_LOG(LogTemp,Display,TEXT("Harbin action: %s"),*Key);
     if(Key==TEXT("interior:enter")){EnterStation();return;}
@@ -755,9 +757,10 @@ void ALabWorld::Tick(float Dt) {
         RenderPitch=FMath::FInterpTo(RenderPitch,Pitch,Dt,5.f);
     }
     if(!StationInterior&&!CameraMoving&&!DetailedSite.IsEmpty()&&RenderDistance>20000){if(InteriorActor){InteriorActor->SetActorHiddenInGame(true);InteriorActor->SetActorEnableCollision(false);}RestoreCitySite();HasCityReturnPose=false;UpdateState();}
-    if(Cars)Cars->SetVisibility(TrafficVisible&&RenderDistance>20000);
+    if(Cars)Cars->SetVisibility(!PlanningView&&TrafficVisible&&RenderDistance>20000);
     UpdateSelectionVisuals();
     UpdateCamera();
+    TickPlanning(Dt);
     if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))){
         Playing=false;TrafficVisible=false;BoundariesVisible=false;SelectionKind=TEXT("overview");Region=Cell=-1;
         if(BackdropFrame==0){Minute=1110;UpdateState();}
@@ -1108,6 +1111,7 @@ void ALabWorld::Tick(float Dt) {
 void ALabWorld::SaveVisualEvidence(const FString& Name) {
     const FString Folder=FPaths::ProjectSavedDir()/TEXT("VisualQA");IFileManager::Get().MakeDirectory(*Folder,true);
     auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("view"),Name);J->SetStringField(TEXT("plan"),Plan);J->SetStringField(TEXT("node"),Node);
+    J->SetObjectField(TEXT("planning"),PlanningEvidence());
     J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("detail_tab"),DetailTab);J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
     auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetBoolField(TEXT("stable_backdrop"),!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop")));CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
     TArray<TSharedPtr<FJsonValue>> FocusValues;for(double Coordinate:{Focus.X,Focus.Y,Focus.Z})FocusValues.Add(MakeShared<FJsonValueNumber>(Coordinate));CameraEvidence->SetArrayField(TEXT("focus_cm"),FocusValues);J->SetObjectField(TEXT("camera"),CameraEvidence);

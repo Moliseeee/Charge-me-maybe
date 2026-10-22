@@ -20,6 +20,14 @@ def main():
             if target.exists():
                 if hashlib.sha256(target.read_bytes()).hexdigest()!=item['sha256']:raise SystemExit('Different existing file preserved: '+str(target))
             else:pending.append((target,payload))
+        extra=HERE/'data/planning_regions.json'
+        if extra.is_file():
+            extra_manifest=json.loads((HERE/'data/planning_regions_manifest.json').read_text('utf-8'))
+            payload=extra.read_bytes();assert hashlib.sha256(payload).hexdigest()==extra_manifest['sha256']
+            target=a.destination/'planning_regions.json'
+            if target.exists():
+                if hashlib.sha256(target.read_bytes()).hexdigest()!=extra_manifest['sha256']:raise SystemExit('Different existing file preserved: '+str(target))
+            else:pending.append((target,payload))
         a.destination.mkdir(parents=True,exist_ok=True)
         for target,payload in pending:target.write_bytes(payload)
     print('Verified and restored native UE inputs:',a.destination)
