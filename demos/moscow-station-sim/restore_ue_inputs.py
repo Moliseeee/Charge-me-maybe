@@ -20,7 +20,7 @@ def main():
             if target.exists():
                 if hashlib.sha256(target.read_bytes()).hexdigest()!=item['sha256']:raise SystemExit('Different existing file preserved: '+str(target))
             else:pending.append((target,payload))
-        for extra_name in ('planning_regions','planning_chain'):
+        for extra_name in ('planning_regions','planning_chain','five_step_story'):
             extra=HERE/('data/'+extra_name+'.json')
             if not extra.is_file():continue
             extra_manifest=json.loads((HERE/('data/'+extra_name+'_manifest.json')).read_text('utf-8'))

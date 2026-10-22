@@ -1,0 +1,45 @@
+{
+  "build": "MoscowUE5-Five-20261022-v4",
+  "build_id": "moscow-five-20261022",
+  "exe_sha256": "8d5501490f2786d825bdc9999fb17cd46c2a6f4ec219838acde5305aee97982c",
+  "data_audit": "passed",
+  "restored_data_audit": "passed",
+  "simulation_sha256": "e0659839bf819ad186a0e0f863dd4a4abbf6e5dbc95c07e79044b66b340f3edc",
+  "story_sha256": "9e063000f0f76cbbea6752953f162bf9725580f72e34a248e63f91803857b241",
+  "native": [
+    {
+      "resolution": "1280x720",
+      "process_cues": 35,
+      "end_hold_views": 1,
+      "test_clock_rate": 8,
+      "status": "passed",
+      "report_sha256": "2742b34080cfc2351e88cef8eeb7a2040c671320f0c40f4593bf9258a2287032"
+    },
+    {
+      "resolution": "1920x1080",
+      "process_cues": 35,
+      "end_hold_views": 1,
+      "test_clock_rate": 8,
+      "status": "passed",
+      "report_sha256": "2742b34080cfc2351e88cef8eeb7a2040c671320f0c40f4593bf9258a2287032"
+    }
+  ],
+  "scope": "Archived fixed assets, reconstructed LP allocation and synthetic peak_fixed events; explanatory demand movement, not a new optimisation solve or road trajectory.",
+  "remaining_verification": "Other computers and graphics drivers not tested.",
+  "previous_build_timing_regression": {
+    "build": "v3, identical timeline before final camera target correction",
+    "resolution": "1920x1080",
+    "clock_rate": 1,
+    "process_cues": 35,
+    "end_hold_views": 1,
+    "status": "passed",
+    "report_sha256": "2742b34080cfc2351e88cef8eeb7a2040c671320f0c40f4593bf9258a2287032"
+  },
+  "energy_regression": {
+    "build": "v3; final v4 changes only three camera targets",
+    "views": 10,
+    "scenarios": 4,
+    "status": "passed",
+    "report_sha256": "cc9c20b99b27f11a8826b79624bd29e5ceb45c6805aec8ffec4459753d64970d"
+  }
+}

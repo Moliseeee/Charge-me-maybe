@@ -46,6 +46,7 @@ def main():
     if moscow:DATA={'scene.json','station_placements.json','adapter-provenance.json','mos_case.json','engine-source.py'} | {f'replay_{p}_root.json' for p in ('baseline','peak_fixed','peak_balanced','outage')}
     if (source/'Computation/output/planning_regions.json').is_file():DATA.add('planning_regions.json')
     if (source/'Computation/output/planning_chain.json').is_file():DATA.add('planning_chain.json')
+    if (source/'Computation/output/five_step_story.json').is_file():DATA.add('five_step_story.json')
 
     files = {}
     excluded = []
@@ -70,14 +71,18 @@ def main():
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.ucas',
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.utoc',
                 'HarbinCharge/Content/Paks/HarbinCharge-Windows.pak']
+    if 'five_step_story.json' in DATA:required.append('MoscowFiveSteps.exe')
     for name in required + ['Computation/output/' + n for n in sorted(DATA)]:
         if 'Windows/' + name not in files:
             raise SystemExit('Required runtime file missing: ' + name)
     if moscow:
-        files['Windows/UE5接入与验收.md']=args.repo/'demos/moscow-station-sim/docs/UE5接入与验收.md'
-        if 'planning_regions.json' in DATA:
+        if 'five_step_story.json' in DATA:
+            files['Windows/五步镜头演示与验收.md']=args.repo/'demos/moscow-station-sim/docs/五步镜头演示与验收.md'
+            files['Windows/five-step-acceptance.json']=args.repo/'demos/moscow-station-sim/docs/five-step-acceptance.json'
+        else:files['Windows/UE5接入与验收.md']=args.repo/'demos/moscow-station-sim/docs/UE5接入与验收.md'
+        if 'planning_regions.json' in DATA and 'five_step_story.json' not in DATA:
             files['Windows/需求到大区原生演示.md']=args.repo/'demos/moscow-station-sim/docs/需求到大区原生演示.md'
-        if 'planning_chain.json' in DATA:
+        if 'planning_chain.json' in DATA and 'five_step_story.json' not in DATA:
             files['Windows/规划全链条原生演示.md']=args.repo/'demos/moscow-station-sim/docs/规划全链条原生演示.md'
     else:
         files['Windows/下载与运行.md'] = ROOT / 'docs/下载与运行.md'

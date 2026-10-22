@@ -70,6 +70,7 @@ TSharedPtr<FJsonObject> ALabWorld::ChainEvidence()const{
     J->SetArrayField(TEXT("capacity_samples"),Bars);return J;
 }
 void ALabWorld::TickChain(float Dt){
+    if(FiveMode)return;
     if(!ChainData)return;
     if(ChainCapacityMesh){const bool Visible=PlanningView&&ChainChapter==3;ChainCapacityMesh->SetVisibility(Visible);if(Visible)for(int I=0;I<ChainStations.Num();I++){
         const auto&S=ChainStations[I];const float T=PlanningLocal&&ChainStation>=0&&I!=ChainStation?1:PlanningProgress;const float Growth=FMath::Clamp((T-float(I)/ChainStations.Num()*.6f)*3.f,0.f,1.f);const float H=1+S.Units*150*Growth;

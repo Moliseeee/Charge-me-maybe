@@ -149,6 +149,7 @@ void ALabWorld::BeginPlay() {
     UpdateCamera();
     Playing=FParse::Param(FCommandLine::Get(),TEXT("LabAutoplay"));
     LoadPlanning();
+    LoadFiveStory();
     UE_LOG(LogTemp,Display,TEXT("Harbin scene ready: %d cells, %d buildings, %d sites"),Scene->GetArrayField(TEXT("zones")).Num(),Scene->GetArrayField(TEXT("buildings")).Num(),StationMarkers.Num());
 }
 void ALabWorld::EndPlay(const EEndPlayReason::Type Reason) {
@@ -763,6 +764,7 @@ void ALabWorld::Tick(float Dt) {
     UpdateCamera();
     TickPlanning(Dt);
     TickChain(Dt);
+    if(FiveMode){TickFive(Dt);return;}
     if(FParse::Param(FCommandLine::Get(),TEXT("LabBackdropQA"))){
         Playing=false;TrafficVisible=false;BoundariesVisible=false;SelectionKind=TEXT("overview");Region=Cell=-1;
         if(BackdropFrame==0){Minute=1110;UpdateState();}
@@ -1114,6 +1116,7 @@ void ALabWorld::SaveVisualEvidence(const FString& Name) {
     const FString Folder=FPaths::ProjectSavedDir()/TEXT("VisualQA");IFileManager::Get().MakeDirectory(*Folder,true);
     auto J=MakeShared<FJsonObject>();J->SetStringField(TEXT("view"),Name);J->SetStringField(TEXT("plan"),Plan);J->SetStringField(TEXT("node"),Node);
     J->SetObjectField(TEXT("planning"),PlanningEvidence());
+    if(FiveMode)J->SetObjectField(TEXT("five"),FiveEvidence());
     J->SetStringField(TEXT("build_id"),BuildId());J->SetStringField(TEXT("detail_tab"),DetailTab);J->SetStringField(TEXT("last_action"),LastAction);J->SetStringField(TEXT("last_station_open"),LastStationOpen);
     auto CameraEvidence=MakeShared<FJsonObject>();CameraEvidence->SetBoolField(TEXT("stable_backdrop"),!FParse::Param(FCommandLine::Get(),TEXT("LabLegacyBackdrop")));CameraEvidence->SetNumberField(TEXT("distance_cm"),Distance);CameraEvidence->SetNumberField(TEXT("rendered_distance_cm"),RenderDistance);CameraEvidence->SetNumberField(TEXT("pitch_deg"),Pitch);
     TArray<TSharedPtr<FJsonValue>> FocusValues;for(double Coordinate:{Focus.X,Focus.Y,Focus.Z})FocusValues.Add(MakeShared<FJsonValueNumber>(Coordinate));CameraEvidence->SetArrayField(TEXT("focus_cm"),FocusValues);J->SetObjectField(TEXT("camera"),CameraEvidence);

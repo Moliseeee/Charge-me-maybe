@@ -1,5 +1,7 @@
 # UE5 充电网络仿真工程
 
+当前莫斯科默认采用**五按钮原生镜头演示**，入口 `MoscowFiveSteps.exe`，点击步骤自动播放，结束保持，重复点击重播。含远景到站内特写、需求汇聚和5台双枪柜逐台展开。[操作与验收](../moscow-station-sim/docs/五步镜头演示与验收.md)。以下其他界面描述为历史版本。
+
 **当前新增：莫斯科199站原生仿真。** 继续使用此 UE5.7 工程及 Refined 深色界面，接入199站安装结果和统一事件回放。
 
 [莫斯科源码与数据说明](../moscow-station-sim/README.md) · [接入与验收](../moscow-station-sim/docs/UE5接入与验收.md) · [Windows运行包](https://github.com/Moliseeee/Charge-me-maybe/releases/tag/moscow-ue5-199-20261016)

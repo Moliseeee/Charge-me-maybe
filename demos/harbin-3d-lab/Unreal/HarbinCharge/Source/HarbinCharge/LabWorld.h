@@ -50,6 +50,7 @@ struct FLabChainStation {
     double Allocated=0,Capacity=0,AllowedMVA=0;
 };
 struct FLabChainEdge { int32 Cell=0,Dest=0; double Amount=0,Travel=0; };
+struct FLabFivePose { FVector Focus=FVector::ZeroVector; float Distance=16000000,Yaw=90,Pitch=64; };
 
 UCLASS()
 class HARBINCHARGE_API ALabWorld : public AActor {
@@ -136,7 +137,18 @@ public:
     bool ChainInScope(int32 CellIndex)const;
     float ChainReveal(int32 CellIndex,float Rank)const;
     TSharedPtr<FJsonObject> ChainEvidence()const;
-    const TCHAR* BuildId() const { return Moscow?TEXT("moscow-chain-20261022"):TEXT("harbin-energyfix-20261016"); }
+    bool FiveMode=false,FiveRunning=false;
+    int32 FiveStep=0,FiveSource=0,FiveHero=0,FiveRegion=0,FiveEquipment=0;
+    float FiveTime=0,FiveApproach=2,FiveDuration=25;
+    TSharedPtr<FJsonObject> FiveStory;
+    TArray<int32> FiveChoices,FiveBackground,FiveEdges,FiveSourceEdges;
+    TMap<int32,double> FiveGathered;
+    void LoadFiveStory();
+    void PlayFive(int32 Step);
+    void TickFive(float Dt);
+    TSharedPtr<FJsonObject> FiveEvidence()const;
+    FVector FiveCurve(FVector A,FVector B,float U)const;
+    const TCHAR* BuildId() const { return Moscow?(FiveMode?TEXT("moscow-five-20261022"):TEXT("moscow-chain-20261022")):TEXT("harbin-energyfix-20261016"); }
     float WindowSum(const FString& Site,const FString& Field) const;
     float HeatValue(int32 Zone) const;
     float HeatMaximum(bool RequestsOnly=false) const;
@@ -155,6 +167,20 @@ public:
     int32 Region=-1,Cell=-1;
     UPROPERTY() UCameraComponent* Camera;
 private:
+    UPROPERTY() UInstancedStaticMeshComponent* FiveMarkers;
+    UPROPERTY() UInstancedStaticMeshComponent* FiveParticles;
+    UPROPERTY() UInstancedStaticMeshComponent* FiveLinks;
+    UPROPERTY() TArray<UInstancedStaticMeshComponent*> FiveMembership;
+    FLabFivePose FiveCity,FiveDistrict,FiveReachPose,FiveFrom;
+    bool FivePrepared=false;
+    float FiveLastHeat=-1,FiveLastMembership=-1,FiveQAWait=0;
+    int32 FiveQAStep=-1,FiveQACue=0;
+    bool FiveQACapturing=false;
+    double FiveFrameMax=0,FiveFrameSum=0;
+    int32 FiveFrames=0;
+    void PrepareFiveInterior();
+    FLabFivePose FivePose(float T)const;
+    FLabFivePose FitFive(const TArray<FVector>& Points,float Yaw,float Pitch)const;
     UPROPERTY() TArray<UInstancedStaticMeshComponent*> PlanningHeat;
     UPROPERTY() UInstancedStaticMeshComponent* ChainCapacityMesh;
     float ChainQAElapsed=0;

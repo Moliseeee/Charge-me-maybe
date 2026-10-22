@@ -18,7 +18,7 @@ Copy-Item -LiteralPath (Join-Path $runtime 'HarbinRuntime.exe') -Destination $de
 Copy-Item -LiteralPath (Join-Path $runtime '_internal') -Destination $dest -Recurse -Force
 # Only immutable model inputs/replays are distributed. Never copy local session keys or jobs.
 foreach ($data in Get-ChildItem -LiteralPath (Join-Path $labRoot 'output') -Filter '*.json') {
-    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|planning_chain\.json$|station_demo_|station_placements\.json$)') {
+    if ($data.Name -match '^(scene|case|plan_|replay_|planning_summary|planning_regions\.json$|planning_chain\.json$|five_step_story\.json$|station_demo_|station_placements\.json$)') {
         Copy-Item -LiteralPath $data.FullName -Destination (Join-Path $dest ('output\' + $data.Name)) -Force
     }
 }
@@ -51,4 +51,23 @@ if (Test-Path -LiteralPath (Join-Path $dest 'output\planning_regions.json')) {
 分配是固定站级吞吐的LP重构，非原始MILP逐边解。连线仅为服务关系，不是行驶路径。
 输入依据页列明公交、多年、道路路径和规划重算接口缺口；不伪造缺失结果。
 '@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
+}
+
+if (Test-Path -LiteralPath (Join-Path $dest 'output\five_step_story.json')) {
+    Copy-Item -LiteralPath $program -Destination (Join-Path $PackageRoot 'MoscowFiveSteps.exe') -Force
+    @'
+莫斯科充电规划 五步原生UE5演示
+完整解压后双击 MoscowFiveSteps.exe。无需安装UE5或Python。
+界面仅五个步骤按钮；点击后自动播放该步骤，结束后保持。再次点击可重播，也可直接跳至任一步。
+需求热力25秒 → 大区划分35秒 → 可达候选40秒 → 选址定容60秒 → 站点运行60秒。
+远景、中景、站内特写由镜头脚本自动完成，无需操作镜头或时间轴。
+示范需求源TAZ627；去向MOS136和MOS147；代表站MOS147为5台双枪柜、10枪，单柜共享150kW。
+动态汇聚用于解释已有分配结果，不是实时重新求解。连线为需求服务关系，不是车辆道路路径。
+候选以筛选合格且道路路时不超过18分钟表示，与重构分配一致；不冒充原模型最近8候选解。
+区域表示需求聚合关系，并非新增的区域内服务硬约束；代表站同时接纳A、C区来源。
+站内运行用高峰原站peak_fixed的同一事件记录；代表车V03838来自TAZ627。
+装机为既有199站/347台/694枪方案；需求、排队与SOC是合成条件。站内场地与设备布局为示意。
+本版本不含公交规划结果、多年方案和实时重算，未把缺失的数据伪装为已完成计算。
+'@ | Set-Content -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Encoding utf8
+    Copy-Item -LiteralPath (Join-Path $PackageRoot '使用说明.txt') -Destination (Join-Path $PackageRoot '展会演示说明.txt') -Force
 }

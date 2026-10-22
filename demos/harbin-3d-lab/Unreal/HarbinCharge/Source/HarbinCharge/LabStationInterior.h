@@ -56,6 +56,8 @@ struct FLabInteriorMarker {
     FVector Anchor=FVector::ZeroVector;
     FVector HitPoint=FVector::ZeroVector;
 };
+struct FLabRevealInstance { UInstancedStaticMeshComponent* Mesh=nullptr; int32 Index=0; FTransform Transform; };
+struct FLabEquipmentGroup { TArray<USceneComponent*> Parts; TArray<bool> Visible; TArray<FLabRevealInstance> Instances; };
 
 /** A centimetre-scale station scene; the owner controls its camera and time. */
 UCLASS()
@@ -83,6 +85,9 @@ public:
     TArray<FLabInteriorMarker> ObjectMarkers() const;
     void SetCanopyVisible(bool Visible);
     void SetSelection(const FString& Selection);
+    void SetEquipmentReveal(int32 Count);
+    int32 EquipmentVisible()const{return RevealedEquipment;}
+    TSharedPtr<FJsonObject> EquipmentEvidence()const;
 
 private:
     static constexpr int32 MaxBays=32;
@@ -109,6 +114,10 @@ private:
     float SiteWidth=4600.f, SiteDepth=3300.f, AccessCorridor=1500.f;
     float SiteCenterY=-250.f;
     bool SingleBank=true;
+    bool PairedCabinets=false;
+    int32 RevealedEquipment=-1;
+    TArray<FLabEquipmentGroup> EquipmentGroups;
+    void BuildPairedBay(FLabInteriorBay& Bay,int32 Index);
     bool EmbeddedMode=true;
     bool CanopyVisible=true;
     int32 Serial=0;

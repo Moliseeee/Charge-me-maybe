@@ -69,6 +69,7 @@ TSharedPtr<FJsonObject> ALabWorld::PlanningEvidence()const{
     J->SetArrayField(TEXT("world_heat_samples"),Samples);return J;
 }
 void ALabWorld::TickPlanning(float Dt){
+    if(FiveMode)return;
     if(!PlanningView&&!FParse::Param(FCommandLine::Get(),TEXT("LabPlanningQA")))return;
     if(PlanningView){
     if(PlanningRunning){SetPlanningProgress(PlanningProgress+PlanningDirection*Dt/(ChainChapter>0?14.f:24.f));if(PlanningProgress<=0||PlanningProgress>=1)PlanningRunning=false;}

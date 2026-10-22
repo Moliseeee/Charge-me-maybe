@@ -303,6 +303,7 @@ UProceduralMeshComponent* ALabStationInterior::Cable(FVector Start,FVector End,F
 }
 
 void ALabStationInterior::ClearScene() {
+    EquipmentGroups.Reset();RevealedEquipment=-1;
     for(int32 I=OwnedComponents.Num()-1;I>=0;--I) if(OwnedComponents[I]) OwnedComponents[I]->DestroyComponent();
     OwnedComponents.Reset();
     Materials.Reset();
@@ -335,7 +336,8 @@ void ALabStationInterior::Configure(TSharedPtr<FJsonObject> Station) {
     const auto Layout=LayoutPointer?*LayoutPointer:Station;
     const auto* Rows=Array(Station,TEXT("bays"));
     const int32 Count=FMath::Clamp(Rows?Rows->Num():int32(Number(Layout,TEXT("fast_count"),0)+Number(Layout,TEXT("slow_count"),0)),0,MaxBays);
-    SingleBank=Count<=8;
+    PairedCabinets=false;if(Layout)Layout->TryGetBoolField(TEXT("paired_cabinets"),PairedCabinets);
+    SingleBank=PairedCabinets||Count<=8;
     const int32 Columns=FMath::Clamp(SingleBank?Count:FMath::CeilToInt(Count/2.f),1,16);
     const int32 QueueCapacity=FMath::Clamp(int32(Number(Layout,TEXT("queue_capacity"),6)),0,16);
     BayWidth=FMath::Clamp(Number(Layout,TEXT("bay_width_m"),2.8f)*100.f,250.f,360.f);
@@ -349,7 +351,9 @@ void ALabStationInterior::Configure(TSharedPtr<FJsonObject> Station) {
     SiteCenterY=(North+South)*.5f;
     AccessCorridor=SiteWidth*.5f-300.f;
     BuildGround(Columns,QueueCapacity);
+    int32 GroupStart=0;TMap<UInstancedStaticMeshComponent*,int32> GroupInstances;
     for(int32 I=0;I<Count;++I) {
+        if(PairedCabinets&&I%2==0){GroupStart=OwnedComponents.Num();GroupInstances.Reset();for(auto& P:Batches)GroupInstances.Add(P.Value,P.Value->GetInstanceCount());}
         const auto Row=Rows && (*Rows)[I].IsValid()?(*Rows)[I]->AsObject():nullptr;
         FLabInteriorBay Bay;
         Bay.Id=String(Row,TEXT("id"),FString::Printf(TEXT("bay-%02d"),I+1));
@@ -364,9 +368,16 @@ void ALabStationInterior::Configure(TSharedPtr<FJsonObject> Station) {
         const float Side=Rank%2==0?1.f:-1.f;
         Bay.Center=FVector((Column-(Columns-1)*.5f)*BayWidth,Side*(AisleWidth+BayLength)*.5f,0);
         Bay.Charger=FVector(Bay.Center.X,Side*(AisleWidth*.5f+BayLength+70.f),0);
+        if(PairedCabinets)Bay.Charger.X=((I/2*2+.5f)-(Columns-1)*.5f)*BayWidth;
         Bay.Facing=Side*90.f;
         BuildBay(Bay,I);
         Bays.Add(MoveTemp(Bay));
+        if(PairedCabinets&&(I%2==1||I==Count-1)){
+            FLabEquipmentGroup Group;
+            for(int32 C=GroupStart;C<OwnedComponents.Num();++C)if(!Cast<UInstancedStaticMeshComponent>(OwnedComponents[C])){Group.Parts.Add(OwnedComponents[C]);Group.Visible.Add(OwnedComponents[C]->IsVisible());}
+            for(auto& P:Batches)for(int32 J=GroupInstances.FindRef(P.Value);J<P.Value->GetInstanceCount();++J){FLabRevealInstance R;R.Mesh=P.Value;R.Index=J;R.Mesh->GetInstanceTransform(J,R.Transform);Group.Instances.Add(R);}
+            EquipmentGroups.Add(MoveTemp(Group));
+        }
     }
     bool HasCanopy=true;
     if(Layout.IsValid()) Layout->TryGetBoolField(TEXT("canopy"),HasCanopy);
@@ -505,6 +516,7 @@ void ALabStationInterior::BuildGround(int32 Columns,int32 QueueCapacity) {
 }
 
 void ALabStationInterior::BuildBay(FLabInteriorBay& Bay,int32 Index) {
+    if(PairedCabinets){BuildPairedBay(Bay,Index);return;}
     const float Side=Bay.Facing>0?1.f:-1.f;
     const bool Slow=Bay.Kind==TEXT("slow");
     const float Width=Slow?46.f:76.f, Depth=Slow?43.f:58.f, Height=Slow?154.f:172.f;
@@ -929,7 +941,7 @@ void ALabStationInterior::SetBayState(FLabInteriorBay& Bay,const FString& State,
     const FLinearColor Color=State==TEXT("fault")?FLinearColor(.8f,.12f,.08f):Connected?FLinearColor(.16f,.60f,.37f):State==TEXT("complete")?Yellow:State==TEXT("reserved")?Blue:FLinearColor(.40f,.54f,.58f);
     if(Bay.LampMaterial) Bay.LampMaterial->SetVectorParameterValue(TEXT("Tint"),Color);
     if(Bay.ScreenText) {
-        const FString Text=State==TEXT("fault")?TEXT("PAUSED\n0 kW"):Connected?FString::Printf(TEXT("%.0f%%\n%.0f kW"),SOC*100.f,PowerKW):State==TEXT("complete")?TEXT("DONE\n0 kW"):State==TEXT("reserved")?TEXT("ARRIVING"):FString::Printf(TEXT("READY\n%.0f kW"),Bay.PowerKW);
+        const FString Text=State==TEXT("fault")?TEXT("PAUSED\n0 kW"):Connected?FString::Printf(TEXT("%.0f%%\n%.0f kW"),SOC*100.f,PowerKW):State==TEXT("complete")?TEXT("DONE\n0 kW"):State==TEXT("reserved")?TEXT("ARRIVING"):FString::Printf(TEXT("READY\n%.0f kW"),PairedCabinets?0.f:Bay.PowerKW);
         if(Bay.ScreenText->Text.ToString()!=Text) Bay.ScreenText->SetText(FText::FromString(Text));
     }
     if(Bay.Connected!=Connected) {
