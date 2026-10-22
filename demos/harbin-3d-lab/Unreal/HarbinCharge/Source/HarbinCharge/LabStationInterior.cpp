@@ -243,6 +243,7 @@ UTextRenderComponent* ALabStationInterior::Label(const FString& Text,FVector Pos
     Result->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
     Result->SetWorldSize(Size);
     Result->SetTextRenderColor(Color);
+    if(VisualMotion)Result->SetVisibility(false);
     if(auto* TextMaterial=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Materials/M_InteriorText.M_InteriorText")))Result->SetTextMaterial(TextMaterial);
     Result->SetRelativeLocation(Position);
     Result->SetRelativeRotation(Rotation);
@@ -334,6 +335,7 @@ void ALabStationInterior::Configure(TSharedPtr<FJsonObject> Station) {
     const TSharedPtr<FJsonObject>* LayoutPointer=nullptr;
     if(Station.IsValid()) Station->TryGetObjectField(TEXT("layout"),LayoutPointer);
     const auto Layout=LayoutPointer?*LayoutPointer:Station;
+    VisualMotion=false;VisualGunBase.Reset();VisualMotionAudit.Reset();VisualSOCBars=nullptr;if(Layout)Layout->TryGetBoolField(TEXT("visual_story"),VisualMotion);
     const auto* Rows=Array(Station,TEXT("bays"));
     const int32 Count=FMath::Clamp(Rows?Rows->Num():int32(Number(Layout,TEXT("fast_count"),0)+Number(Layout,TEXT("slow_count"),0)),0,MaxBays);
     PairedCabinets=false;if(Layout)Layout->TryGetBoolField(TEXT("paired_cabinets"),PairedCabinets);
@@ -385,6 +387,7 @@ void ALabStationInterior::Configure(TSharedPtr<FJsonObject> Station) {
     StationData=Station;ReadSessions(Station);
     const int32 VehicleCount=FMath::Min(FMath::Min(MaxVehicles,Count+QueueCapacity+4),Sessions.Num());
     for(int32 I=0;I<VehicleCount;++I) BuildVehicle(I);
+    if(VisualMotion)VisualSOCBars=Batch(TEXT("visual_battery_fill"),Cube,FLinearColor(.22f,.8f,.55f));
     SelectionOutline=Batch(TEXT("selection_outline"),Cube,FLinearColor(.15f,.61f,.78f));
     SelectionOutline->SetCastShadow(false);
     SetCanopyVisible(CanopyVisible);
@@ -992,6 +995,7 @@ void ALabStationInterior::PlaceVehicle(FLabInteriorVehicle& Vehicle,const FLabIn
 
 void ALabStationInterior::UpdateSimulation(float Minute) {
     if(!FMath::IsFinite(Minute)) return;
+    if(VisualMotion){UpdateVisualSimulation(Minute);return;}
     TArray<FString> States;
     TArray<float> SOCs, Powers;
     bool Fault=false;const TArray<TSharedPtr<FJsonValue>>* Events=nullptr;
@@ -1157,6 +1161,7 @@ TArray<FLabInteriorMarker> ALabStationInterior::ObjectMarkers() const {
         Marker.Label=Bay.Label;
         Marker.Anchor=Transform.TransformPosition(Bay.Charger+FVector(0,0,18.f+Height+50.f));
         Marker.HitPoint=Transform.TransformPosition(Bay.Charger+FVector(0,-Side*(Depth*.5f+6.f),Slow?127.f:143.f));
+        if(VisualMotion&&PairedCabinets){const int BayIndex=FindBay(Bay.Id);Marker.HitPoint=Transform.TransformPosition(Bay.Charger+FVector(BayIndex%2==0?-29:29,-Side*42,141));}
     }
     for(const auto& Vehicle:Vehicles) {
         if(!Vehicle.Visible || Vehicle.Id.IsEmpty() || !Vehicle.Root || !Vehicle.Root->IsVisible()) continue;

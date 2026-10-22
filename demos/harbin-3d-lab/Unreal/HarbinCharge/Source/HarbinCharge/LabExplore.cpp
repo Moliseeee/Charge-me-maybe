@@ -34,10 +34,12 @@ void ALabWorld::LoadExplore(){
     for(uint32 I=0;I<Edges;++I){const uint8*P=Bytes.GetData()+16+(Cells+1)*4+I*8;uint32 C;float T;FMemory::Memcpy(&C,P,4);FMemory::Memcpy(&T,P+4,4);if(C>=uint32(ChainCandidates.Num())||!FMath::IsFinite(T)||T>18.0001f||T<0)return;FLabChainEdge E;E.Dest=C;E.Travel=T;ExploreReachRecords.Add(E);}
     FString Text;if(FFileHelper::LoadFileToString(Text,*(DataDir/TEXT("explore_context.json"))))FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text),ExploreContext);
     if(!ExploreContext){UE_LOG(LogTemp,Error,TEXT("Interactive context missing"));return;}
+    VisualStory=!FParse::Param(FCommandLine::Get(),TEXT("LabExploreLegacy"))&&!FParse::Param(FCommandLine::Get(),TEXT("LabExploreQA"));
     ExploreMode=true;FiveRunning=true;FiveStep=0;FiveTime=0;FiveDuration=Lengths[0];FiveApproach=2;ExploreCurrent=FiveCity;ExploreWide=FiveCity;ExploreWide.Distance*=.92f;
     BuildExploreHeat();ExploreSource(FiveSource);for(auto*M:PlanningHeat)M->SetVisibility(false);for(auto*M:FiveMembership)M->SetVisibility(false);FiveMarkers->SetVisibility(false);
     if(auto*M=Cast<UMaterialInstanceDynamic>(FiveLinks->GetMaterial(0))){M->SetVectorParameterValue(TEXT("Tint"),FLinearColor(.08,.57,.49));M->SetScalarParameterValue(TEXT("Glow"),.75f);}if(auto*M=Cast<UMaterialInstanceDynamic>(FiveParticles->GetMaterial(0)))M->SetScalarParameterValue(TEXT("Glow"),1.8f);
     UE_LOG(LogTemp,Display,TEXT("Interactive continuous story ready: %d complete reach edges"),ExploreReachRecords.Num());
+    if(VisualStory)LoadVisualStory();
 }
 
 void ALabWorld::ExploreSource(int I){
@@ -55,6 +57,7 @@ void ALabWorld::ExploreEnter(int S){
     if(!ChainStations.IsValidIndex(S))return;
     if(!FivePrepared||Selected!=ChainStations[S].Id){FivePrepared=false;StationInterior=false;if(InteriorActor)InteriorActor->SetActorHiddenInGame(true);FiveHero=S;PrepareFiveInterior();}
     if(!FivePrepared)return;FiveHero=S;StationInterior=true;InteriorActor->SetActorHiddenInGame(false);InteriorActor->SetEquipmentReveal(ChainStations[S].Units);FiveEquipment=ChainStations[S].Units;
+    if(VisualStory){HideCitySite(ChainStations[S].Id);InteriorActor->SetActorEnableCollision(true);}
     ExploreOperation.Reset();const auto&V=StationDetail->GetArrayField(TEXT("vehicles"));
     for(auto Row:V){auto R=Row->AsObject();if(R->GetStringField(TEXT("id"))==TEXT("V03838")){ExploreOperation=R;break;}if(!ExploreOperation&&R->GetNumberField(TEXT("wait_min"))>0&&R->GetStringField(TEXT("outcome"))==TEXT("completed"))ExploreOperation=R;}
     if(!ExploreOperation&&!V.IsEmpty())ExploreOperation=V[0]->AsObject();ExploreOpClock=0;
@@ -101,9 +104,10 @@ FLabFivePose ALabWorld::ExplorePose()const{
     return ExploreReturning?MixE(ExploreFrom,P,ExploreTransition/1.5f):P;
 }
 
-void ALabWorld::ApplyExplorePose(const FLabFivePose&P){ExploreCurrent=P;const float Y=FMath::DegreesToRadians(P.Yaw),A=FMath::DegreesToRadians(P.Pitch);const FVector Back(FMath::Cos(A)*FMath::Cos(Y),FMath::Cos(A)*FMath::Sin(Y),FMath::Sin(A));const FVector Right=(-Back).Rotation().RotateVector(FVector::RightVector);Focus=RenderFocus=P.Focus+Right*(P.Distance*FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5f))*.26f);Distance=RenderDistance=P.Distance;Yaw=RenderYaw=P.Yaw;Pitch=RenderPitch=P.Pitch;CameraMoving=false;UpdateCamera();}
+void ALabWorld::ApplyExplorePose(const FLabFivePose&P){ExploreCurrent=P;const float Y=FMath::DegreesToRadians(P.Yaw),A=FMath::DegreesToRadians(P.Pitch);const FVector Back(FMath::Cos(A)*FMath::Cos(Y),FMath::Cos(A)*FMath::Sin(Y),FMath::Sin(A));const FVector Right=(-Back).Rotation().RotateVector(FVector::RightVector);Focus=RenderFocus=P.Focus+Right*(P.Distance*FMath::Tan(FMath::DegreesToRadians(Camera->FieldOfView*.5f))*(VisualStory?0.f:.26f));Distance=RenderDistance=P.Distance;Yaw=RenderYaw=P.Yaw;Pitch=RenderPitch=P.Pitch;CameraMoving=false;UpdateCamera();}
 
 void ALabWorld::TickExplore(float Dt){
+    if(VisualStory){TickVisualStory(Dt);return;}
     const bool QA=FParse::Param(FCommandLine::Get(),TEXT("LabExploreQA"));float Rate=1;FParse::Value(FCommandLine::Get(),TEXT("LabExploreRate="),Rate);float Advance=Dt*(QA&&ExploreQAAction==0?Rate:1);ExploreClock+=Dt;ExploreTransition+=Dt;
     if(QA&&ExploreQAAction==0&&!ExploreQAFrozen){float Absolute=FiveTime;for(int I=0;I<FiveStep;++I)Absolute+=Lengths[I];auto C=ExploreCues();if(C.IsValidIndex(ExploreQACue))Advance=FMath::Min(Advance,FMath::Max(0.f,C[ExploreQACue]-Absolute));}
     if(ExploreReturning&&ExploreTransition>=1.5f)ExploreReturning=false;

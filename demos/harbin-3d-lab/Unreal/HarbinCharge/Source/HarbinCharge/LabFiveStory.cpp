@@ -70,7 +70,7 @@ void ALabWorld::PrepareFiveInterior(){
     if(FivePrepared){StationInterior=true;return;}
     Selected=ChainStations[FiveHero].Id;Plan=TEXT("peak_fixed");Node=TEXT("root");RequestReplay();LoadStationDetail();
     if(!StationDetail)return;
-    StationDetail=MakeShared<FJsonObject>(*StationDetail);auto Layout=MakeShared<FJsonObject>(*StationDetail->GetObjectField(TEXT("layout")));Layout->SetBoolField(TEXT("paired_cabinets"),true);Layout->SetBoolField(TEXT("canopy"),false);StationDetail->SetObjectField(TEXT("layout"),Layout);
+    StationDetail=MakeShared<FJsonObject>(*StationDetail);auto Layout=MakeShared<FJsonObject>(*StationDetail->GetObjectField(TEXT("layout")));Layout->SetBoolField(TEXT("paired_cabinets"),true);Layout->SetBoolField(TEXT("canopy"),false);Layout->SetBoolField(TEXT("visual_story"),VisualStory);StationDetail->SetObjectField(TEXT("layout"),Layout);
     if(!InteriorActor)InteriorActor=GetWorld()->SpawnActor<ALabStationInterior>();
     if(!InteriorActor||!ConfigureInterior())return;StationInterior=true;InteriorCanopy=false;InteriorActor->SetCanopyVisible(false);InteriorActor->SetSelection(FString());SetMinute(0);FivePrepared=true;
 }

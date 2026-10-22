@@ -88,8 +88,18 @@ public:
     void SetEquipmentReveal(int32 Count);
     int32 EquipmentVisible()const{return RevealedEquipment;}
     TSharedPtr<FJsonObject> EquipmentEvidence()const;
+    TSharedPtr<FJsonObject> MotionEvidence()const;
 
 private:
+    bool VisualMotion=false;
+    float VisualMinute=0;
+    UPROPERTY() UInstancedStaticMeshComponent* VisualSOCBars=nullptr;
+    TMap<FString,FVector> VisualGunBase;
+    mutable TSharedPtr<FJsonObject> VisualMotionAudit;
+    FVector VisualQueuePoint(const FLabInteriorSession& Session,float Minute)const;
+    FTransform VisualVehiclePose(const FLabInteriorSession& Session,float Minute)const;
+    FString VisualVehicleStage(const FLabInteriorSession& Session,float Minute)const;
+    void UpdateVisualSimulation(float Minute);
     static constexpr int32 MaxBays=32;
     static constexpr int32 MaxVehicles=48;
     UPROPERTY() TArray<USceneComponent*> OwnedComponents;
